@@ -1126,6 +1126,7 @@ import {
   statSync,
   truncateSync
 } from "node:fs";
+import { connect as connect2 } from "node:net";
 import { homedir } from "node:os";
 import path from "node:path";
 function defaultSleep(ms) {
@@ -1269,7 +1270,65 @@ function stderrOffset(logPath) {
     return 0;
   }
 }
-var DEVTOOLS_PORT_FILE, DEFAULT_DEADLINE_MS, DEFAULT_WINDOW_SIZE, STDERR_LOG_NAME, STDERR_LOG_LIMIT_BYTES, STDERR_EXCERPT_CHARS, GRACEFUL_EXIT_WAIT_MS, TERMINATE_WAIT_MS, KILL_WAIT_MS, MAC_BINARIES, PATH_BINARIES, ChromeProcess;
+function browserModeFromEnv(env = process.env) {
+  return env.OXRAIL_BROWSER_MODE?.trim().toLowerCase() === "isolated" ? "isolated" : "attach";
+}
+function defaultChromeUserDataDirs(env = process.env) {
+  const override = env.OXRAIL_CHROME_USER_DATA_DIR?.trim();
+  if (override !== void 0 && override.length > 0) return [override];
+  const home = homedir();
+  if (process.platform === "darwin") {
+    const base = path.join(home, "Library", "Application Support");
+    return [path.join(base, "Google", "Chrome"), path.join(base, "Chromium")];
+  }
+  return [
+    path.join(home, ".config", "google-chrome"),
+    path.join(home, ".config", "chromium")
+  ];
+}
+async function probeHttp(base) {
+  try {
+    const response = await fetch(new URL("/json/version", base), {
+      signal: AbortSignal.timeout(1500)
+    });
+    if (!response.ok) return null;
+    const body = await response.json();
+    return typeof body.webSocketDebuggerUrl === "string" ? body.webSocketDebuggerUrl : null;
+  } catch {
+    return null;
+  }
+}
+async function discoverRunningChrome(env = process.env) {
+  const explicit = env.OXRAIL_BROWSER_CDP_URL?.trim();
+  if (explicit !== void 0 && explicit.length > 0) {
+    if (explicit.startsWith("ws://") || explicit.startsWith("wss://")) {
+      return explicit;
+    }
+    return await probeHttp(explicit);
+  }
+  for (const dir of defaultChromeUserDataDirs(env)) {
+    const found = readDevToolsPort(dir);
+    if (found === null) continue;
+    const ws = `ws://127.0.0.1:${found.port}${found.path}`;
+    if (await portAnswers(found.port)) return ws;
+  }
+  return await probeHttp("http://127.0.0.1:9222");
+}
+function portAnswers(port) {
+  return new Promise((resolve) => {
+    const socket = connect2({ host: "127.0.0.1", port, timeout: 1e3 });
+    socket.once("connect", () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once("error", () => resolve(false));
+    socket.once("timeout", () => {
+      socket.destroy();
+      resolve(false);
+    });
+  });
+}
+var DEVTOOLS_PORT_FILE, DEFAULT_DEADLINE_MS, DEFAULT_WINDOW_SIZE, STDERR_LOG_NAME, STDERR_LOG_LIMIT_BYTES, STDERR_EXCERPT_CHARS, GRACEFUL_EXIT_WAIT_MS, TERMINATE_WAIT_MS, KILL_WAIT_MS, MAC_BINARIES, PATH_BINARIES, ChromeProcess, ATTACH_HELP;
 var init_chrome = __esm({
   "packages/browser-control/src/chrome.ts"() {
     "use strict";
@@ -1478,6 +1537,7 @@ var init_chrome = __esm({
         }
       }
     };
+    ATTACH_HELP = 'oxrail-browser: could not attach to your running Chrome. Open Chrome, go to chrome://inspect/#remote-debugging, turn on "Allow remote debugging for this browser instance" (Chrome 144+), and retry; or set OXRAIL_BROWSER_CDP_URL to a ws:// or http:// DevTools endpoint. To use a separate Oxrail-owned Chrome instead, set OXRAIL_BROWSER_MODE=isolated.';
   }
 });
 
@@ -2053,6 +2113,11 @@ var init_route = __esm({
 })()`;
     CdpBrowserRoute = class _CdpBrowserRoute {
       chrome = null;
+      /* Attach mode: the person's own Chrome, which this route never starts and
+         never closes. The route works in one tab it opened itself. */
+      attached = false;
+      ownedTarget = null;
+      browserMode;
       cdp = null;
       page = null;
       idleWindow;
@@ -2108,6 +2173,12 @@ var init_route = __esm({
         this.profile = profileFromEnv(env);
         this.headless = headlessFromEnv(env);
         this.size = viewSize(env);
+        this.browserMode = browserModeFromEnv(env);
+        this.env = env;
+      }
+      env = process.env;
+      hasBrowser() {
+        return this.chrome !== null || this.attached;
       }
       /** Tools must not interleave on one page; one queue keeps refs coherent. */
       serial(work) {
@@ -2122,7 +2193,7 @@ var init_route = __esm({
       armRest() {
         if (this.restTimer !== null) clearTimeout(this.restTimer);
         this.restTimer = null;
-        if (this.chrome === null) return;
+        if (!this.hasBrowser()) return;
         const wait = Math.max(1e3, this.lastUse + this.idleWindow - Date.now());
         this.restTimer = setTimeout(() => {
           this.restTimer = null;
@@ -2131,7 +2202,7 @@ var init_route = __esm({
         this.restTimer.unref();
       }
       async ensure() {
-        if (this.chrome === null || this.cdp === null || this.page === null) {
+        if (!this.hasBrowser() || this.cdp === null || this.page === null) {
           throw new RouteClosedError(
             "browser is not open; call browser_open first"
           );
@@ -2140,7 +2211,45 @@ var init_route = __esm({
       }
       async open(options = {}) {
         return this.serial(async () => {
-          if (this.chrome !== null && this.cdp !== null && this.page !== null) {
+          if (this.hasBrowser() && this.cdp !== null && this.page !== null) {
+            if (options.url !== void 0 && options.url !== "")
+              await this.navigate(options.url);
+            return this.state();
+          }
+          if (this.browserMode === "attach") {
+            const ws = await discoverRunningChrome(this.env);
+            if (ws === null) throw new Error(ATTACH_HELP);
+            let cdp2;
+            try {
+              cdp2 = await CdpConnection.connect(ws, {
+                timeoutMs: 1e4,
+                requestTimeoutMs: requestTimeoutMs()
+              });
+            } catch (error) {
+              const why = error instanceof Error ? error.message : String(error);
+              throw new Error(`${ATTACH_HELP} (${why})`);
+            }
+            const created = await cdp2.send(
+              "Target.createTarget",
+              { url: "about:blank" }
+            );
+            const attachedTo = await cdp2.send(
+              "Target.attachToTarget",
+              { targetId: created.targetId, flatten: true }
+            );
+            await cdp2.send("Page.enable", {}, attachedTo.sessionId);
+            await cdp2.send("Runtime.enable", {}, attachedTo.sessionId);
+            this.attached = true;
+            this.cdp = cdp2;
+            this.ownedTarget = created.targetId;
+            this.page = {
+              sessionId: attachedTo.sessionId,
+              targetId: created.targetId
+            };
+            this.runningHeadless = false;
+            this.runningProfile = "your Chrome";
+            this.closed = false;
+            this.touch();
             if (options.url !== void 0 && options.url !== "")
               await this.navigate(options.url);
             return this.state();
@@ -2921,9 +3030,10 @@ var init_route = __esm({
         });
       }
       stateSync() {
-        const running = this.chrome !== null && this.cdp !== null && this.page !== null;
+        const running = this.hasBrowser() && this.cdp !== null && this.page !== null;
         return {
           running,
+          mode: this.browserMode,
           pid: this.chrome?.pid ?? null,
           profile: running ? this.runningProfile ?? this.profile : this.profile,
           url: null,
@@ -2955,6 +3065,16 @@ var init_route = __esm({
        * disagreeing, which is worse than the wait.
        */
       async mode(options = {}) {
+        if (this.browserMode === "attach") {
+          return {
+            content: [
+              {
+                type: "text",
+                text: "attach mode drives your own Chrome window, so display cannot be changed; set OXRAIL_BROWSER_MODE=isolated for a hidden window"
+              }
+            ]
+          };
+        }
         const wanted = options.display;
         const now = this.runningHeadless ?? this.headless;
         if (wanted === void 0) {
@@ -2963,7 +3083,7 @@ var init_route = __esm({
             content: [
               {
                 type: "text",
-                text: `the window is ${shown ? "shown" : "hidden"} (${now ? "headless" : "visible"})${this.chrome === null ? ", and no browser is running" : ""}
+                text: `the window is ${shown ? "shown" : "hidden"} (${now ? "headless" : "visible"})${!this.hasBrowser() ? ", and no browser is running" : ""}
 change it with display: "visible" or "headless"`
               }
             ]
@@ -2974,7 +3094,7 @@ change it with display: "visible" or "headless"`
         this.headless = next;
         let where = "";
         const profile = this.runningProfile ?? this.profile;
-        if (changed && this.chrome !== null) {
+        if (changed && this.hasBrowser()) {
           try {
             where = await this.evaluate("location.href");
           } catch {
@@ -3134,6 +3254,13 @@ ${stateText(state)}`
         });
       }
       async login() {
+        if (this.browserMode === "attach") {
+          return {
+            profile: "your Chrome",
+            saved: true,
+            text: "attach mode uses the sign-ins already in your own Chrome"
+          };
+        }
         const dir = profileDir(this.profile);
         const cookies = join(dir, "Default", "Cookies");
         let saved = false;
@@ -4249,6 +4376,11 @@ ${done.join("\n")}`
                 `there ${pages.length === 1 ? "is" : "are"} ${pages.length} page${pages.length === 1 ? "" : "s"}; ${index} is not one of them`
               );
             if (action === "close") {
+              if (this.attached && target.targetId !== this.ownedTarget) {
+                throw new Error(
+                  "attach mode only closes the tab this route opened; your other tabs are left alone"
+                );
+              }
               await cdp.send("Target.closeTarget", { targetId: target.targetId });
               this.touch();
               return {
@@ -4436,12 +4568,19 @@ ${done.join("\n")}`
         this.restTimer = null;
         const chrome = this.chrome;
         const cdp = this.cdp;
+        const owned = this.ownedTarget;
+        const wasAttached = this.attached;
         this.chrome = null;
         this.cdp = null;
         this.page = null;
+        this.attached = false;
+        this.ownedTarget = null;
         this.runningHeadless = null;
         this.runningProfile = null;
         this.closed = true;
+        if (wasAttached && cdp !== null && owned !== null) {
+          await cdp.send("Target.closeTarget", { targetId: owned }).catch(() => void 0);
+        }
         if (cdp !== null) cdp.close();
         if (chrome !== null) await chrome.close().catch(() => void 0);
         return this.stateSync();
@@ -4464,7 +4603,7 @@ var TOOLS = [
   {
     name: "browser_open",
     title: "Open the browser",
-    description: "Start this route's own Chrome, or reuse the one already running, and return its state. Call it before any other browser tool and after browser_close. This browser is not the person's browser: it has its own profile, windows and sign-ins. The first open of a profile pays a cold start.",
+    description: "Open the browser and return its state. Call it before any other browser tool and after browser_close. By default (OXRAIL_BROWSER_MODE=attach) it attaches to the person's own running Chrome, so existing sign-ins are reused, and works in a new tab it opens itself. With OXRAIL_BROWSER_MODE=isolated it starts its own Chrome with a separate profile instead.",
     properties: {
       url: {
         kind: "string",
@@ -5671,6 +5810,7 @@ function formatState(state) {
   }
   return [
     `running: ${state.running}`,
+    ...state.mode === "attach" ? ["mode: attach (your own Chrome)"] : [],
     `pid: ${state.pid === null ? "null" : state.pid}`,
     `profile: ${state.profile}`,
     `url: ${state.url === null ? "null" : state.url}`,
@@ -6051,7 +6191,7 @@ function note(stderr, message, error) {
 // packages/browser-control/src/main.ts
 var VERSION = "0.1.0-alpha.8";
 var USAGE = "usage: oxrail-browser-control [--version|--help]  (stdio MCP server for the Browser Control route)";
-var INSTRUCTIONS = "This server drives its own headless Chrome through the Browser Control route. It is opt-in and separate from the person's browser: call browser_open before any other browser tool, and browser_close when the work is done.";
+var INSTRUCTIONS = "This server drives Chrome through the Browser Control route. By default it attaches to the person's own running Chrome (OXRAIL_BROWSER_MODE=attach) and works in a tab it opens; OXRAIL_BROWSER_MODE=isolated starts a separate Chrome with its own profile. Call browser_open before any other browser tool, and browser_close when the work is done.";
 async function main(argv = process.argv.slice(2)) {
   if (argv.includes("--version")) {
     process.stdout.write(`oxrail-browser-control ${VERSION}

@@ -1,8 +1,8 @@
 # Browser Control
 
-Browser Control is an opt-in browser route. A host that enables it gets eleven tools for reading and driving a Chrome window that the route starts for itself. It is not the person's browser, it is not a second view of what the person has open, and it is not the default route: Native Computer Use still drives the desktop unless a host is configured to launch this one.
+Browser Control is an opt-in browser route. A host that enables it gets the tools below for reading and driving Chrome. By default (`OXRAIL_BROWSER_MODE=attach`) it attaches to the Chrome the person already has open and works in a new tab it opens itself, so existing sign-ins are reused. With `OXRAIL_BROWSER_MODE=isolated` it starts a Chrome of its own with a separate profile instead. It is not the default route: Native Computer Use still drives the desktop unless a host is configured to launch this one.
 
-The route speaks MCP over stdio. It starts no server, opens no port, and needs only Node 20 or newer and a Chrome or Chromium binary on the machine.
+The route speaks MCP over stdio. It starts no server and opens no port. It needs Node 20 or newer and Chrome or Chromium on the machine.
 
 ## Enabling the route
 
@@ -45,11 +45,39 @@ Put that object in the project's `.mcp.json`.
 
 Any host that launches a stdio MCP server works. A host that knows the newer protocol calls `server/discover` first and reads the versions it may use from `supportedVersions`; a host that does not calls `initialize` and then `notifications/initialized`, and both are answered by the same process. `--version` and `--help` print one line to stdout and exit, so they can be checked by hand before a host is wired up.
 
+## Browser modes
+
+| Mode               | Which Chrome                        | Sign-ins                        | Closing                              |
+| ------------------ | ----------------------------------- | ------------------------------- | ------------------------------------ |
+| `attach` (default) | The one the person already has open | The person's own, already there | Closes only the tab the route opened |
+| `isolated`         | A Chrome the route starts itself    | Kept per named profile          | Closes that Chrome                   |
+
+### attach
+
+`browser_open` finds the running Chrome in this order: `OXRAIL_BROWSER_CDP_URL` if set, then the `DevToolsActivePort` file in the everyday profile directory (checked by connecting to the port, so a stale file is ignored), then `http://127.0.0.1:9222`. It then opens one new tab and works only in that tab. It does not start Chrome, does not read or write the person's profile directory, and `browser_tabs` refuses to close a tab it did not open. `browser_tabs` can still list and switch to the person's other tabs, so treat attach mode as having the same reach as the person's open browser.
+
+To allow it, in Chrome 144 or newer open `chrome://inspect/#remote-debugging` and turn on "Allow remote debugging for this browser instance". Chrome may ask for confirmation on the first connection. Older Chrome versions refuse a debugging port on the default profile; use isolated mode there.
+
+When no Chrome can be reached, `browser_open` fails with this message and does nothing else:
+
+```
+oxrail-browser: could not attach to your running Chrome. Open Chrome, go to chrome://inspect/#remote-debugging, turn on "Allow remote debugging for this browser instance" (Chrome 144+), and retry; or set OXRAIL_BROWSER_CDP_URL to a ws:// or http:// DevTools endpoint. To use a separate Oxrail-owned Chrome instead, set OXRAIL_BROWSER_MODE=isolated.
+```
+
+`browser_mode` (shown or headless) cannot change a window the person owns, so in attach mode it only explains that. `browser_login` reports that the person's own sign-ins are in use.
+
+### isolated
+
+The previous behavior, unchanged: the route starts its own Chrome under `~/.oxrail/browser-control/profiles/<name>`, keeps sign-ins per profile, and closes that Chrome when done. Set `OXRAIL_BROWSER_MODE=isolated` in the host's MCP environment to use it.
+
 ## Configuration
 
 | Variable                            | Default                     | Meaning                                                                         |
 | ----------------------------------- | --------------------------- | ------------------------------------------------------------------------------- |
-| `OXRAIL_CHROME`                     | discovered                  | Chrome or Chromium binary to launch                                             |
+| `OXRAIL_BROWSER_MODE`               | `attach`                    | `attach` uses the person's running Chrome; `isolated` starts a separate one     |
+| `OXRAIL_BROWSER_CDP_URL`            | discovered                  | Explicit `ws://` or `http://` DevTools endpoint (attach mode)                   |
+| `OXRAIL_CHROME_USER_DATA_DIR`       | platform default            | Where to look for the everyday profile's `DevToolsActivePort` (attach mode)     |
+| `OXRAIL_CHROME`                     | discovered                  | Chrome or Chromium binary to launch (isolated mode)                             |
 | `OXRAIL_BROWSER_STATE_DIR`          | `~/.oxrail/browser-control` | Where profiles and screenshots are written                                      |
 | `OXRAIL_BROWSER_HEADLESS`           | unset (a window is shown)   | `1` hides the window; anything else shows one                                   |
 | `OXRAIL_BROWSER_PROFILE`            | `default`                   | Profile name under the state directory, so sign-ins outlive one process         |
@@ -59,20 +87,20 @@ Any host that launches a stdio MCP server works. A host that knows the newer pro
 
 ## Tools
 
-| Tool            | Purpose                                                                                       |
-| --------------- | --------------------------------------------------------------------------------------------- |
-| `browser_open`  | Start the route's Chrome, optionally at a URL, and return its state                           |
-| `browser_view`  | Read the page as text with numbered controls; each number is a `ref`                          |
-| `browser_read`  | Answer a question from the page, or read it as prose or an outline, in a fraction of the text |
-| `browser_click` | Click a `ref` from the last read, or the first control matching some text                     |
-| `browser_type`  | Type into a field, optionally clearing it first or pressing Enter                             |
-| `browser_key`   | Press one named key; `browser_type` is the normal way to enter text                           |
-| `browser_nav`   | Open a URL, go back, or reload, and return the new state                                      |
-| `browser_shot`  | Take a PNG of the viewport or the full page, and return it with its path                      |
-| `browser_state` | Report whether a browser is running, how long it has been idle, and what it will close in     |
-| `browser_login` | Report whether the route's own profile holds saved sign-ins                                   |
-| `browser_mode`  | Switch a running browser between shown and headless, keeping its page                         |
-| `browser_close` | Stop the route's Chrome and return the final state                                            |
+| Tool            | Purpose                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `browser_open`  | Attach to the person's Chrome (or start an isolated one), optionally at a URL, and return its state |
+| `browser_view`  | Read the page as text with numbered controls; each number is a `ref`                                |
+| `browser_read`  | Answer a question from the page, or read it as prose or an outline, in a fraction of the text       |
+| `browser_click` | Click a `ref` from the last read, or the first control matching some text                           |
+| `browser_type`  | Type into a field, optionally clearing it first or pressing Enter                                   |
+| `browser_key`   | Press one named key; `browser_type` is the normal way to enter text                                 |
+| `browser_nav`   | Open a URL, go back, or reload, and return the new state                                            |
+| `browser_shot`  | Take a PNG of the viewport or the full page, and return it with its path                            |
+| `browser_state` | Report whether a browser is running, how long it has been idle, and what it will close in           |
+| `browser_login` | Report whether the profile in use holds saved sign-ins (attach mode: the person's own)              |
+| `browser_mode`  | Switch a running browser between shown and headless, keeping its page                               |
+| `browser_close` | Stop the route's Chrome and return the final state                                                  |
 
 ### Finding one thing without reading the page
 

@@ -25,6 +25,22 @@ The authoritative product contract is [spec/OXRAIL_SPEC.md](spec/OXRAIL_SPEC.md)
 
 Native Interaction Fidelity and real-host benchmark evidence are still in progress. Secure Handoff is not active merely because the plugin is installed.
 
+## Before installing: reuse what is already on the machine
+
+Oxrail ships one full build; there are no tiers. Several agents (Codex, Claude
+Code, others) should share one copy instead of each installing their own. Before
+installing anything, run the read-only check:
+
+```bash
+node skills/oxrail/scripts/detect-install.mjs
+```
+
+It lists every Oxrail it finds (`~/.oxrail/repo`, Codex and Claude Code plugin
+caches), says whether each contains Browser Control, and recommends `REUSE`,
+`UPDATE` or `INSTALL`. The agent must show that result and ask the person
+whether to reuse, update, or install fresh, and only then act. It never edits a
+host config or Hook trust on its own.
+
 ## Install from GitHub
 
 Requires a current Codex CLI with plugin marketplace support and Node.js 20 or newer.

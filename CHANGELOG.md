@@ -4,6 +4,18 @@ All notable project changes are documented here. The normative specification his
 
 ## Unreleased
 
+**Browser Control attach mode: the default is now `attach`, which connects to your running Chrome and reuses its sign-ins.**
+
+The person's everyday Chrome already holds the accounts they care about, so the route uses that browser and works in a new tab it opens itself. It never starts Chrome for you, never closes your other tabs, and never touches your profile. On close it shuts only the tab it opened.
+
+If Chrome is not running or remote debugging is not enabled, the error says how to turn it on (Chrome 144+: `chrome://inspect/#remote-debugging`, "Allow remote debugging for this browser instance") and how to fall back to isolated mode. `OXRAIL_BROWSER_MODE=isolated` restores the previous behavior: the route starts its own Chrome with a separate profile.
+
+- **attach** (default): drives the person's running Chrome in one new tab; reuses existing sign-ins; never closes the browser or other tabs.
+- **isolated**: starts its own Chrome with a dedicated profile under `~/.oxrail/browser-control/profiles`. Unchanged from before.
+- New variables: `OXRAIL_BROWSER_MODE`, `OXRAIL_BROWSER_CDP_URL` (explicit endpoint), `OXRAIL_CHROME_USER_DATA_DIR` (where to look for the everyday profile's `DevToolsActivePort`).
+- In attach mode `browser_mode` (shown/headless) is a no-op with an explanation, `browser_login` reports that the person's own sign-ins are in use, and `browser_tabs` close refuses any tab the route did not open.
+- `browser_state` reports `mode: attach (your own Chrome)` when attached.
+
 Since `0.1.0-alpha.8` the Browser Control route grew from a read-only surface into
 the full tool set it ships today, and two of its reports turned out to describe a
 setting rather than the window in front of them. Nothing here is a version bump:

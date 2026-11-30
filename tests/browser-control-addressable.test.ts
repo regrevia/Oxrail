@@ -14,6 +14,7 @@ function coldRoute(): CdpBrowserRoute {
     env: {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `addressable-${process.pid}`,
     } as NodeJS.ProcessEnv,
   });

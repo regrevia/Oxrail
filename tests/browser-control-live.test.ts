@@ -122,6 +122,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -205,6 +206,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-reopen-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -233,6 +235,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-covered-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -290,6 +293,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -324,6 +328,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -362,6 +367,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -411,6 +417,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-pixels-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -445,6 +452,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-smooth-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -487,6 +495,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-child-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -528,6 +537,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       // window, because a unit test cannot tell a flag from a flag that works.
       const shown = {
         ...process.env,
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-shown-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -605,6 +615,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-idle-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -631,6 +642,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-addressable-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -673,6 +685,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control live", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-drag-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -732,6 +745,7 @@ it.skipIf(!live || !hasChrome)(
     const env = {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `live-upload-ref-${process.pid}-${Date.now()}`,
       OXRAIL_BROWSER_IDLE_MS: "60000",
     } as NodeJS.ProcessEnv;
@@ -802,6 +816,7 @@ it.skipIf(!live || !hasChrome)(
     const env = {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `live-upload-${process.pid}-${Date.now()}`,
       OXRAIL_BROWSER_IDLE_MS: "60000",
     } as NodeJS.ProcessEnv;
@@ -841,6 +856,7 @@ it.skipIf(!live || !hasChrome)(
     const env = {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `live-upload-shadow-${process.pid}-${Date.now()}`,
       OXRAIL_BROWSER_IDLE_MS: "60000",
     } as NodeJS.ProcessEnv;
@@ -907,6 +923,7 @@ it.skipIf(!live || !hasChrome)(
     const env = {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `live-upload-frame-${process.pid}-${Date.now()}`,
       OXRAIL_BROWSER_IDLE_MS: "60000",
     } as NodeJS.ProcessEnv;
@@ -955,6 +972,7 @@ it.skipIf(!live || !hasChrome)(
     const env = {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `live-labels-${process.pid}-${Date.now()}`,
       OXRAIL_BROWSER_IDLE_MS: "60000",
     } as NodeJS.ProcessEnv;

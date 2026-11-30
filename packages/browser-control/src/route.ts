@@ -26,7 +26,11 @@ import {
 import { join } from "node:path";
 import { CdpConnection, DEFAULT_REQUEST_TIMEOUT_MS } from "./cdp.js";
 import {
+  ATTACH_HELP,
   ChromeProcess,
+  browserModeFromEnv,
+  discoverRunningChrome,
+  type BrowserMode,
   chromeArgs,
   profileDir,
   stateDir,
@@ -565,6 +569,11 @@ function capOf(raw: unknown): string | undefined {
 
 export class CdpBrowserRoute implements BrowserRoute {
   private chrome: ChromeProcess | null = null;
+  /* Attach mode: the person's own Chrome, which this route never starts and
+     never closes. The route works in one tab it opened itself. */
+  private attached = false;
+  private ownedTarget: string | null = null;
+  private readonly browserMode: BrowserMode;
   private cdp: CdpConnection | null = null;
   private page: PageSession | null = null;
   private readonly idleWindow: number;
@@ -645,6 +654,14 @@ export class CdpBrowserRoute implements BrowserRoute {
     this.profile = profileFromEnv(env);
     this.headless = headlessFromEnv(env);
     this.size = viewSize(env);
+    this.browserMode = browserModeFromEnv(env);
+    this.env = env;
+  }
+
+  private readonly env: NodeJS.ProcessEnv = process.env;
+
+  private hasBrowser(): boolean {
+    return this.chrome !== null || this.attached;
   }
 
   /** Tools must not interleave on one page; one queue keeps refs coherent. */
@@ -662,7 +679,7 @@ export class CdpBrowserRoute implements BrowserRoute {
   private armRest(): void {
     if (this.restTimer !== null) clearTimeout(this.restTimer);
     this.restTimer = null;
-    if (this.chrome === null) return;
+    if (!this.hasBrowser()) return;
     const wait = Math.max(1_000, this.lastUse + this.idleWindow - Date.now());
     this.restTimer = setTimeout(() => {
       this.restTimer = null;
@@ -672,7 +689,7 @@ export class CdpBrowserRoute implements BrowserRoute {
   }
 
   private async ensure(): Promise<{ cdp: CdpConnection; page: PageSession }> {
-    if (this.chrome === null || this.cdp === null || this.page === null) {
+    if (!this.hasBrowser() || this.cdp === null || this.page === null) {
       throw new RouteClosedError(
         "browser is not open; call browser_open first",
       );
@@ -682,11 +699,49 @@ export class CdpBrowserRoute implements BrowserRoute {
 
   async open(options: OpenOptions = {}): Promise<RouteState> {
     return this.serial(async () => {
-      if (this.chrome !== null && this.cdp !== null && this.page !== null) {
+      if (this.hasBrowser() && this.cdp !== null && this.page !== null) {
         if (options.url !== undefined && options.url !== "")
           await this.navigate(options.url);
         // Report where the page actually is: a caller that passed a URL must not
         // see `url: null` back from the same call.
+        return this.state();
+      }
+      if (this.browserMode === "attach") {
+        const ws = await discoverRunningChrome(this.env);
+        if (ws === null) throw new Error(ATTACH_HELP);
+        let cdp: CdpConnection;
+        try {
+          cdp = await CdpConnection.connect(ws, {
+            timeoutMs: 10_000,
+            requestTimeoutMs: requestTimeoutMs(),
+          });
+        } catch (error) {
+          const why = error instanceof Error ? error.message : String(error);
+          throw new Error(`${ATTACH_HELP} (${why})`);
+        }
+        const created = await cdp.send<{ targetId: string }>(
+          "Target.createTarget",
+          { url: "about:blank" },
+        );
+        const attachedTo = await cdp.send<{ sessionId: string }>(
+          "Target.attachToTarget",
+          { targetId: created.targetId, flatten: true },
+        );
+        await cdp.send("Page.enable", {}, attachedTo.sessionId);
+        await cdp.send("Runtime.enable", {}, attachedTo.sessionId);
+        this.attached = true;
+        this.cdp = cdp;
+        this.ownedTarget = created.targetId;
+        this.page = {
+          sessionId: attachedTo.sessionId,
+          targetId: created.targetId,
+        };
+        this.runningHeadless = false;
+        this.runningProfile = "your Chrome";
+        this.closed = false;
+        this.touch();
+        if (options.url !== undefined && options.url !== "")
+          await this.navigate(options.url);
         return this.state();
       }
       const profile = options.profile ?? this.profile;
@@ -1607,9 +1662,10 @@ export class CdpBrowserRoute implements BrowserRoute {
 
   private stateSync(): RouteState {
     const running =
-      this.chrome !== null && this.cdp !== null && this.page !== null;
+      this.hasBrowser() && this.cdp !== null && this.page !== null;
     return {
       running,
+      mode: this.browserMode,
       pid: this.chrome?.pid ?? null,
       profile: running ? (this.runningProfile ?? this.profile) : this.profile,
       url: null,
@@ -1648,6 +1704,16 @@ export class CdpBrowserRoute implements BrowserRoute {
    */
 
   async mode(options: ModeOptions = {}): Promise<ToolResult> {
+    if (this.browserMode === "attach") {
+      return {
+        content: [
+          {
+            type: "text",
+            text: "attach mode drives your own Chrome window, so display cannot be changed; set OXRAIL_BROWSER_MODE=isolated for a hidden window",
+          },
+        ],
+      };
+    }
     const wanted = options.display;
     /* A one-shot `open({ headless })` can leave a window whose mode differs
        from the standing choice, so describe the window that is running. */
@@ -1660,7 +1726,7 @@ export class CdpBrowserRoute implements BrowserRoute {
             type: "text",
             text:
               `the window is ${shown ? "shown" : "hidden"} (${now ? "headless" : "visible"})` +
-              `${this.chrome === null ? ", and no browser is running" : ""}\nchange it with display: "visible" or "headless"`,
+              `${!this.hasBrowser() ? ", and no browser is running" : ""}\nchange it with display: "visible" or "headless"`,
           },
         ],
       };
@@ -1674,7 +1740,7 @@ export class CdpBrowserRoute implements BrowserRoute {
        the sign-ins under a page that has not moved, so carry the running
        profile across the restart the way the URL is carried. */
     const profile = this.runningProfile ?? this.profile;
-    if (changed && this.chrome !== null) {
+    if (changed && this.hasBrowser()) {
       try {
         where = await this.evaluate<string>("location.href");
       } catch {
@@ -1856,6 +1922,13 @@ export class CdpBrowserRoute implements BrowserRoute {
   }
 
   async login(): Promise<LoginState> {
+    if (this.browserMode === "attach") {
+      return {
+        profile: "your Chrome",
+        saved: true,
+        text: "attach mode uses the sign-ins already in your own Chrome",
+      };
+    }
     const dir = profileDir(this.profile);
     const cookies = join(dir, "Default", "Cookies");
     let saved = false;
@@ -3207,6 +3280,11 @@ export class CdpBrowserRoute implements BrowserRoute {
             `there ${pages.length === 1 ? "is" : "are"} ${pages.length} page${pages.length === 1 ? "" : "s"}; ${index} is not one of them`,
           );
         if (action === "close") {
+          if (this.attached && target.targetId !== this.ownedTarget) {
+            throw new Error(
+              "attach mode only closes the tab this route opened; your other tabs are left alone",
+            );
+          }
           await cdp.send("Target.closeTarget", { targetId: target.targetId });
           this.touch();
           return {
@@ -3420,12 +3498,23 @@ export class CdpBrowserRoute implements BrowserRoute {
     this.restTimer = null;
     const chrome = this.chrome;
     const cdp = this.cdp;
+    const owned = this.ownedTarget;
+    const wasAttached = this.attached;
     this.chrome = null;
     this.cdp = null;
     this.page = null;
+    this.attached = false;
+    this.ownedTarget = null;
     this.runningHeadless = null;
     this.runningProfile = null;
     this.closed = true;
+    /* Attached: close only the tab this route opened, never the person's
+       browser. */
+    if (wasAttached && cdp !== null && owned !== null) {
+      await cdp
+        .send("Target.closeTarget", { targetId: owned })
+        .catch(() => undefined);
+    }
     if (cdp !== null) cdp.close();
     if (chrome !== null) await chrome.close().catch(() => undefined);
     return this.stateSync();

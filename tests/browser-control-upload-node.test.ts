@@ -69,6 +69,7 @@ function routeAnswering(options: Answering): {
     env: {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `upload-${process.pid}`,
     } as NodeJS.ProcessEnv,
   });
