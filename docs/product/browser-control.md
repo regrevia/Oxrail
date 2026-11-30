@@ -47,14 +47,14 @@ Any host that launches a stdio MCP server works. A host that knows the newer pro
 
 ## Browser modes
 
-| Mode               | Which Chrome                        | Sign-ins                        | Closing                              |
-| ------------------ | ----------------------------------- | ------------------------------- | ------------------------------------ |
-| `attach` (default) | The one the person already has open | The person's own, already there | Closes only the tab the route opened |
-| `isolated`         | A Chrome the route starts itself    | Kept per named profile          | Closes that Chrome                   |
+| Mode               | Which Chrome                        | Sign-ins                        | Closing                                       |
+| ------------------ | ----------------------------------- | ------------------------------- | --------------------------------------------- |
+| `attach` (default) | The one the person already has open | The person's own, already there | Closes route-owned tabs and attributed popups |
+| `isolated`         | A Chrome the route starts itself    | Kept per named profile          | Closes that Chrome                            |
 
 ### attach
 
-`browser_open` finds the running Chrome in this order: `OXRAIL_BROWSER_CDP_URL` if set, then the `DevToolsActivePort` file in the everyday profile directory (checked by connecting to the port, so a stale file is ignored), then `http://127.0.0.1:9222`. It then opens one new tab and works only in that tab. It does not start Chrome, does not read or write the person's profile directory, and `browser_tabs` is scoped to the tabs this route opened and the pop-ups those tabs opened: the person's other tabs are not listed, cannot be switched to, and cannot be closed. Isolated mode is unaffected, because every tab there belongs to the route's own Chrome. Even so, the route runs inside the person's signed-in browser, so its reach within its own tabs is the person's reach.
+`browser_open` finds the running Chrome in this order: `OXRAIL_BROWSER_CDP_URL` if set, then the `DevToolsActivePort` file in the everyday profile directory (checked by connecting to the port, so a stale file is ignored), then `http://127.0.0.1:9222`. It then opens one new tab and works only in that tab. It does not start Chrome, only reads `DevToolsActivePort` for profile-based discovery, and `browser_tabs` is scoped to the tabs this route opened and the pop-ups those tabs opened: the person's other tabs are not listed, cannot be switched to, and cannot be closed. Isolated mode is unaffected, because every tab there belongs to the route's own Chrome. Even so, the route runs inside the person's signed-in browser, so its reach within its own tabs is the person's reach.
 
 To allow it, in Chrome 144 or newer open `chrome://inspect/#remote-debugging` and turn on "Allow remote debugging for this browser instance". Chrome may ask for confirmation on the first connection. Older Chrome versions refuse a debugging port on the default profile; use isolated mode there.
 
@@ -75,7 +75,7 @@ The previous behavior, unchanged: the route starts its own Chrome under `~/.oxra
 | Variable                            | Default                     | Meaning                                                                         |
 | ----------------------------------- | --------------------------- | ------------------------------------------------------------------------------- |
 | `OXRAIL_BROWSER_MODE`               | `attach`                    | `attach` uses the person's running Chrome; `isolated` starts a separate one     |
-| `OXRAIL_BROWSER_CDP_URL`            | discovered                  | Explicit `ws://` or `http://` DevTools endpoint (attach mode)                   |
+| `OXRAIL_BROWSER_CDP_URL`            | discovered                  | Explicit loopback `ws://` or `http://` DevTools endpoint (attach mode)          |
 | `OXRAIL_CHROME_USER_DATA_DIR`       | platform default            | Where to look for the everyday profile's `DevToolsActivePort` (attach mode)     |
 | `OXRAIL_CHROME`                     | discovered                  | Chrome or Chromium binary to launch (isolated mode)                             |
 | `OXRAIL_BROWSER_STATE_DIR`          | `~/.oxrail/browser-control` | Where profiles and screenshots are written                                      |

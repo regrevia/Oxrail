@@ -1,10 +1,10 @@
-# Oxrail — 唯一实现规范（SPEC）v1.0.35
+# Oxrail — 唯一实现规范（SPEC）v1.0.36
 
 > **Strong agent. Short leash.**  
 > **牛可以干活，但不能让它乱跑。**
 
 **文档状态：** 当前唯一参照版本（Authoritative）  
-**生效日期：** 2026-09-08
+**生效日期：** 2026-11-30
 **证据截止日期：** 2026-09-05
 **规范文件名：** `OXRAIL_SPEC.md`  
 **机器索引：** `OXRAIL_SPEC_INDEX.json`（与规范同版本生成）  
@@ -48,9 +48,9 @@
 ```yaml
 spec:
   canonical_file: OXRAIL_SPEC.md
-  spec_version: 1.0.26
+  spec_version: 1.0.36
   status: AUTHORITATIVE
-  effective_date: 2026-11-12
+  effective_date: 2026-11-30
   evidence_cutoff: 2026-09-05
   previous_versions:
     - OXRAIL_SPEC_v0.1_review-draft.md
@@ -537,7 +537,7 @@ Oxrail 不是：
 - 默认启用的 Native Computer Use 替代品；
 - 通过文字规则伪装成安全边界的 Prompt Skill。
 
-SEC-52 定义的 opt-in Browser Control route 不推翻上述定位：它默认关闭，必须由使用者显式配置，只驱动自有 Chromium 进程，且不得被称为通用 write transport 或 Native 路由的替代品。
+SEC-52 定义的 opt-in Browser Control route 不推翻上述定位：它默认关闭，必须由使用者显式配置，仅按 SEC-52 的标签与进程权限运行，且不得被称为通用 write transport 或 Native 路由的替代品。
 
 ## 2.5 原生写执行权原则
 
@@ -1244,11 +1244,11 @@ fixed signed native template, not Agent/page-defined UI
 ```text
 host MCP config explicitly names this server
 → no tool surface exists before that config exists
-→ own Chromium process and own profile dir; never the person's browser
+→ isolated: own Chromium process and profile; attach: user-authorized loopback CDP, owned tabs only
 → Native packages do not import the CDP route
 → route actions are NOT Hook-visible, NOT Guard-mediated, NOT Native-equivalent
 → idle reclaim never runs while someone is watching; state reports pid/profile/idleMs/closesInMs
-→ an early browser death fails in milliseconds and names the cause
+→ isolated early death names the cause; unavailable attach fails with explicit recovery instructions
 → saved sign-ins stay inside one profile; no cross-profile export
 ```
 
@@ -5867,7 +5867,7 @@ Benchmark 分析：
 - 输入录制/重放框架；
 - 通用 CDP write transport。
 
-唯一例外是 SEC-52 的 opt-in Browser Control route：它默认关闭、由使用者显式配置、只服务自有 Chromium 进程，不接管使用者浏览器，也不构成对 Native Computer Use 的替代。
+唯一例外是 SEC-52 的 opt-in Browser Control route：它默认关闭、由使用者显式配置、仅按 SEC-52 的标签与进程权限运行，不接管任何既有标签，也不构成对 Native Computer Use 的替代。
 
 ## 30.4 引入重大依赖的 Gate
 
@@ -6074,7 +6074,8 @@ fixture 不使用真实密码、OTP 或第三方账户。
 | `TEST-NIF-022` | no-op Oxrail overlay policy | 页面 layout/focus/scroll/hit-test 无变化 |
 | `TEST-NIF-023` | normal-action false block | 全部普通 primitive 均不被 Oxrail 错误阻止 |
 | `TEST-BCTL-001` | opt-in route 未配置时不可达 | 未显式配置 MCP server 时不存在 Browser Control 工具、不启动进程，也不出现 Hook 命中或 Native 替代声明 |
-| `TEST-BCTL-002` | 自有浏览器进程与 profile 隔离 | 路由只驱动自己启动的 Chromium 与自己创建的 profile，不接管使用者浏览器；Native package 不 import CDP 路由 |
+| `TEST-BCTL-002` | 自有浏览器进程与 profile 隔离 | isolated 只驱动自己启动的 Chromium 与自己创建的 profile；Native package 不 import CDP 路由 |
+| `TEST-BCTL-008` | attach 标签归属与失败清理 | 仅返回或操作有归属的标签；拒绝越界索引；关闭会话只回收自有标签，建连失败尽力清理，无隐式 fallback |
 | `TEST-BCTL-003` | 控件编号在重绘后仍可解析 | 重绘后旧编号要么重新解析到正确目标，要么明确报错；不得静默点到错误元素 |
 | `TEST-BCTL-004` | 浏览器早死与空闲回收 | 启动即死亡在毫秒级报错并给出原因；空闲回收不发生在仍在观察时，`state` 如实报告 `pid`/`idleMs`/`closesInMs` |
 | `TEST-BCTL-005` | 读取模式回答且受预算约束 | 长页面上 `query` 必须返回含答案的段落并报告未展示部分（`matched`/`total`）；四种模式都受限 `maxChars`，页面提供的非散文字段（控件名、标题、地址）同样不得越过该预算；`query` 缺问题时拒绝，未知模式指名报错；`browser_view` 的行为与编号语义不变 |
@@ -11879,7 +11880,7 @@ Make the final Go/No-Go decision for the first stable release.
 | Priority | `P2` |
 | Status | `IN_PROGRESS` |
 | Depends | `WP-FND-001`, `WP-DOC-001` |
-| Related | `REQ-BCTL-001`, `REQ-BCTL-002`, `REQ-BCTL-003`, `REQ-BCTL-004`, `GATE-G16`, `KILL-K34`, `SEC-52`, `ADR-BROWSERCTL-001`, `TEST-BCTL-001`, `TEST-BCTL-002`, `TEST-BCTL-003`, `TEST-BCTL-004` |
+| Related | `REQ-BCTL-001`, `REQ-BCTL-002`, `REQ-BCTL-003`, `REQ-BCTL-004`, `GATE-G16`, `KILL-K34`, `SEC-52`, `ADR-BROWSERCTL-001`, `TEST-BCTL-001`, `TEST-BCTL-002`, `TEST-BCTL-003`, `TEST-BCTL-004`, `TEST-BCTL-008` |
 
 **目标**
 
@@ -11895,7 +11896,7 @@ Ship a Browser Control surface that a host may opt into through an explicitly co
 **验收**
 
 - [ ] No tool surface and no browser process exists before a host explicitly configures the MCP server.
-- [ ] The route drives only its own Chromium and its own profile directory; it never attaches to the person's browser.
+- [ ] Isolated launches its own Chromium and profile. Attach requires authorized loopback CDP and keeps existing tabs outside the tool surface and all page operations.
 - [ ] Native packages and the Native route never import the CDP route.
 - [ ] An early browser death is reported as a death in milliseconds, not as a 15 s wait.
 - [ ] Idle reclaim never fires while the route is in use, and `state` reports `pid`, `profile`, `idleMs`, `closesInMs`.
@@ -11905,7 +11906,7 @@ Ship a Browser Control surface that a host may opt into through an explicitly co
 
 **测试 / 证据**
 
-- `TEST-BCTL-001`–`TEST-BCTL-004`
+- `TEST-BCTL-001`–`TEST-BCTL-004`, `TEST-BCTL-008`
 - installed-host MCP configuration check
 - evidence manifest per §49.1
 
@@ -12201,6 +12202,10 @@ NIF and Handoff terminology consistent
 ```
 
 ## 50.11 当前变更记录
+
+### v1.0.36 — 2026-11-30
+
+更新 SEC-52、GATE-G16 和 WP-BCTL-001：宿主显式启用 MCP 后，默认 `attach` 使用用户授权的本机 Chrome，范围限于本路由创建的标签及其可归属的弹窗；`isolated` 保持独立进程和 profile。新增 TEST-BCTL-008，不改变 Native、Hook 或发布证据要求。
 
 ### v1.0.35 — 2026-11-21
 
@@ -12956,32 +12961,32 @@ Next eligible WP:
 
 - 唯一入口是宿主显式配置的 MCP server（stdio）。未配置时不存在工具面、不启动浏览器进程、不注册任何 Hook。
 - 无法通过环境变量把普通安装变成 Browser Control 安装；`OXRAIL_*` 变量只在该 server 已被宿主启动之后生效。
-- 路由拥有自己启动的 Chromium 进程和自己的 profile 目录；不接管、不连接、不注入使用者正在使用的浏览器。
-- 二进制发现顺序为 `OXRAIL_CHROME` → 平台常见安装路径 → PATH；找不到时明确失败，不静默退回 Native 路由。
-- 默认显示窗口：看不见的浏览器会让一个错误的页面看起来像一次正确的读取。只有 `OXRAIL_BROWSER_HEADLESS=1` 才隐藏窗口，其余取值（含拼错）一律显示。
-- `browser_open` 的 `headless` 与 `profile` 是一次性覆盖：只影响本次启动，不改写路由的常驻设置。`browser_state` 报告的是**当前存在的那个窗口**，不是产生它的设置；没有窗口时才报告常驻设置。
-- `browser_mode` 在同一个地址上把运行中的窗口在显示与隐藏之间切换，保留页面与登录态；切换会重启浏览器进程，因此 `pid` 必然变化。
+- 宿主显式启用后，`OXRAIL_BROWSER_MODE` 默认 `attach`：只连接用户已授权的本机 Chrome 调试端点；不更改 Chrome 调试权限、不接管既有标签。`isolated` 则启动并拥有独立 Chromium 和 profile。没有可连接 Chrome 时明确提示授权方式和 `isolated` 选项，不自动切换。
+- `isolated` 的二进制发现顺序为 `OXRAIL_CHROME` → 平台常见安装路径 → PATH；找不到时明确失败，不静默退回 Native 路由。
+- `isolated` 默认显示窗口：看不见的浏览器会让一个错误的页面看起来像一次正确的读取。只有 `OXRAIL_BROWSER_HEADLESS=1` 才隐藏窗口，其余取值（含拼错）一律显示。
+- `isolated` 中，`browser_open` 的 `headless` 与 `profile` 是一次性覆盖：只影响本次启动，不改写路由的常驻设置。`browser_state` 报告的是**当前存在的那个窗口**，不是产生它的设置；没有窗口时才报告常驻设置。
+- `isolated` 中，`browser_mode` 在同一个地址上把运行中的窗口在显示与隐藏之间切换，保留页面与登录态；切换会重启浏览器进程，因此 `pid` 必然变化。
 - Native 路由与 Native package 不得 import 本路由；本路由的加载不由任何 Hook 事件触发。
 
 ## 52.2 需求
 
 - **REQ-BCTL-001**：Browser Control 路由必须默认关闭，且只能由宿主显式配置的 MCP server 暴露；未配置时不存在工具面、进程或 Hook 命中。
-- **REQ-BCTL-002**：路由必须只驱动自己启动的 Chromium 与自己创建的 profile，不接管使用者浏览器；Native 路由不得 import 该路由。
+- **REQ-BCTL-002**：`isolated` 必须使用路由自己启动的 Chromium 与独立 profile；`attach` 的页面操作和工具输出仅限本路由创建的标签及依据 Chrome opener 关系归属的弹窗。发现归属可在进程内过滤 CDP 目标元数据，但不得向工具调用方暴露无归属标签的标题、URL 或 ID，不得附着其页面会话。Native 路由不得 import 该路由。
 - **REQ-BCTL-003**：不得为路由声明 Hook-visible、Guard/Safety 中介或与 Native Computer Use 等价；其测试结果不得计入 NIF 或 paired benchmark。
 - **REQ-BCTL-004**：路由必须自行回收空闲浏览器、在仍被观察时不回收、如实报告进程与回收剩余时间、把启动即死亡按死亡报错，并按 profile 保存登录态。
 
 ## 52.3 非声明
 
-明确不说：不支持任意站点，不保证绕过风控，不承诺与 Native 相同成功率，不提供页面读写之外的系统权限，不读取宿主浏览器数据，不作为 Native Computer Use 的 fallback 或加速器，也不得作为任何“Oxrail 净收益”的对照组。
+明确不说：不支持任意站点，不保证绕过风控，不承诺与 Native 相同成功率，不提供页面读写之外的系统权限，不读取既有标签内容、不导出 profile 数据，不作为 Native Computer Use 的 fallback 或加速器，也不得作为任何“Oxrail 净收益”的对照组。
 
 ## 52.4 生命周期与资源回收
 
 - 空闲回收默认 5 分钟；`OXRAIL_BROWSER_IDLE_MS` 限制在 60 秒–15 分钟；`state` 必须报告 `running`、`pid`、`profile`、`idleMs` 与 `closesInMs`。
-- 正常关闭必须走 `Browser.close`，让 cookie 落到 profile；异常死亡不等于正常关闭，可能丢失本次登录态，不得宣称已保存。
+- `isolated` 正常关闭走 `Browser.close`，让 cookie 落到 profile；异常死亡不得宣称本次登录态已保存。`attach` 关闭、空闲回收和 MCP 正常退出时尽力关闭有归属的标签并断开连接，不发送 `Browser.close` 或进程信号；新标签创建后初始化失败亦尽力清理。
 - 等待调试端口有 15 秒上限；进程提前退出必须立即按死亡报告（退出码/信号/耗时/stderr 摘要），不得等满 15 秒再报超时。
 - 截图写入 state 目录下的固定位置并返回路径；不写入 Lab 数据目录，不写进产品 release artifact。
 - profile 之间互不可见；不提供跨 profile 导出或迁移。
 
 ## 52.5 相关 ID
 
-`REQ-BCTL-001`–`REQ-BCTL-004`、`GATE-G16`、`KILL-K34`、`WP-BCTL-001`、`WP-BCTL-002`、`WP-BCTL-003`、`TEST-BCTL-001`–`TEST-BCTL-007`、`ADR-BROWSERCTL-001`、`ADR-BROWSERCTL-002`；实现位于 `packages/browser-control/`。读取层（`browser_read` 的四种模式）只投影已加载页面，不点击、不输入、不导航、不改写坐标。写侧（WP-BCTL-003）把既有能力收敛为「只能落在读取交出的编号上」，不接受任何坐标、不从截图推导落点、不新增工具或 CDP 域，因此不改变本章对写执行的既有约束，也不构成 Native 的替代声明。
+`REQ-BCTL-001`–`REQ-BCTL-004`、`GATE-G16`、`KILL-K34`、`WP-BCTL-001`、`WP-BCTL-002`、`WP-BCTL-003`、`TEST-BCTL-001`–`TEST-BCTL-008`、`ADR-BROWSERCTL-001`、`ADR-BROWSERCTL-002`；实现位于 `packages/browser-control/`。读取层（`browser_read` 的四种模式）只投影已加载页面，不点击、不输入、不导航、不改写坐标。写侧（WP-BCTL-003）把既有能力收敛为「只能落在读取交出的编号上」，不接受任何坐标、不从截图推导落点、不新增工具或 CDP 域，因此不改变本章对写执行的既有约束，也不构成 Native 的替代声明。

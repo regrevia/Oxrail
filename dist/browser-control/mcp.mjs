@@ -1286,14 +1286,27 @@ function defaultChromeUserDataDirs(env = process.env) {
     path.join(home, ".config", "chromium")
   ];
 }
+function loopbackEndpoint(input, protocol) {
+  try {
+    const url = new URL(input);
+    if (url.protocol !== protocol || !["localhost", "127.0.0.1"].includes(url.hostname) || url.username || url.password)
+      return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
 async function probeHttp(base) {
   try {
-    const response = await fetch(new URL("/json/version", base), {
+    const local = loopbackEndpoint(base, "http:");
+    if (local === null) return null;
+    const response = await fetch(new URL("/json/version", local), {
+      redirect: "error",
       signal: AbortSignal.timeout(1500)
     });
     if (!response.ok) return null;
     const body = await response.json();
-    return typeof body.webSocketDebuggerUrl === "string" ? body.webSocketDebuggerUrl : null;
+    return typeof body.webSocketDebuggerUrl === "string" ? loopbackEndpoint(body.webSocketDebuggerUrl, "ws:")?.href ?? null : null;
   } catch {
     return null;
   }
@@ -1301,9 +1314,8 @@ async function probeHttp(base) {
 async function discoverRunningChrome(env = process.env) {
   const explicit = env.OXRAIL_BROWSER_CDP_URL?.trim();
   if (explicit !== void 0 && explicit.length > 0) {
-    if (explicit.startsWith("ws://") || explicit.startsWith("wss://")) {
-      return explicit;
-    }
+    const websocket = loopbackEndpoint(explicit, "ws:");
+    if (websocket !== null) return websocket.href;
     return await probeHttp(explicit);
   }
   for (const dir of defaultChromeUserDataDirs(env)) {
@@ -2209,6 +2221,9 @@ var init_route = __esm({
             "browser is not open; call browser_open first"
           );
         }
+        if (this.attached && !this.ownedTargets.has(this.page.targetId)) {
+          throw new RouteClosedError("the current tab is not owned by this route");
+        }
         return { cdp: this.cdp, page: this.page };
       }
       async open(options = {}) {
@@ -2227,35 +2242,39 @@ var init_route = __esm({
                 timeoutMs: 1e4,
                 requestTimeoutMs: requestTimeoutMs()
               });
-            } catch (error) {
-              const why = error instanceof Error ? error.message : String(error);
-              throw new Error(`${ATTACH_HELP} (${why})`);
+            } catch {
+              throw new Error(ATTACH_HELP);
             }
-            const created = await cdp2.send(
-              "Target.createTarget",
-              { url: "about:blank" }
-            );
-            const attachedTo = await cdp2.send(
-              "Target.attachToTarget",
-              { targetId: created.targetId, flatten: true }
-            );
-            await cdp2.send("Page.enable", {}, attachedTo.sessionId);
-            await cdp2.send("Runtime.enable", {}, attachedTo.sessionId);
-            this.attached = true;
-            this.cdp = cdp2;
-            this.ownedTargets.clear();
-            this.ownedTargets.add(created.targetId);
-            this.page = {
-              sessionId: attachedTo.sessionId,
-              targetId: created.targetId
-            };
-            this.runningHeadless = false;
-            this.runningProfile = "your Chrome";
-            this.closed = false;
-            this.touch();
-            if (options.url !== void 0 && options.url !== "")
-              await this.navigate(options.url);
-            return this.state();
+            try {
+              const created = await cdp2.send(
+                "Target.createTarget",
+                { url: "about:blank" }
+              );
+              this.attached = true;
+              this.cdp = cdp2;
+              this.ownedTargets.add(created.targetId);
+              const attachedTo = await cdp2.send(
+                "Target.attachToTarget",
+                { targetId: created.targetId, flatten: true }
+              );
+              await cdp2.send("Page.enable", {}, attachedTo.sessionId);
+              await cdp2.send("Runtime.enable", {}, attachedTo.sessionId);
+              this.page = {
+                sessionId: attachedTo.sessionId,
+                targetId: created.targetId
+              };
+              this.runningHeadless = false;
+              this.runningProfile = "your Chrome";
+              this.closed = false;
+              this.touch();
+              if (options.url !== void 0 && options.url !== "")
+                await this.navigate(options.url);
+              return await this.state();
+            } catch {
+              if (this.cdp === cdp2) await this.closeNow();
+              else cdp2.close();
+              throw new Error(ATTACH_HELP);
+            }
           }
           const profile = options.profile ?? this.profile;
           const headless = options.headless ?? this.headless;
@@ -4584,6 +4603,9 @@ ${done.join("\n")}`
         });
       }
       async close() {
+        return this.serial(() => this.closeNow());
+      }
+      async closeNow() {
         if (this.restTimer !== null) clearTimeout(this.restTimer);
         this.restTimer = null;
         const chrome = this.chrome;

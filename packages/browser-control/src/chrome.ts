@@ -554,15 +554,37 @@ export const ATTACH_HELP =
   "or set OXRAIL_BROWSER_CDP_URL to a ws:// or http:// DevTools endpoint. " +
   "To use a separate Oxrail-owned Chrome instead, set OXRAIL_BROWSER_MODE=isolated.";
 
+function loopbackEndpoint(
+  input: string,
+  protocol: "http:" | "ws:",
+): URL | null {
+  try {
+    const url = new URL(input);
+    if (
+      url.protocol !== protocol ||
+      !["localhost", "127.0.0.1"].includes(url.hostname) ||
+      url.username ||
+      url.password
+    )
+      return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 async function probeHttp(base: string): Promise<string | null> {
   try {
-    const response = await fetch(new URL("/json/version", base), {
+    const local = loopbackEndpoint(base, "http:");
+    if (local === null) return null;
+    const response = await fetch(new URL("/json/version", local), {
+      redirect: "error",
       signal: AbortSignal.timeout(1500),
     });
     if (!response.ok) return null;
     const body = (await response.json()) as { webSocketDebuggerUrl?: string };
     return typeof body.webSocketDebuggerUrl === "string"
-      ? body.webSocketDebuggerUrl
+      ? (loopbackEndpoint(body.webSocketDebuggerUrl, "ws:")?.href ?? null)
       : null;
   } catch {
     return null;
@@ -580,9 +602,8 @@ export async function discoverRunningChrome(
 ): Promise<string | null> {
   const explicit = env.OXRAIL_BROWSER_CDP_URL?.trim();
   if (explicit !== undefined && explicit.length > 0) {
-    if (explicit.startsWith("ws://") || explicit.startsWith("wss://")) {
-      return explicit;
-    }
+    const websocket = loopbackEndpoint(explicit, "ws:");
+    if (websocket !== null) return websocket.href;
     return await probeHttp(explicit);
   }
   for (const dir of defaultChromeUserDataDirs(env)) {

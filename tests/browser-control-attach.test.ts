@@ -381,6 +381,16 @@ describe("attach mode keeps the person's own tabs out of reach", () => {
     await route.close();
   });
 
+  it("queues close behind an in-flight open", async () => {
+    const chrome = await fakeChrome();
+    const route = attachedRoute(chrome.url);
+    const opened = route.open();
+    const closed = route.close();
+    expect((await opened).running).toBe(true);
+    expect((await closed).running).toBe(false);
+    expect(chrome.closed).toEqual(["owned-1"]);
+  });
+
   it("closes only its own tabs when it is done", async () => {
     const chrome = await fakeChrome();
     const route = attachedRoute(chrome.url);

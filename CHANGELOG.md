@@ -6,7 +6,7 @@ All notable project changes are documented here. The normative specification his
 
 **Browser Control attach mode: the default is now `attach`, which connects to your running Chrome and reuses its sign-ins.**
 
-The person's everyday Chrome already holds the accounts they care about, so the route uses that browser and works in a new tab it opens itself. It never starts Chrome for you, never closes your other tabs, and never touches your profile. On close it shuts only the tab it opened.
+The person's everyday Chrome already holds the accounts they care about, so the route uses that browser and works in a new tab it opens itself. It does not start or stop your Chrome. On close it cleans up its own tabs and their attributable pop-ups. SPEC v1.0.36 records this scoped behavior.
 
 If Chrome is not running or remote debugging is not enabled, the error says how to turn it on (Chrome 144+: `chrome://inspect/#remote-debugging`, "Allow remote debugging for this browser instance") and how to fall back to isolated mode. `OXRAIL_BROWSER_MODE=isolated` restores the previous behavior: the route starts its own Chrome with a separate profile.
 

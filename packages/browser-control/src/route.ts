@@ -696,6 +696,9 @@ export class CdpBrowserRoute implements BrowserRoute {
         "browser is not open; call browser_open first",
       );
     }
+    if (this.attached && !this.ownedTargets.has(this.page.targetId)) {
+      throw new RouteClosedError("the current tab is not owned by this route");
+    }
     return { cdp: this.cdp, page: this.page };
   }
 
@@ -717,35 +720,39 @@ export class CdpBrowserRoute implements BrowserRoute {
             timeoutMs: 10_000,
             requestTimeoutMs: requestTimeoutMs(),
           });
-        } catch (error) {
-          const why = error instanceof Error ? error.message : String(error);
-          throw new Error(`${ATTACH_HELP} (${why})`);
+        } catch {
+          throw new Error(ATTACH_HELP);
         }
-        const created = await cdp.send<{ targetId: string }>(
-          "Target.createTarget",
-          { url: "about:blank" },
-        );
-        const attachedTo = await cdp.send<{ sessionId: string }>(
-          "Target.attachToTarget",
-          { targetId: created.targetId, flatten: true },
-        );
-        await cdp.send("Page.enable", {}, attachedTo.sessionId);
-        await cdp.send("Runtime.enable", {}, attachedTo.sessionId);
-        this.attached = true;
-        this.cdp = cdp;
-        this.ownedTargets.clear();
-        this.ownedTargets.add(created.targetId);
-        this.page = {
-          sessionId: attachedTo.sessionId,
-          targetId: created.targetId,
-        };
-        this.runningHeadless = false;
-        this.runningProfile = "your Chrome";
-        this.closed = false;
-        this.touch();
-        if (options.url !== undefined && options.url !== "")
-          await this.navigate(options.url);
-        return this.state();
+        try {
+          const created = await cdp.send<{ targetId: string }>(
+            "Target.createTarget",
+            { url: "about:blank" },
+          );
+          this.attached = true;
+          this.cdp = cdp;
+          this.ownedTargets.add(created.targetId);
+          const attachedTo = await cdp.send<{ sessionId: string }>(
+            "Target.attachToTarget",
+            { targetId: created.targetId, flatten: true },
+          );
+          await cdp.send("Page.enable", {}, attachedTo.sessionId);
+          await cdp.send("Runtime.enable", {}, attachedTo.sessionId);
+          this.page = {
+            sessionId: attachedTo.sessionId,
+            targetId: created.targetId,
+          };
+          this.runningHeadless = false;
+          this.runningProfile = "your Chrome";
+          this.closed = false;
+          this.touch();
+          if (options.url !== undefined && options.url !== "")
+            await this.navigate(options.url);
+          return await this.state();
+        } catch {
+          if (this.cdp === cdp) await this.closeNow();
+          else cdp.close();
+          throw new Error(ATTACH_HELP);
+        }
       }
       const profile = options.profile ?? this.profile;
       const headless = options.headless ?? this.headless;
@@ -3521,6 +3528,10 @@ export class CdpBrowserRoute implements BrowserRoute {
   }
 
   async close(): Promise<RouteState> {
+    return this.serial(() => this.closeNow());
+  }
+
+  private async closeNow(): Promise<RouteState> {
     if (this.restTimer !== null) clearTimeout(this.restTimer);
     this.restTimer = null;
     const chrome = this.chrome;

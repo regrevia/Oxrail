@@ -4,6 +4,8 @@
 
 来源：用户在 `0.1.0-alpha.6` 范围内明确要求增加一条**可显式启用**的 Browser Control 路由，用于宿主原生 Computer Use 不可用或不适用的场合（headless、CI、本地页面检查、自动化复现）。本记录按 §30.4 回答五个问题，是 SEC-52 与 GATE-G16 的前置决策，不重新比较产品方向。
 
+> SPEC v1.0.36 修订：下文的独立进程和 profile 决策继续适用于 `isolated`。宿主显式启用 MCP 后，默认模式改为 `attach`；仅连接用户已授权的本机 Chrome，页面工具限于路由自有标签及可归属弹窗。关闭时不关闭用户 Chrome。其余 Native、Hook、发布证据边界不变，现行合同见 SEC-52。
+
 ## 背景
 
 本规范的既有禁令（§2.4、§2.5、§30.3、§47.2、WP-V1-002）禁止把 Oxrail 做成 Browser Agent、Playwright wrapper 或通用 CDP write transport，也不允许用 CDP 代替 Native Computer Use 发起写命令。理由是：一旦 Oxrail 获得默认写执行权，就同时失去 thin interposer 定位与 Native remains executor 的公开声明。
