@@ -13,7 +13,7 @@ If Chrome is not running or remote debugging is not enabled, the error says how 
 - **attach** (default): drives the person's running Chrome in one new tab; reuses existing sign-ins; never closes the browser or other tabs.
 - **isolated**: starts its own Chrome with a dedicated profile under `~/.oxrail/browser-control/profiles`. Unchanged from before.
 - New variables: `OXRAIL_BROWSER_MODE`, `OXRAIL_BROWSER_CDP_URL` (explicit endpoint), `OXRAIL_CHROME_USER_DATA_DIR` (where to look for the everyday profile's `DevToolsActivePort`).
-- In attach mode `browser_mode` (shown/headless) is a no-op with an explanation, `browser_login` reports that the person's own sign-ins are in use, and `browser_tabs` close refuses any tab the route did not open.
+- In attach mode `browser_mode` (shown/headless) is a no-op with an explanation, `browser_login` reports that the person's own sign-ins are in use, and `browser_tabs` lists, switches to and closes only the tabs the route opened and their pop-ups; the person's other tabs are neither shown nor touched.
 - `browser_state` reports `mode: attach (your own Chrome)` when attached.
 
 Since `0.1.0-alpha.8` the Browser Control route grew from a read-only surface into

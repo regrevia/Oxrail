@@ -54,7 +54,7 @@ Any host that launches a stdio MCP server works. A host that knows the newer pro
 
 ### attach
 
-`browser_open` finds the running Chrome in this order: `OXRAIL_BROWSER_CDP_URL` if set, then the `DevToolsActivePort` file in the everyday profile directory (checked by connecting to the port, so a stale file is ignored), then `http://127.0.0.1:9222`. It then opens one new tab and works only in that tab. It does not start Chrome, does not read or write the person's profile directory, and `browser_tabs` refuses to close a tab it did not open. `browser_tabs` can still list and switch to the person's other tabs, so treat attach mode as having the same reach as the person's open browser.
+`browser_open` finds the running Chrome in this order: `OXRAIL_BROWSER_CDP_URL` if set, then the `DevToolsActivePort` file in the everyday profile directory (checked by connecting to the port, so a stale file is ignored), then `http://127.0.0.1:9222`. It then opens one new tab and works only in that tab. It does not start Chrome, does not read or write the person's profile directory, and `browser_tabs` is scoped to the tabs this route opened and the pop-ups those tabs opened: the person's other tabs are not listed, cannot be switched to, and cannot be closed. Isolated mode is unaffected, because every tab there belongs to the route's own Chrome. Even so, the route runs inside the person's signed-in browser, so its reach within its own tabs is the person's reach.
 
 To allow it, in Chrome 144 or newer open `chrome://inspect/#remote-debugging` and turn on "Allow remote debugging for this browser instance". Chrome may ask for confirmation on the first connection. Older Chrome versions refuse a debugging port on the default profile; use isolated mode there.
 
@@ -148,7 +148,7 @@ Nothing else in this route evaluates page code.
 | ------------------- | ---------------------------------------------------------------------------- |
 | `browser_grab`      | Save an image or canvas as a file, so it can be opened rather than described |
 | `browser_pdf`       | Print the page to a PDF and say where it landed                              |
-| `browser_tabs`      | List the open tabs, switch to one, or close one                              |
+| `browser_tabs`      | List the route's tabs, switch to one, or close one (attach: only its own)    |
 | `browser_downloads` | The files this profile downloaded, with size and where they landed           |
 | `browser_media`     | The streams the page played, and a way to save one                           |
 | `browser_cookie`    | Read, set or clear the page's cookies                                        |

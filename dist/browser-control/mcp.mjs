@@ -2116,7 +2116,9 @@ var init_route = __esm({
       /* Attach mode: the person's own Chrome, which this route never starts and
          never closes. The route works in one tab it opened itself. */
       attached = false;
-      ownedTarget = null;
+      /* The tabs this route opened in the person's Chrome, plus any window those
+         tabs opened themselves. `browser_tabs` shows and touches nothing else. */
+      ownedTargets = /* @__PURE__ */ new Set();
       browserMode;
       cdp = null;
       page = null;
@@ -2241,7 +2243,8 @@ var init_route = __esm({
             await cdp2.send("Runtime.enable", {}, attachedTo.sessionId);
             this.attached = true;
             this.cdp = cdp2;
-            this.ownedTarget = created.targetId;
+            this.ownedTargets.clear();
+            this.ownedTargets.add(created.targetId);
             this.page = {
               sessionId: attachedTo.sessionId,
               targetId: created.targetId
@@ -4361,12 +4364,34 @@ ${done.join("\n")}`
           };
         });
       }
+      /**
+       * In attach mode, narrows a page list to the tabs this route owns: the one it
+       * opened and any window those pages opened (a sign-in popup). A page the
+       * person opened is never in the result, so it can be neither listed, switched
+       * to, nor closed.
+       */
+      ownTabs(pages) {
+        for (let grew = true; grew; ) {
+          grew = false;
+          for (const info of pages) {
+            if (this.ownedTargets.has(info.targetId)) continue;
+            if (info.openerId !== void 0 && this.ownedTargets.has(info.openerId)) {
+              this.ownedTargets.add(info.targetId);
+              grew = true;
+            }
+          }
+        }
+        return pages.filter((info) => this.ownedTargets.has(info.targetId));
+      }
       async tabs(options) {
         return this.serial(async () => {
           await this.ensure();
           const { cdp, page } = await this.ensure();
           const listed = await cdp.send("Target.getTargets");
-          const pages = listed.targetInfos.filter((info) => info.type === "page");
+          const everyPage = listed.targetInfos.filter(
+            (info) => info.type === "page"
+          );
+          const pages = this.attached ? this.ownTabs(everyPage) : everyPage;
           const action = options.action ?? "list";
           if (action === "switch" || action === "close") {
             const index = options.index ?? 0;
@@ -4376,11 +4401,6 @@ ${done.join("\n")}`
                 `there ${pages.length === 1 ? "is" : "are"} ${pages.length} page${pages.length === 1 ? "" : "s"}; ${index} is not one of them`
               );
             if (action === "close") {
-              if (this.attached && target.targetId !== this.ownedTarget) {
-                throw new Error(
-                  "attach mode only closes the tab this route opened; your other tabs are left alone"
-                );
-              }
               await cdp.send("Target.closeTarget", { targetId: target.targetId });
               this.touch();
               return {
@@ -4568,18 +4588,24 @@ ${done.join("\n")}`
         this.restTimer = null;
         const chrome = this.chrome;
         const cdp = this.cdp;
-        const owned = this.ownedTarget;
         const wasAttached = this.attached;
         this.chrome = null;
         this.cdp = null;
         this.page = null;
         this.attached = false;
-        this.ownedTarget = null;
         this.runningHeadless = null;
         this.runningProfile = null;
         this.closed = true;
-        if (wasAttached && cdp !== null && owned !== null) {
-          await cdp.send("Target.closeTarget", { targetId: owned }).catch(() => void 0);
+        if (wasAttached && cdp !== null) {
+          try {
+            const listed = await cdp.send("Target.getTargets");
+            this.ownTabs(listed.targetInfos.filter((info) => info.type === "page"));
+          } catch {
+          }
+          for (const targetId of this.ownedTargets) {
+            await cdp.send("Target.closeTarget", { targetId }).catch(() => void 0);
+          }
+          this.ownedTargets.clear();
         }
         if (cdp !== null) cdp.close();
         if (chrome !== null) await chrome.close().catch(() => void 0);
