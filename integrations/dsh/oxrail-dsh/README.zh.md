@@ -6,9 +6,7 @@
 dsh plugin --profile web add oxrail-dsh
 ```
 
-不开第二个浏览器，不复制 profile，不用导 cookie：它向 Chrome 要一个标签页，放在名为 `Oxrail` 的可见标签组里，按字符预算读页面，按读出来的编号点击。十一个工具，装完即用。
-
-它向你自己的 Chrome 要一个标签页（你原本就登录好的那个），按字符预算读页面，读出来的每个控件带编号，按编号点击。浏览器动作由 Oxrail 浏览器服务器经 MCP stdio 完成，这个包只是 DSH 侧的挂载。
+不开第二个浏览器，不复制 profile，不用导 cookie：它向 Chrome 要一个标签页，放在名为 `Oxrail` 的可见标签组里，按字符预算读页面，按读出来的编号点击。四十个工具，装完即用。
 
 ## 对你的 Chrome 做什么
 
@@ -24,21 +22,36 @@ dsh plugin --profile web add oxrail-dsh
 
 ## 工具
 
-MCP 上十一个工具，挂成 `oxrail` 服务器：
+MCP 上四十个工具，挂成 `oxrail` 服务器。常用的这些：
 
 | 工具             | 作用                                    |
 | ---------------- | --------------------------------------- |
-| `browser_open`   | 在 Oxrail 页里打开 URL 并返回读到的内容 |
-| `browser_view`   | 把当前页读成带编号控件的文本            |
-| `browser_read`   | 读正文、读结构图，或按问题取相关段落    |
-| `browser_click`  | 按编号点一个控件                        |
-| `browser_type`   | 往输入框里打字                          |
-| `browser_key`    | 按一个键                                |
-| `browser_nav`    | 打开、后退、刷新                        |
-| `browser_scroll` | 按像素滚动                              |
-| `browser_shot`   | 存一张截图                              |
-| `browser_state`  | 报告当前通道、标签页和空闲时钟          |
-| `browser_close`  | 放开这个标签页                          |
+| `browser_open`   | 向 Chrome 要一个标签页打开 URL，返回读到的内容 |
+| `browser_view`   | 把当前页读成带编号控件的文本                   |
+| `browser_read`   | 读正文、读结构图，或按问题取相关段落           |
+| `browser_find`   | 找一个控件或一段话，不用先读整页               |
+| `browser_extract`| 按一条 CSS 选择器把行取回来                    |
+| `browser_click`  | 按编号点一个控件                               |
+| `browser_type`   | 往输入框里打字，可直接回车提交                 |
+| `browser_hover`  | 打开一个只有悬停才展开的菜单                   |
+| `browser_select` | 在下拉里选一项                                 |
+| `browser_drag`   | 把一个东西拖到另一个上                         |
+| `browser_upload` | 给文件输入框塞文件，不弹选择框                 |
+| `browser_check`  | 把勾选框或开关设成想要的状态                   |
+| `browser_do`     | 一整串动作一次调用跑完                         |
+| `browser_wait`   | 等文字出现、等文字消失、等地址或等页面静止     |
+| `browser_scroll` | 按像素滚动，懒加载的列表靠它出来               |
+| `browser_look`   | 把画布或图表读成色块网格，不花图片 token       |
+| `browser_grab`   | 把页面上的图存下来                             |
+| `browser_shot`   | 存一张截图并给出路径                           |
+| `browser_pdf`    | 把页面打印成 PDF                               |
+| `browser_console`| 页面自己打了什么日志                           |
+| `browser_network`| 页面发了哪些请求、什么状态码                   |
+| `browser_eval`   | 跑一句表达式，取读取看不见的事实               |
+| `browser_cookie` | 读、写或清 cookie                              |
+| `browser_tabs`   | 列出、切换或关掉标签页                         |
+| `browser_state`  | 报告当前通道、标签页和空闲时钟                 |
+| `browser_close`  | 放开这个标签页，你的 Chrome 照常开着           |
 
 ## 前提
 
