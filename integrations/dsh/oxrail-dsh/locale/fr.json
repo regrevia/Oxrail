@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "Contrôle du navigateur Oxrail",
-    "description": "Ouvre un Chrome sans fenêtre, lit une page dans un budget de caractères pour qu'un DOM énorme ne sature pas le contexte, et clique sur le numéro affiché par la lecture.",
-    "detail": "docs/DETAIL.md"
+    "title": "Oxrail-dsh",
+    "description": "Contrôle du navigateur Oxrail pour DeepSeek Harness : demande un onglet à ton propre Chrome, lit la page dans un budget de caractères pour qu'un DOM énorme ne noie pas le contexte, et clique par le numéro imprimé par la lecture."
   }
 }

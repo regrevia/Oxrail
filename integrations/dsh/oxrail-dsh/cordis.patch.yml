@@ -5,9 +5,22 @@
 # (ENOENT) and the MCP handshake never starts. The Host is itself Node, so its
 # own executable is the one node this process is guaranteed to have.
 #
-# The entry point is the built artifact `dist/browser-control/mcp.mjs`, which
-# self-starts when run directly. Run `pnpm build` in the Oxrail checkout if it is
-# missing; the MCP server will not start without it.
+# Two layouts are resolved, in this order:
+#
+#   1. installed from npm — the server and the Chrome extension are vendored in
+#      this package as `runtime/mcp.mjs` and `chrome-extension/`, so nothing
+#      outside the tarball is needed;
+#   2. linked into a profile straight out of an Oxrail checkout — then the
+#      artifact is `dist/browser-control/mcp.mjs`, found by walking up from the
+#      link or from `OXRAIL_ROOT`.
+#
+# The expression starts at the link's real location, so `ctx.baseUrl` is what
+# makes layout 1 work after npm install. When neither layout holds the artifact
+# it throws and `failOnStartupError` reports it, instead of starting a server
+# that could never answer.
+#
+# `args` is one double-quoted scalar because it contains `:` and `??`; the
+# expression itself uses single quotes only, which need no escaping there.
 - insert:
     - id: oxrail-mcp
       name: "@deepseek-ai/dsh-mcp-client"
@@ -15,14 +28,12 @@
         serverName: oxrail
         transport: stdio
         command: !!js process.execPath
-        args:
-          - /Users/apple/oxrail-healthy/Oxrail/dist/browser-control/mcp.mjs
-        cwd: /Users/apple/oxrail-healthy/Oxrail
-        # The route closes an idle window after five minutes by default. A
-        # person reading one long page can easily leave a gap longer than that,
-        # and the next tool call then answers "no browser is running" instead of
-        # the page. Fifteen minutes is the ceiling the route accepts, so a
-        # working session is not reaped between two calls.
+        args: !!js "[(() => { const fs = process.getBuiltinModule('node:fs'); const path = process.getBuiltinModule('node:path'); const packaged = path.join('runtime', 'mcp.mjs'); const artifact = path.join('dist', 'browser-control', 'mcp.mjs'); const probe = (dir, name) => { for (let at = dir, step = 0; step < 8; step += 1) { if (fs.existsSync(path.join(at, name))) return at; const up = path.dirname(at); if (up === at) return null; at = up; } return null; }; const candidates = []; try { candidates.push(fs.realpathSync(new URL('node_modules/oxrail-dsh/', ctx.baseUrl))); } catch (error) { void error; } if (process.env.OXRAIL_ROOT) candidates.push(process.env.OXRAIL_ROOT); candidates.push(process.cwd()); for (const dir of candidates) { const found = probe(dir, packaged); if (found) return path.join(found, packaged); } for (const dir of candidates) { const found = probe(dir, artifact); if (found) return path.join(found, artifact); } throw new Error('oxrail-dsh: no runtime/mcp.mjs in the installed package and no Oxrail checkout with ' + artifact + ' above ' + process.cwd() + '; reinstall the package, or build the checkout with pnpm build or set OXRAIL_ROOT'); })()]"
+        # Five minutes is the route default; a person reading one long page can
+        # leave a longer gap, and the next tool call would then answer "no
+        # browser is running" instead of the page. Fifteen minutes is the
+        # ceiling the route accepts, so a working session is not reaped between
+        # two calls.
         env:
           OXRAIL_BROWSER_IDLE_MS: "900000"
         toolCallTimeoutMs: 120000

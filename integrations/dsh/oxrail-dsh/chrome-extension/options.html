@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Oxrail</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #14171c;
+        --muted: #5a626e;
+        --line: #d8dce3;
+        --accent: #1f5eff;
+        --on-accent: #ffffff;
+        --ok: #1d7a3c;
+        --bad: #a4291c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14171c;
+          --fg: #eef1f5;
+          --muted: #9aa3b0;
+          --line: #2b313a;
+          --accent: #6d95ff;
+          --on-accent: #14171c;
+          --ok: #5fce8b;
+          --bad: #ff8a7a;
+        }
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        max-width: 360px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      input {
+        padding: 7px 9px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--fg);
+        font: inherit;
+        font-size: 13px;
+      }
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      #actions {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        padding: 7px 14px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      #reset,
+      #disconnect {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--fg);
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #status {
+        margin: 0;
+        font-size: 13px;
+      }
+      #status[data-state="ok"] {
+        color: var(--ok);
+      }
+      #status[data-state="idle"] {
+        color: var(--muted);
+      }
+      #status[data-state="bad"] {
+        color: var(--bad);
+      }
+      #scope {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Oxrail</h1>
+      <form id="settings">
+        <label for="port">Port</label>
+        <input id="port" name="port" inputmode="numeric" autocomplete="off" />
+        <label for="token">Token</label>
+        <input id="token" name="token" type="password" autocomplete="off" />
+        <div id="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="reset" hidden>Reset</button>
+          <button type="button" id="disconnect" hidden>Disconnect</button>
+        </div>
+      </form>
+      <p id="status" role="status" data-state="idle">Not connected</p>
+      <p id="scope">Oxrail only drives tabs it opens itself.</p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

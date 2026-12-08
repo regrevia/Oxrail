@@ -1,19 +1,44 @@
 {
-  "name": "@local/oxrail-dsh",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Oxrail Browser Control for DeepSeek Harness: opens a headless Chrome, reads a page under a character budget, and clicks by the number the read printed. Every tool is forwarded to the Oxrail MCP server over stdio.",
+  "name": "oxrail-dsh",
+  "version": "0.2.0",
+  "description": "Let the agent use the Chrome you are already signed in to: it opens a tab, reads the page under a character budget, and clicks by the number the read printed. Eleven browser tools over MCP stdio, self-contained, no second browser.",
   "type": "module",
   "exports": {
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.png"
+    "./icon": "./icon.png",
+    "./package.json": "./package.json",
+    "./runtime/mcp.mjs": "./runtime/mcp.mjs"
   },
   "files": [
+    "runtime/mcp.mjs",
+    "chrome-extension",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
-    "icon.png"
+    "icon.png",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "browser-automation",
+    "browser-use",
+    "browser-control",
+    "chrome",
+    "cdp",
+    "mcp",
+    "agent",
+    "web-scraping",
+    "oxrail"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0"
+  },
   "peerDependencies": {
     "@deepseek-ai/dsh-mcp-client": ">=0.2.0"
   },
@@ -21,6 +46,21 @@
     "@deepseek-ai/dsh-mcp-client": {
       "optional": true
     }
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "regrevia",
+    "email": "2429936596@qq.com",
+    "url": "https://github.com/regrevia"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/regrevia/Oxrail.git",
+    "directory": "integrations/dsh/oxrail-dsh"
+  },
+  "homepage": "https://github.com/regrevia/Oxrail/tree/main/integrations/dsh/oxrail-dsh",
+  "bugs": {
+    "url": "https://github.com/regrevia/Oxrail/issues"
   },
   "dsh": {
     "bundle": {
