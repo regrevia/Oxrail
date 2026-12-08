@@ -19,6 +19,10 @@
       "destination": "skills/oxrail/scripts/doctor.mjs"
     },
     {
+      "source": "skills/oxrail/scripts/detect-install.mjs",
+      "destination": "skills/oxrail/scripts/detect-install.mjs"
+    },
+    {
       "source": "skills/oxrail/scripts/trial-check.mjs",
       "destination": "skills/oxrail/scripts/trial-check.mjs"
     },

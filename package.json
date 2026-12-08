@@ -1,11 +1,11 @@
 {
   "name": "oxrail",
-  "version": "0.1.0-alpha.8",
-  "private": true,
+  "version": "0.1.0-alpha.9",
   "type": "module",
   "packageManager": "pnpm@10.18.3",
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": ">=0.2.0"
   },
   "scripts": {
     "build": "node scripts/build-product.mjs",
@@ -52,5 +52,49 @@
       "vite": "7.3.7",
       "source-map-js": "1.2.2"
     }
+  },
+  "description": "Drive the Chrome you are already signed in to, from the agent. Forty browser tools over MCP stdio: read a page under a character budget, get every control back with a number, click by that number.",
+  "keywords": [
+    "browser-automation",
+    "browser-control",
+    "browser-use",
+    "chrome",
+    "cdp",
+    "chrome-extension",
+    "mcp",
+    "model-context-protocol",
+    "agent",
+    "web-scraping",
+    "dsh-plugin",
+    "deepseek-harness",
+    "oxrail"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/regrevia/Oxrail.git"
+  },
+  "homepage": "https://github.com/regrevia/Oxrail#readme",
+  "bugs": {
+    "url": "https://github.com/regrevia/Oxrail/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "regrevia",
+    "email": "2429936596@qq.com",
+    "url": "https://github.com/regrevia"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE",
+    "integrations/dsh/oxrail-dsh/runtime",
+    "integrations/dsh/oxrail-dsh/chrome-extension",
+    "integrations/dsh/oxrail-dsh/package.json",
+    "integrations/dsh/oxrail-dsh/cordis.patch.yml",
+    "integrations/dsh/oxrail-dsh/README.md",
+    "integrations/dsh/oxrail-dsh/docs"
+  ],
+  "bin": {
+    "oxrail-mcp": "bin/oxrail-mcp.mjs"
   }
 }

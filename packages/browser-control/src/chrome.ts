@@ -16,6 +16,7 @@ import {
   statSync,
   truncateSync,
 } from "node:fs";
+import { connect } from "node:net";
 import { homedir } from "node:os";
 import path from "node:path";
 
@@ -511,4 +512,120 @@ export class ChromeProcess {
       return "";
     }
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Attach mode: drive the Chrome the person already has open, so its sign-ins
+ * are reused. Isolated mode (the launch path above) stays available.
+ */
+
+export type BrowserMode = "attach" | "isolated";
+
+/** `attach` unless `OXRAIL_BROWSER_MODE=isolated`; anything else is attach. */
+export function browserModeFromEnv(
+  env: NodeJS.ProcessEnv = process.env,
+): BrowserMode {
+  return env.OXRAIL_BROWSER_MODE?.trim().toLowerCase() === "isolated"
+    ? "isolated"
+    : "attach";
+}
+
+/** Where the everyday Chrome keeps its profile, by platform. */
+export function defaultChromeUserDataDirs(
+  env: NodeJS.ProcessEnv = process.env,
+): string[] {
+  const override = env.OXRAIL_CHROME_USER_DATA_DIR?.trim();
+  if (override !== undefined && override.length > 0) return [override];
+  const home = homedir();
+  if (process.platform === "darwin") {
+    const base = path.join(home, "Library", "Application Support");
+    return [path.join(base, "Google", "Chrome"), path.join(base, "Chromium")];
+  }
+  return [
+    path.join(home, ".config", "google-chrome"),
+    path.join(home, ".config", "chromium"),
+  ];
+}
+
+export const ATTACH_HELP =
+  "oxrail-browser: could not attach to your running Chrome. " +
+  "Open Chrome, go to chrome://inspect/#remote-debugging, turn on " +
+  '"Allow remote debugging for this browser instance" (Chrome 144+), and retry; ' +
+  "or set OXRAIL_BROWSER_CDP_URL to a ws:// or http:// DevTools endpoint. " +
+  "To use a separate Oxrail-owned Chrome instead, set OXRAIL_BROWSER_MODE=isolated.";
+
+function loopbackEndpoint(
+  input: string,
+  protocol: "http:" | "ws:",
+): URL | null {
+  try {
+    const url = new URL(input);
+    if (
+      url.protocol !== protocol ||
+      !["localhost", "127.0.0.1"].includes(url.hostname) ||
+      url.username ||
+      url.password
+    )
+      return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+async function probeHttp(base: string): Promise<string | null> {
+  try {
+    const local = loopbackEndpoint(base, "http:");
+    if (local === null) return null;
+    const response = await fetch(new URL("/json/version", local), {
+      redirect: "error",
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!response.ok) return null;
+    const body = (await response.json()) as { webSocketDebuggerUrl?: string };
+    return typeof body.webSocketDebuggerUrl === "string"
+      ? (loopbackEndpoint(body.webSocketDebuggerUrl, "ws:")?.href ?? null)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Finds a DevTools endpoint of an already-running Chrome, or returns null.
+ * Order: explicit `OXRAIL_BROWSER_CDP_URL`, the `DevToolsActivePort` file of the
+ * everyday profile (written when remote debugging is allowed), then port 9222.
+ * A stale port file is ignored: the port must actually answer.
+ */
+export async function discoverRunningChrome(
+  env: NodeJS.ProcessEnv = process.env,
+): Promise<string | null> {
+  const explicit = env.OXRAIL_BROWSER_CDP_URL?.trim();
+  if (explicit !== undefined && explicit.length > 0) {
+    const websocket = loopbackEndpoint(explicit, "ws:");
+    if (websocket !== null) return websocket.href;
+    return await probeHttp(explicit);
+  }
+  for (const dir of defaultChromeUserDataDirs(env)) {
+    const found = readDevToolsPort(dir);
+    if (found === null) continue;
+    const ws = `ws://127.0.0.1:${found.port}${found.path}`;
+    if (await portAnswers(found.port)) return ws;
+  }
+  return await probeHttp("http://127.0.0.1:9222");
+}
+
+function portAnswers(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = connect({ host: "127.0.0.1", port, timeout: 1000 });
+    socket.once("connect", () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once("error", () => resolve(false));
+    socket.once("timeout", () => {
+      socket.destroy();
+      resolve(false);
+    });
+  });
 }

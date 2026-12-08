@@ -75,6 +75,8 @@ export interface DigestOptions {
 /** Where the browser is right now, and how long it will stay. */
 export interface RouteState {
   readonly running: boolean;
+  /** `attach` drives the person's own Chrome; `isolated` owns a private one. */
+  readonly mode?: "attach" | "isolated";
   readonly pid: number | null;
   readonly profile: string;
   readonly url: string | null;

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Oxrail",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmBNR26IWTPSs43may8s31vjsRd/P7/RIswMbwJZijKX3CWVz1DgLJWxuqjIjEsk+eLtISc1HO/KaEJq7e0utu9UzIPsizkU1IeR5AxU205B9cUmlXarAltNcloJntxNAbaA2ypd9rg+lBvfel/bB5J19LekSAg5FQJZ28YS5B1dIyqX18ukRQE2L7V5RM3yJJgxmF40sk3A3191u1T/d848luXTUsgg1dtSoxQ9R+VxuwoE1blif/58AL9NCDClGBEN8GPFLUgq6aEI3WNOJ6C9pwF2q/qwN5u7zbmcrB98nSurxD6q6WzIeH4yKc2VgB8UkQexdODJfYLTGu7PGcwIDAQAB",
+  "description": "Relays the Oxrail route's CDP calls into this browser, only in tabs the extension opens itself.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "128": "icon.png"
+  }
+}

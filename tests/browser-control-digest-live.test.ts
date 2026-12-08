@@ -93,6 +93,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control reading layer", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-read-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -220,6 +221,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control reading layer", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-frames-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -342,6 +344,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control reading layer", () => {
       const env = {
         ...process.env,
         OXRAIL_BROWSER_HEADLESS: "1",
+        OXRAIL_BROWSER_MODE: "isolated",
         OXRAIL_BROWSER_PROFILE: `live-nested-${process.pid}-${Date.now()}`,
         OXRAIL_BROWSER_IDLE_MS: "60000",
       } as NodeJS.ProcessEnv;
@@ -412,6 +415,7 @@ describe.skipIf(!live || !hasChrome)("Browser Control reading layer", () => {
     const env = {
       ...process.env,
       OXRAIL_BROWSER_HEADLESS: "1",
+      OXRAIL_BROWSER_MODE: "isolated",
       OXRAIL_BROWSER_PROFILE: `live-hostile-${process.pid}-${Date.now()}`,
       OXRAIL_BROWSER_IDLE_MS: "60000",
     } as NodeJS.ProcessEnv;

@@ -91,7 +91,9 @@ test.describe("NativeInteractionBench fixture self-tests (not Host BENCH-NIF evi
   });
 
   test("TEST-NIF-013 canvas visual target", async ({ page }) => {
-    const bounds = await page.locator("#canvas").boundingBox();
+    const canvas = page.locator("#canvas");
+    await canvas.scrollIntoViewIfNeeded();
+    const bounds = await canvas.boundingBox();
     expect(bounds).not.toBeNull();
     await page.mouse.click(
       bounds!.x + bounds!.width * 0.75,
@@ -157,7 +159,9 @@ test.describe("NativeInteractionBench fixture self-tests (not Host BENCH-NIF evi
     const page = await context.newPage();
     await page.goto(url);
     expect(await page.evaluate(() => window.devicePixelRatio)).toBe(1.25);
-    const bounds = await page.locator("#canvas").boundingBox();
+    const canvas = page.locator("#canvas");
+    await canvas.scrollIntoViewIfNeeded();
+    const bounds = await canvas.boundingBox();
     await page.mouse.click(
       bounds!.x + bounds!.width * 0.25,
       bounds!.y + bounds!.height / 2,

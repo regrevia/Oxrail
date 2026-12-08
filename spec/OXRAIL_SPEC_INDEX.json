@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-21",
+  "generated_at": "2026-11-30",
   "canonical_file": "OXRAIL_SPEC.md",
-  "spec_version": "1.0.35",
-  "spec_sha256": "dc5a4d34cbaeb1f3b1f629484872f310de757dfd6aaea269bed8ec12babdceee",
+  "spec_version": "1.0.36",
+  "spec_sha256": "494f5b91e50ed95a3ecc65ab68fbce58f02042a5be12a2fbc6d9cf351e930d41",
   "counts": {
     "sections": 53,
     "requirements": 131,
     "gates": 17,
     "kill_criteria": 34,
     "work_packages": 110,
-    "tests": 240,
+    "tests": 241,
     "evidence_ids": 20,
     "adrs": 4
   },
@@ -397,7 +397,7 @@
       "title": "NativeInteractionBench",
       "anchor": "sec-32",
       "start_line": 6023,
-      "end_line": 6145,
+      "end_line": 6146,
       "keywords": [
         "BENCH-NIF",
         "native-primitives",
@@ -409,8 +409,8 @@
       "number": 33,
       "title": "OxrailBench",
       "anchor": "sec-33",
-      "start_line": 6146,
-      "end_line": 6215,
+      "start_line": 6147,
+      "end_line": 6216,
       "keywords": [
         "oxrailbench",
         "retrieval",
@@ -423,8 +423,8 @@
       "number": 34,
       "title": "StallBench",
       "anchor": "sec-34",
-      "start_line": 6216,
-      "end_line": 6253,
+      "start_line": 6217,
+      "end_line": 6254,
       "keywords": [
         "stallbench",
         "whip",
@@ -436,8 +436,8 @@
       "number": 35,
       "title": "HandoffBench",
       "anchor": "sec-35",
-      "start_line": 6254,
-      "end_line": 6342,
+      "start_line": 6255,
+      "end_line": 6343,
       "keywords": [
         "handoffbench",
         "same-tab",
@@ -450,8 +450,8 @@
       "number": 36,
       "title": "SecretLeakBench",
       "anchor": "sec-36",
-      "start_line": 6343,
-      "end_line": 6432,
+      "start_line": 6344,
+      "end_line": 6433,
       "keywords": [
         "secretleakbench",
         "canary",
@@ -464,8 +464,8 @@
       "number": 37,
       "title": "Baseline、Ablation 与统计方法",
       "anchor": "sec-37",
-      "start_line": 6433,
-      "end_line": 6498,
+      "start_line": 6434,
+      "end_line": 6499,
       "keywords": [
         "baseline",
         "ablation",
@@ -477,8 +477,8 @@
       "number": 38,
       "title": "Trace、证据与实验可复现性",
       "anchor": "sec-38",
-      "start_line": 6499,
-      "end_line": 6596,
+      "start_line": 6500,
+      "end_line": 6597,
       "keywords": [
         "trace",
         "evidence",
@@ -491,8 +491,8 @@
       "number": 39,
       "title": "CI、Nightly 与 Release Gate",
       "anchor": "sec-39",
-      "start_line": 6597,
-      "end_line": 6698,
+      "start_line": 6598,
+      "end_line": 6699,
       "keywords": [
         "ci",
         "nightly",
@@ -504,8 +504,8 @@
       "number": 40,
       "title": "V0.0—V1.0 迭代路线与每版闭环",
       "anchor": "sec-40",
-      "start_line": 6699,
-      "end_line": 6917,
+      "start_line": 6700,
+      "end_line": 6918,
       "keywords": [
         "roadmap",
         "milestones",
@@ -518,8 +518,8 @@
       "number": 41,
       "title": "详细开发顺序与依赖图",
       "anchor": "sec-41",
-      "start_line": 6918,
-      "end_line": 7014,
+      "start_line": 6919,
+      "end_line": 7015,
       "keywords": [
         "development-order",
         "dependency-graph",
@@ -530,8 +530,8 @@
       "number": 42,
       "title": "风险清单与 Kill Criteria",
       "anchor": "sec-42",
-      "start_line": 7015,
-      "end_line": 7076,
+      "start_line": 7016,
+      "end_line": 7077,
       "keywords": [
         "risks",
         "kill-criteria",
@@ -543,8 +543,8 @@
       "number": 43,
       "title": "README 最终结构",
       "anchor": "sec-43",
-      "start_line": 7077,
-      "end_line": 7154,
+      "start_line": 7078,
+      "end_line": 7155,
       "keywords": [
         "readme",
         "claims",
@@ -556,8 +556,8 @@
       "number": 44,
       "title": "Logo / 图标设计 Brief",
       "anchor": "sec-44",
-      "start_line": 7155,
-      "end_line": 7189,
+      "start_line": 7156,
+      "end_line": 7190,
       "keywords": [
         "logo",
         "brand",
@@ -568,8 +568,8 @@
       "number": 45,
       "title": "项目不变量",
       "anchor": "sec-45",
-      "start_line": 7190,
-      "end_line": 7217,
+      "start_line": 7191,
+      "end_line": 7218,
       "keywords": [
         "invariants",
         "p0",
@@ -581,8 +581,8 @@
       "number": 46,
       "title": "最终验收场景",
       "anchor": "sec-46",
-      "start_line": 7218,
-      "end_line": 7315,
+      "start_line": 7219,
+      "end_line": 7316,
       "keywords": [
         "acceptance-scenarios",
         "end-to-end",
@@ -593,8 +593,8 @@
       "number": 47,
       "title": "交给审阅 Agent 的审阅规则",
       "anchor": "sec-47",
-      "start_line": 7316,
-      "end_line": 7369,
+      "start_line": 7317,
+      "end_line": 7370,
       "keywords": [
         "review-agent",
         "architecture-review",
@@ -605,8 +605,8 @@
       "number": 48,
       "title": "证据台账与参考资料",
       "anchor": "sec-48",
-      "start_line": 7370,
-      "end_line": 7448,
+      "start_line": 7371,
+      "end_line": 7449,
       "keywords": [
         "evidence-ledger",
         "references",
@@ -618,8 +618,8 @@
       "number": 49,
       "title": "V1.0 工作包任务单总账",
       "anchor": "sec-49",
-      "start_line": 7449,
-      "end_line": 12049,
+      "start_line": 7450,
+      "end_line": 12050,
       "keywords": [
         "work-packages",
         "task-ledger",
@@ -631,8 +631,8 @@
       "number": 50,
       "title": "文档实时维护、变更与归档协议",
       "anchor": "sec-50",
-      "start_line": 12050,
-      "end_line": 12481,
+      "start_line": 12051,
+      "end_line": 12486,
       "keywords": [
         "living-spec",
         "maintenance",
@@ -644,16 +644,16 @@
     "SEC-51": {
       "anchor": "sec-51",
       "title": "产品 Skill 与内部 Lab 分离实施合同",
-      "start_line": 12482,
-      "end_line": 12947,
+      "start_line": 12487,
+      "end_line": 12952,
       "number": 51,
       "keywords": []
     },
     "SEC-52": {
       "anchor": "sec-52",
       "title": "Opt-in Browser Control 路由（MCP / CDP）",
-      "start_line": 12948,
-      "end_line": 12988,
+      "start_line": 12953,
+      "end_line": 12993,
       "number": 52,
       "keywords": [
         "browser-control",
@@ -712,8 +712,8 @@
       ],
       "locations": [
         125,
-        7742,
-        8254
+        7743,
+        8255
       ]
     },
     "REQ-HOST-002": {
@@ -760,9 +760,9 @@
       ],
       "locations": [
         126,
-        7949,
-        10974,
-        11179
+        7950,
+        10975,
+        11180
       ]
     },
     "REQ-HOST-003": {
@@ -810,8 +810,8 @@
       ],
       "locations": [
         127,
-        8036,
-        8567
+        8037,
+        8568
       ]
     },
     "REQ-HOST-004": {
@@ -914,9 +914,9 @@
       ],
       "locations": [
         129,
-        8254,
-        11013,
-        11797
+        8255,
+        11014,
+        11798
       ]
     },
     "REQ-HOST-006": {
@@ -958,8 +958,8 @@
       ],
       "locations": [
         130,
-        10974,
-        11179
+        10975,
+        11180
       ]
     },
     "REQ-ACT-001": {
@@ -1030,7 +1030,7 @@
       ],
       "locations": [
         142,
-        8079
+        8080
       ]
     },
     "REQ-ACT-003": {
@@ -1066,7 +1066,7 @@
       ],
       "locations": [
         143,
-        8121
+        8122
       ]
     },
     "REQ-RES-001": {
@@ -1103,7 +1103,7 @@
       ],
       "locations": [
         144,
-        9162
+        9163
       ]
     },
     "REQ-RES-002": {
@@ -1208,8 +1208,8 @@
       ],
       "locations": [
         150,
-        8121,
-        8352
+        8122,
+        8353
       ]
     },
     "REQ-NIF-003": {
@@ -1244,7 +1244,7 @@
       ],
       "locations": [
         151,
-        8352
+        8353
       ]
     },
     "REQ-NIF-004": {
@@ -1284,7 +1284,7 @@
       ],
       "locations": [
         152,
-        9077
+        9078
       ]
     },
     "REQ-NIF-005": {
@@ -1317,7 +1317,7 @@
       ],
       "locations": [
         153,
-        8313
+        8314
       ]
     },
     "REQ-NIF-006": {
@@ -1364,8 +1364,8 @@
       ],
       "locations": [
         154,
-        8394,
-        9162
+        8395,
+        9163
       ]
     },
     "REQ-NIF-007": {
@@ -1401,7 +1401,7 @@
       ],
       "locations": [
         155,
-        8436
+        8437
       ]
     },
     "REQ-NIF-008": {
@@ -1445,8 +1445,8 @@
       ],
       "locations": [
         156,
-        8436,
-        9583
+        8437,
+        9584
       ]
     },
     "REQ-NIF-009": {
@@ -1483,7 +1483,7 @@
       ],
       "locations": [
         157,
-        9849
+        9850
       ]
     },
     "REQ-NIF-010": {
@@ -1512,8 +1512,8 @@
       ],
       "locations": [
         158,
-        8814,
-        12110
+        8815,
+        12111
       ]
     },
     "REQ-NIF-011": {
@@ -1609,8 +1609,8 @@
       ],
       "locations": [
         164,
-        8954,
-        10769
+        8955,
+        10770
       ]
     },
     "REQ-OBS-002": {
@@ -1645,7 +1645,7 @@
       ],
       "locations": [
         165,
-        9204
+        9205
       ]
     },
     "REQ-OBS-003": {
@@ -1683,7 +1683,7 @@
       ],
       "locations": [
         166,
-        9036
+        9037
       ]
     },
     "REQ-OBS-004": {
@@ -1724,8 +1724,8 @@
       ],
       "locations": [
         167,
-        8689,
-        9120
+        8690,
+        9121
       ]
     },
     "REQ-HO-001": {
@@ -1771,7 +1771,7 @@
       ],
       "locations": [
         171,
-        9583
+        9584
       ]
     },
     "REQ-HO-002": {
@@ -1813,7 +1813,7 @@
       "locations": [
         172,
         3721,
-        9633
+        9634
       ]
     },
     "REQ-HO-003": {
@@ -1855,8 +1855,8 @@
       ],
       "locations": [
         173,
-        9583,
-        10065
+        9584,
+        10066
       ]
     },
     "REQ-HO-004": {
@@ -1898,8 +1898,8 @@
       "locations": [
         80,
         174,
-        9633,
-        9677
+        9634,
+        9678
       ]
     },
     "REQ-HO-005": {
@@ -1944,8 +1944,8 @@
       "locations": [
         110,
         175,
-        9719,
-        9805
+        9720,
+        9806
       ]
     },
     "REQ-HO-006": {
@@ -1982,8 +1982,8 @@
       ],
       "locations": [
         176,
-        9719,
-        9805
+        9720,
+        9806
       ]
     },
     "REQ-HO-007": {
@@ -2031,7 +2031,7 @@
       ],
       "locations": [
         177,
-        9892
+        9893
       ]
     },
     "REQ-HO-008": {
@@ -2070,7 +2070,7 @@
       ],
       "locations": [
         178,
-        9762
+        9763
       ]
     },
     "REQ-CRED-001": {
@@ -2087,8 +2087,8 @@
       ],
       "locations": [
         186,
-        10607,
-        12421
+        10608,
+        12426
       ]
     },
     "REQ-CRED-002": {
@@ -2111,7 +2111,7 @@
       ],
       "locations": [
         187,
-        10607
+        10608
       ]
     },
     "REQ-CRED-003": {
@@ -2129,7 +2129,7 @@
       ],
       "locations": [
         188,
-        10607
+        10608
       ]
     },
     "REQ-CRED-004": {
@@ -2149,7 +2149,7 @@
       "locations": [
         189,
         202,
-        10607
+        10608
       ]
     },
     "REQ-CRED-005": {
@@ -2170,7 +2170,7 @@
       ],
       "locations": [
         190,
-        10607
+        10608
       ]
     },
     "REQ-CRED-006": {
@@ -2188,7 +2188,7 @@
       ],
       "locations": [
         191,
-        10607
+        10608
       ]
     },
     "REQ-CRED-007": {
@@ -2207,7 +2207,7 @@
       "locations": [
         192,
         202,
-        10607
+        10608
       ]
     },
     "REQ-CRED-008": {
@@ -2224,7 +2224,7 @@
       ],
       "locations": [
         193,
-        10607
+        10608
       ]
     },
     "REQ-CRED-009": {
@@ -2249,7 +2249,7 @@
       ],
       "locations": [
         194,
-        10607
+        10608
       ]
     },
     "REQ-CRED-010": {
@@ -2266,7 +2266,7 @@
       ],
       "locations": [
         195,
-        10607
+        10608
       ]
     },
     "REQ-CRED-011": {
@@ -2283,7 +2283,7 @@
       ],
       "locations": [
         196,
-        10607
+        10608
       ]
     },
     "REQ-CRED-012": {
@@ -2308,7 +2308,7 @@
       "locations": [
         178,
         197,
-        10607
+        10608
       ]
     },
     "REQ-CRED-013": {
@@ -2325,7 +2325,7 @@
       ],
       "locations": [
         198,
-        10607
+        10608
       ]
     },
     "REQ-SEC-001": {
@@ -2366,9 +2366,9 @@
       "locations": [
         202,
         4444,
-        8479,
-        10024,
-        12414
+        8480,
+        10025,
+        12419
       ]
     },
     "REQ-SEC-002": {
@@ -2440,8 +2440,8 @@
       ],
       "locations": [
         204,
-        10107,
-        10149
+        10108,
+        10150
       ]
     },
     "REQ-BENCH-001": {
@@ -2491,7 +2491,7 @@
       ],
       "locations": [
         205,
-        8912
+        8913
       ]
     },
     "REQ-BENCH-002": {
@@ -2546,9 +2546,9 @@
       ],
       "locations": [
         206,
-        7704,
-        9938,
-        11675
+        7705,
+        9939,
+        11676
       ]
     },
     "REQ-DOC-001": {
@@ -2582,7 +2582,7 @@
       ],
       "locations": [
         207,
-        7662
+        7663
       ]
     },
     "REQ-DOC-002": {
@@ -2613,7 +2613,7 @@
       ],
       "locations": [
         208,
-        7662
+        7663
       ]
     },
     "REQ-RUN-001": {
@@ -3586,7 +3586,7 @@
       ],
       "locations": [
         4261,
-        9938
+        9939
       ]
     },
     "REQ-HO-011": {
@@ -3701,7 +3701,7 @@
       ],
       "locations": [
         4264,
-        9938
+        9939
       ]
     },
     "REQ-HO-014": {
@@ -3847,7 +3847,7 @@
         179,
         4268,
         4269,
-        9583
+        9584
       ]
     },
     "REQ-HO-018": {
@@ -3880,7 +3880,7 @@
       "locations": [
         180,
         4269,
-        9583
+        9584
       ]
     },
     "REQ-HO-019": {
@@ -3910,7 +3910,7 @@
       "locations": [
         181,
         4270,
-        9583
+        9584
       ]
     },
     "REQ-HO-020": {
@@ -3942,9 +3942,9 @@
       "locations": [
         182,
         4271,
-        9583,
-        9762,
-        9805
+        9584,
+        9763,
+        9806
       ]
     },
     "REQ-AUTH-001": {
@@ -4394,7 +4394,7 @@
       ],
       "locations": [
         5248,
-        10481
+        10482
       ]
     },
     "REQ-CACHE-002": {
@@ -4422,7 +4422,7 @@
       ],
       "locations": [
         5249,
-        10523
+        10524
       ]
     },
     "REQ-CACHE-003": {
@@ -4480,7 +4480,7 @@
       ],
       "locations": [
         5251,
-        10729
+        10730
       ]
     },
     "REQ-WEB-002": {
@@ -4509,7 +4509,7 @@
       ],
       "locations": [
         5252,
-        10892
+        10893
       ]
     },
     "REQ-NIF-013": {
@@ -4578,8 +4578,8 @@
       ],
       "locations": [
         5423,
-        8648,
-        8731
+        8649,
+        8732
       ]
     },
     "REQ-NIF-015": {
@@ -4671,7 +4671,7 @@
       ],
       "locations": [
         5674,
-        8352
+        8353
       ]
     },
     "REQ-NIF-018": {
@@ -4802,10 +4802,10 @@
       ],
       "locations": [
         131,
-        7989,
-        8254,
-        8855,
-        12432
+        7990,
+        8255,
+        8856,
+        12437
       ]
     },
     "REQ-HOST-008": {
@@ -4844,7 +4844,7 @@
       ],
       "locations": [
         132,
-        6775
+        6776
       ]
     },
     "REQ-HOST-009": {
@@ -4962,7 +4962,7 @@
       ],
       "locations": [
         135,
-        7989
+        7990
       ]
     },
     "REQ-HOST-012": {
@@ -5001,7 +5001,7 @@
       ],
       "locations": [
         136,
-        8855
+        8856
       ]
     },
     "REQ-HOST-013": {
@@ -5019,9 +5019,9 @@
       ],
       "locations": [
         137,
-        8254,
-        10607,
-        12421
+        8255,
+        10608,
+        12426
       ]
     },
     "REQ-BCTL-001": {
@@ -5036,26 +5036,27 @@
         "TEST-BCTL-001"
       ],
       "locations": [
-        11882,
-        12262,
-        12968,
-        12987
+        11883,
+        12267,
+        12973,
+        12992
       ]
     },
     "REQ-BCTL-002": {
-      "text": "路由必须只驱动自己启动的 Chromium 与自己创建的 profile，不接管使用者浏览器；Native 路由不得 import 该路由。",
+      "text": "`isolated` 必须使用路由自己启动的 Chromium 与独立 profile；`attach` 的页面操作和工具输出仅限本路由创建的标签及依据 Chrome opener 关系归属的弹窗。发现归属可在进程内过滤 CDP 目标元数据，但不得向工具调用方暴露无归属标签的标题、URL 或 ID，不得附着其页面会话。Native 路由不得 import 该路由。",
       "section": "SEC-52",
-      "line": 12800,
+      "line": 12974,
       "mapping_status": "CANONICAL",
       "primary_work_packages": [
         "WP-BCTL-001"
       ],
       "linked_tests": [
-        "TEST-BCTL-002"
+        "TEST-BCTL-002",
+        "TEST-BCTL-008"
       ],
       "locations": [
-        11882,
-        12969
+        11883,
+        12974
       ]
     },
     "REQ-BCTL-003": {
@@ -5070,8 +5071,8 @@
         "TEST-BCTL-003"
       ],
       "locations": [
-        11882,
-        12970
+        11883,
+        12975
       ]
     },
     "REQ-BCTL-004": {
@@ -5086,10 +5087,10 @@
         "TEST-BCTL-004"
       ],
       "locations": [
-        11882,
-        12262,
-        12971,
-        12987
+        11883,
+        12267,
+        12976,
+        12992
       ]
     }
   },
@@ -5103,7 +5104,7 @@
         "WP-HOST-001"
       ],
       "locations": [
-        7949
+        7950
       ]
     },
     "GATE-G1": {
@@ -5122,7 +5123,7 @@
         "WP-OBS-001"
       ],
       "locations": [
-        8036
+        8037
       ]
     },
     "GATE-G2": {
@@ -5135,7 +5136,7 @@
       ],
       "locations": [
         81,
-        8079
+        8080
       ]
     },
     "GATE-G3": {
@@ -5147,7 +5148,7 @@
         "WP-HOST-004"
       ],
       "locations": [
-        8079
+        8080
       ]
     },
     "GATE-G4": {
@@ -5159,7 +5160,7 @@
         "WP-HOST-005"
       ],
       "locations": [
-        8121
+        8122
       ]
     },
     "GATE-G5": {
@@ -5171,7 +5172,7 @@
         "WP-HOST-006"
       ],
       "locations": [
-        8164
+        8165
       ]
     },
     "GATE-G6": {
@@ -5183,7 +5184,7 @@
         "WP-HOST-006"
       ],
       "locations": [
-        8164
+        8165
       ]
     },
     "GATE-G7": {
@@ -5195,7 +5196,7 @@
         "WP-HOST-006"
       ],
       "locations": [
-        8164
+        8165
       ]
     },
     "GATE-G8": {
@@ -5207,7 +5208,7 @@
         "WP-HOST-006"
       ],
       "locations": [
-        8164
+        8165
       ]
     },
     "GATE-G9": {
@@ -5223,7 +5224,7 @@
         795,
         1178,
         1447,
-        9938
+        9939
       ]
     },
     "GATE-G10": {
@@ -5236,8 +5237,8 @@
         "WP-HOST-007"
       ],
       "locations": [
-        8211,
-        11055
+        8212,
+        11056
       ]
     },
     "GATE-G11": {
@@ -5249,7 +5250,7 @@
         "WP-OBS-001"
       ],
       "locations": [
-        8912
+        8913
       ]
     },
     "GATE-G12": {
@@ -5261,7 +5262,7 @@
         "WP-NIF-005"
       ],
       "locations": [
-        8814
+        8815
       ]
     },
     "GATE-G13": {
@@ -5274,8 +5275,8 @@
         "WP-NIF-003"
       ],
       "locations": [
-        8164,
-        8394
+        8165,
+        8395
       ]
     },
     "GATE-G14": {
@@ -5288,7 +5289,7 @@
       ],
       "locations": [
         795,
-        9849
+        9850
       ]
     },
     "GATE-G15": {
@@ -5304,26 +5305,27 @@
         2264,
         4444,
         5541,
-        10607,
-        10638,
-        10692,
-        12421
+        10608,
+        10639,
+        10693,
+        12426
       ]
     },
     "GATE-G16": {
       "title": "Opt-in Browser Control Route & Explicit Enablement",
       "section": "SEC-06",
       "line": 1240,
-      "summary": "固定 Browser Control 路由必须由宿主显式配置的 MCP server 暴露、只驱动自有 Chromium/profile、不经 Hook/Guard、不等价于 Native Computer Use，并在不满足时显示 INACTIVE。",
+      "summary": "要求宿主显式配置 MCP；默认 attach 限于授权的本机 Chrome 与路由归属标签，isolated 使用独立进程与 profile；不经 Hook/Guard，不等价于 Native Computer Use。",
       "work_packages": [
         "WP-BCTL-001"
       ],
       "locations": [
-        7057,
-        11882,
-        12262,
-        12953,
-        12987
+        7058,
+        11883,
+        12208,
+        12267,
+        12958,
+        12992
       ]
     }
   },
@@ -5361,8 +5363,8 @@
         "WP-SEC-006"
       ],
       "locations": [
-        7024,
-        8065
+        7025,
+        8066
       ]
     },
     "KILL-K2": {
@@ -5389,8 +5391,8 @@
         "WP-V1-006"
       ],
       "locations": [
-        7025,
-        8107
+        7026,
+        8108
       ]
     },
     "KILL-K3": {
@@ -5403,9 +5405,9 @@
         "WP-HOST-007"
       ],
       "locations": [
-        7026,
-        8107,
-        8240
+        7027,
+        8108,
+        8241
       ]
     },
     "KILL-K4": {
@@ -5418,9 +5420,9 @@
         "WP-OBS-007"
       ],
       "locations": [
-        7027,
-        8197,
-        9190
+        7028,
+        8198,
+        9191
       ]
     },
     "KILL-K5": {
@@ -5438,14 +5440,14 @@
         "WP-SEC-005"
       ],
       "locations": [
-        7028,
-        8507,
-        9022,
-        9924,
-        10051,
-        10135,
-        10218,
-        11165
+        7029,
+        8508,
+        9023,
+        9925,
+        10052,
+        10136,
+        10219,
+        11166
       ]
     },
     "KILL-K6": {
@@ -5461,12 +5463,12 @@
         "WP-SEC-003"
       ],
       "locations": [
-        7029,
-        9619,
-        9924,
-        9966,
-        10093,
-        10135
+        7030,
+        9620,
+        9925,
+        9967,
+        10094,
+        10136
       ]
     },
     "KILL-K7": {
@@ -5481,10 +5483,10 @@
       ],
       "locations": [
         113,
-        7030,
-        9748,
-        9835,
-        9966
+        7031,
+        9749,
+        9836,
+        9967
       ]
     },
     "KILL-K8": {
@@ -5497,9 +5499,9 @@
         "WP-OBS-008"
       ],
       "locations": [
-        7031,
-        8940,
-        9233
+        7032,
+        8941,
+        9234
       ]
     },
     "KILL-K9": {
@@ -5512,9 +5514,9 @@
         "WP-REC-006"
       ],
       "locations": [
-        7032,
-        9359,
-        9526
+        7033,
+        9360,
+        9527
       ]
     },
     "KILL-K10": {
@@ -5527,9 +5529,9 @@
         "WP-RC-002"
       ],
       "locations": [
-        7033,
-        8800,
-        11330
+        7034,
+        8801,
+        11331
       ]
     },
     "KILL-K11": {
@@ -5541,8 +5543,8 @@
         "WP-COMP-001"
       ],
       "locations": [
-        7034,
-        10974
+        7035,
+        10975
       ]
     },
     "KILL-K12": {
@@ -5557,14 +5559,14 @@
       ],
       "locations": [
         83,
-        7035,
-        7849,
-        9444,
-        10467,
-        11929,
-        11965,
-        11982,
-        12020
+        7036,
+        7850,
+        9445,
+        10468,
+        11930,
+        11966,
+        11983,
+        12021
       ]
     },
     "KILL-K13": {
@@ -5580,12 +5582,12 @@
         "WP-SEC-006"
       ],
       "locations": [
-        7036,
-        8022,
-        8240,
-        8758,
-        10259,
-        11082
+        7037,
+        8023,
+        8241,
+        8759,
+        10260,
+        11083
       ]
     },
     "KILL-K14": {
@@ -5597,8 +5599,8 @@
         "WP-HOST-001"
       ],
       "locations": [
-        7037,
-        7975
+        7038,
+        7976
       ]
     },
     "KILL-K15": {
@@ -5611,9 +5613,9 @@
         "WP-NIF-005"
       ],
       "locations": [
-        7038,
-        8380,
-        8841
+        7039,
+        8381,
+        8842
       ]
     },
     "KILL-K16": {
@@ -5626,9 +5628,9 @@
         "WP-NIF-005"
       ],
       "locations": [
-        7039,
-        8465,
-        8841
+        7040,
+        8466,
+        8842
       ]
     },
     "KILL-K17": {
@@ -5644,12 +5646,12 @@
         "WP-REC-002"
       ],
       "locations": [
-        7040,
-        8150,
-        8380,
-        8675,
-        8841,
-        9359
+        7041,
+        8151,
+        8381,
+        8676,
+        8842,
+        9360
       ]
     },
     "KILL-K18": {
@@ -5667,19 +5669,19 @@
       ],
       "locations": [
         3315,
-        7041,
-        8150,
-        8380,
-        8717,
-        9106,
-        9444,
-        10467,
-        11929,
-        11966,
-        11982,
-        11990,
-        12021,
-        12246
+        7042,
+        8151,
+        8381,
+        8718,
+        9107,
+        9445,
+        10468,
+        11930,
+        11967,
+        11983,
+        11991,
+        12022,
+        12251
       ]
     },
     "KILL-K19": {
@@ -5694,11 +5696,11 @@
         "WP-OBS-007"
       ],
       "locations": [
-        7042,
-        8197,
-        8422,
-        9022,
-        9190
+        7043,
+        8198,
+        8423,
+        9023,
+        9191
       ]
     },
     "KILL-K20": {
@@ -5710,8 +5712,8 @@
         "WP-NIF-004"
       ],
       "locations": [
-        7043,
-        8465
+        7044,
+        8466
       ]
     },
     "KILL-K21": {
@@ -5727,12 +5729,12 @@
       ],
       "locations": [
         5659,
-        7044,
-        9148,
-        9878,
-        9966,
-        10426,
-        12112
+        7045,
+        9149,
+        9879,
+        9967,
+        10427,
+        12113
       ]
     },
     "KILL-K22": {
@@ -5745,9 +5747,9 @@
         "WP-HO-009"
       ],
       "locations": [
-        7045,
-        9663,
-        9966
+        7046,
+        9664,
+        9967
       ]
     },
     "KILL-K23": {
@@ -5760,9 +5762,9 @@
         "WP-HO-009"
       ],
       "locations": [
-        7046,
-        9791,
-        9966
+        7047,
+        9792,
+        9967
       ]
     },
     "KILL-K24": {
@@ -5774,8 +5776,8 @@
         "WP-OBS-008"
       ],
       "locations": [
-        7047,
-        9233
+        7048,
+        9234
       ]
     },
     "KILL-K25": {
@@ -5789,12 +5791,12 @@
         "WP-SEC-006"
       ],
       "locations": [
-        7048,
-        7849,
-        9233,
-        10259,
-        11982,
-        12022
+        7049,
+        7850,
+        9234,
+        10260,
+        11983,
+        12023
       ]
     },
     "KILL-K26": {
@@ -5808,10 +5810,10 @@
         "WP-V1-006"
       ],
       "locations": [
-        7049,
-        8299,
-        11041,
-        11824
+        7050,
+        8300,
+        11042,
+        11825
       ]
     },
     "KILL-K27": {
@@ -5823,8 +5825,8 @@
         "WP-V1-003"
       ],
       "locations": [
-        7050,
-        11700
+        7051,
+        11701
       ]
     },
     "KILL-K28": {
@@ -5836,8 +5838,8 @@
         "WP-DOC-001"
       ],
       "locations": [
-        7051,
-        7690
+        7052,
+        7691
       ]
     },
     "KILL-K29": {
@@ -5850,9 +5852,9 @@
         "WP-RLS-060"
       ],
       "locations": [
-        7052,
-        10658,
-        12421
+        7053,
+        10659,
+        12426
       ]
     },
     "KILL-K30": {
@@ -5865,8 +5867,8 @@
         "WP-RLS-060"
       ],
       "locations": [
-        7053,
-        10658
+        7054,
+        10659
       ]
     },
     "KILL-K31": {
@@ -5879,8 +5881,8 @@
         "WP-RLS-060"
       ],
       "locations": [
-        7054,
-        10658
+        7055,
+        10659
       ]
     },
     "KILL-K32": {
@@ -5893,7 +5895,7 @@
         "WP-RLS-060"
       ],
       "locations": [
-        7055
+        7056
       ]
     },
     "KILL-K33": {
@@ -5906,7 +5908,7 @@
         "WP-RLS-060"
       ],
       "locations": [
-        7056
+        7057
       ]
     },
     "KILL-K34": {
@@ -5918,17 +5920,17 @@
         "WP-BCTL-001"
       ],
       "locations": [
-        7057,
-        11650,
-        11882,
-        11914,
-        11929,
-        11967,
-        11982,
-        12023,
-        12262,
-        12953,
-        12987
+        7058,
+        11651,
+        11883,
+        11915,
+        11930,
+        11968,
+        11983,
+        12024,
+        12267,
+        12958,
+        12992
       ]
     }
   },
@@ -5936,8 +5938,8 @@
     "WP-DOC-001": {
       "title": "Canonical SPEC validator and stable index",
       "anchor": "wp-doc-001",
-      "start_line": 7652,
-      "end_line": 7693,
+      "start_line": 7653,
+      "end_line": 7694,
       "milestone": "CONTINUOUS",
       "priority": "P0",
       "status": "READY",
@@ -5973,8 +5975,8 @@
     "WP-DOC-002": {
       "title": "Requirement–work-package–test coverage matrix",
       "anchor": "wp-doc-002",
-      "start_line": 7694,
-      "end_line": 7731,
+      "start_line": 7695,
+      "end_line": 7732,
       "milestone": "CONTINUOUS",
       "priority": "P1",
       "status": "PLANNED",
@@ -6008,8 +6010,8 @@
     "WP-DOC-003": {
       "title": "External evidence freshness ledger",
       "anchor": "wp-doc-003",
-      "start_line": 7732,
-      "end_line": 7770,
+      "start_line": 7733,
+      "end_line": 7771,
       "milestone": "CONTINUOUS",
       "priority": "P1",
       "status": "PLANNED",
@@ -6042,8 +6044,8 @@
     "WP-DOC-004": {
       "title": "Living-spec change, archive and migration automation",
       "anchor": "wp-doc-004",
-      "start_line": 7771,
-      "end_line": 7810,
+      "start_line": 7772,
+      "end_line": 7811,
       "milestone": "CONTINUOUS",
       "priority": "P2",
       "status": "PLANNED",
@@ -6077,8 +6079,8 @@
     "WP-FND-001": {
       "title": "Monorepo, package boundaries and canonical files",
       "anchor": "wp-fnd-001",
-      "start_line": 7813,
-      "end_line": 7852,
+      "start_line": 7814,
+      "end_line": 7853,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "READY",
@@ -6112,8 +6114,8 @@
     "WP-FND-002": {
       "title": "Core schemas, reason codes and evidence manifest",
       "anchor": "wp-fnd-002",
-      "start_line": 7853,
-      "end_line": 7895,
+      "start_line": 7854,
+      "end_line": 7896,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6152,8 +6154,8 @@
     "WP-FND-003": {
       "title": "Controlled fixture and paired benchmark harness",
       "anchor": "wp-fnd-003",
-      "start_line": 7896,
-      "end_line": 7938,
+      "start_line": 7897,
+      "end_line": 7939,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6192,8 +6194,8 @@
     "WP-HOST-001": {
       "title": "Surface inventory and public-contract ledger",
       "anchor": "wp-host-001",
-      "start_line": 7939,
-      "end_line": 7978,
+      "start_line": 7940,
+      "end_line": 7979,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6230,8 +6232,8 @@
     "WP-HOST-002": {
       "title": "Hook recorder, trust and failure harness",
       "anchor": "wp-host-002",
-      "start_line": 7979,
-      "end_line": 8025,
+      "start_line": 7980,
+      "end_line": 8026,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6275,8 +6277,8 @@
     "WP-HOST-003": {
       "title": "Real Computer Use tool-route discovery",
       "anchor": "wp-host-003",
-      "start_line": 8026,
-      "end_line": 8068,
+      "start_line": 8027,
+      "end_line": 8069,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6314,8 +6316,8 @@
     "WP-HOST-004": {
       "title": "Action granularity and bypass characterization",
       "anchor": "wp-host-004",
-      "start_line": 8069,
-      "end_line": 8110,
+      "start_line": 8070,
+      "end_line": 8111,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6352,8 +6354,8 @@
     "WP-HOST-005": {
       "title": "PreTool deny and input-rewrite side-effect probes",
       "anchor": "wp-host-005",
-      "start_line": 8111,
-      "end_line": 8153,
+      "start_line": 8112,
+      "end_line": 8154,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6393,8 +6395,8 @@
     "WP-HOST-006": {
       "title": "Result timing, media fidelity and control-critical probes",
       "anchor": "wp-host-006",
-      "start_line": 8154,
-      "end_line": 8200,
+      "start_line": 8155,
+      "end_line": 8201,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6439,8 +6441,8 @@
     "WP-HOST-007": {
       "title": "Code Mode, specialized routes and managed-policy matrix",
       "anchor": "wp-host-007",
-      "start_line": 8201,
-      "end_line": 8243,
+      "start_line": 8202,
+      "end_line": 8244,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6479,8 +6481,8 @@
     "WP-HOST-008": {
       "title": "Host Profile, Doctor and explicit user acceptance",
       "anchor": "wp-host-008",
-      "start_line": 8244,
-      "end_line": 8302,
+      "start_line": 8245,
+      "end_line": 8303,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6545,8 +6547,8 @@
     "WP-NIF-001": {
       "title": "Native primitive fixture suite",
       "anchor": "wp-nif-001",
-      "start_line": 8303,
-      "end_line": 8341,
+      "start_line": 8304,
+      "end_line": 8342,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6582,8 +6584,8 @@
     "WP-NIF-002": {
       "title": "Ordinary-action pass-through fingerprinting",
       "anchor": "wp-nif-002",
-      "start_line": 8342,
-      "end_line": 8383,
+      "start_line": 8343,
+      "end_line": 8384,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6621,8 +6623,8 @@
     "WP-NIF-003": {
       "title": "Control-critical metadata experiment and contract",
       "anchor": "wp-nif-003",
-      "start_line": 8384,
-      "end_line": 8425,
+      "start_line": 8385,
+      "end_line": 8426,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6660,8 +6662,8 @@
     "WP-NIF-004": {
       "title": "Zero-interference UI/overlay and ownership policy",
       "anchor": "wp-nif-004",
-      "start_line": 8426,
-      "end_line": 8468,
+      "start_line": 8427,
+      "end_line": 8469,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6700,8 +6702,8 @@
     "WP-SEC-000": {
       "title": "V0.0 minimum safety and canary harness",
       "anchor": "wp-sec-000",
-      "start_line": 8469,
-      "end_line": 8510,
+      "start_line": 8470,
+      "end_line": 8511,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6739,8 +6741,8 @@
     "WP-RLS-000": {
       "title": "V0.0 feasibility decision and architecture disposition",
       "anchor": "wp-rls-000",
-      "start_line": 8511,
-      "end_line": 8554,
+      "start_line": 8512,
+      "end_line": 8555,
       "milestone": "V0.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -6782,8 +6784,8 @@
     "WP-GRD-001": {
       "title": "Browser tool classifier and versioned schema registry",
       "anchor": "wp-grd-001",
-      "start_line": 8557,
-      "end_line": 8596,
+      "start_line": 8558,
+      "end_line": 8597,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -6818,8 +6820,8 @@
     "WP-GRD-002": {
       "title": "ActionDigest, state fingerprint and progress baseline",
       "anchor": "wp-grd-002",
-      "start_line": 8597,
-      "end_line": 8637,
+      "start_line": 8598,
+      "end_line": 8638,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -6855,8 +6857,8 @@
     "WP-GRD-003": {
       "title": "Repeated no-progress guard",
       "anchor": "wp-grd-003",
-      "start_line": 8638,
-      "end_line": 8678,
+      "start_line": 8639,
+      "end_line": 8679,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -6893,8 +6895,8 @@
     "WP-GRD-004": {
       "title": "Stale-target and risk guard",
       "anchor": "wp-grd-004",
-      "start_line": 8679,
-      "end_line": 8720,
+      "start_line": 8680,
+      "end_line": 8721,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -6931,8 +6933,8 @@
     "WP-GRD-005": {
       "title": "Product-level ASK routing and high-impact policy",
       "anchor": "wp-grd-005",
-      "start_line": 8721,
-      "end_line": 8761,
+      "start_line": 8722,
+      "end_line": 8762,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -6970,8 +6972,8 @@
     "WP-GRD-006": {
       "title": "Guard trace, latency and conflict handling",
       "anchor": "wp-grd-006",
-      "start_line": 8762,
-      "end_line": 8803,
+      "start_line": 8763,
+      "end_line": 8804,
       "milestone": "V0.1",
       "priority": "P1",
       "status": "PLANNED",
@@ -7009,8 +7011,8 @@
     "WP-NIF-005": {
       "title": "NativeInteractionBench CI and regression ownership",
       "anchor": "wp-nif-005",
-      "start_line": 8804,
-      "end_line": 8844,
+      "start_line": 8805,
+      "end_line": 8845,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -7049,8 +7051,8 @@
     "WP-RLS-010": {
       "title": "V0.1 Guard Alpha release gate",
       "anchor": "wp-rls-010",
-      "start_line": 8845,
-      "end_line": 8899,
+      "start_line": 8846,
+      "end_line": 8900,
       "milestone": "V0.1",
       "priority": "P0",
       "status": "PLANNED",
@@ -7108,8 +7110,8 @@
     "WP-OBS-001": {
       "title": "Native Tuned baseline configuration and report",
       "anchor": "wp-obs-001",
-      "start_line": 8902,
-      "end_line": 8943,
+      "start_line": 8903,
+      "end_line": 8944,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7148,8 +7150,8 @@
     "WP-OBS-002": {
       "title": "Observation source router",
       "anchor": "wp-obs-002",
-      "start_line": 8944,
-      "end_line": 8984,
+      "start_line": 8945,
+      "end_line": 8985,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7186,8 +7188,8 @@
     "WP-OBS-003": {
       "title": "Normalizer, trust labels and secret redaction",
       "anchor": "wp-obs-003",
-      "start_line": 8985,
-      "end_line": 9025,
+      "start_line": 8986,
+      "end_line": 9026,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7223,8 +7225,8 @@
     "WP-OBS-004": {
       "title": "Observation tiers and budget controller",
       "anchor": "wp-obs-004",
-      "start_line": 9026,
-      "end_line": 9066,
+      "start_line": 9027,
+      "end_line": 9067,
       "milestone": "V0.2",
       "priority": "P1",
       "status": "PLANNED",
@@ -7259,8 +7261,8 @@
     "WP-OBS-005": {
       "title": "Semantic candidates and formal target hints",
       "anchor": "wp-obs-005",
-      "start_line": 9067,
-      "end_line": 9109,
+      "start_line": 9068,
+      "end_line": 9110,
       "milestone": "V0.2",
       "priority": "P1",
       "status": "PLANNED",
@@ -7299,8 +7301,8 @@
     "WP-OBS-006": {
       "title": "Revision, delta and stable-state contract",
       "anchor": "wp-obs-006",
-      "start_line": 9110,
-      "end_line": 9151,
+      "start_line": 9111,
+      "end_line": 9152,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7339,8 +7341,8 @@
     "WP-OBS-007": {
       "title": "Safe result-transform adapter",
       "anchor": "wp-obs-007",
-      "start_line": 9152,
-      "end_line": 9193,
+      "start_line": 9153,
+      "end_line": 9194,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7382,8 +7384,8 @@
     "WP-OBS-008": {
       "title": "Observer Bridge decision ADR",
       "anchor": "wp-obs-008",
-      "start_line": 9194,
-      "end_line": 9236,
+      "start_line": 9195,
+      "end_line": 9237,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7421,8 +7423,8 @@
     "WP-RLS-020": {
       "title": "V0.2 Native-first Observation gate",
       "anchor": "wp-rls-020",
-      "start_line": 9237,
-      "end_line": 9279,
+      "start_line": 9238,
+      "end_line": 9280,
       "milestone": "V0.2",
       "priority": "P0",
       "status": "PLANNED",
@@ -7464,8 +7466,8 @@
     "WP-REC-001": {
       "title": "Goal-relevant progress semantics",
       "anchor": "wp-rec-001",
-      "start_line": 9282,
-      "end_line": 9322,
+      "start_line": 9283,
+      "end_line": 9323,
       "milestone": "V0.3",
       "priority": "P0",
       "status": "PLANNED",
@@ -7501,8 +7503,8 @@
     "WP-REC-002": {
       "title": "Stall, repeated-action and oscillation detector",
       "anchor": "wp-rec-002",
-      "start_line": 9323,
-      "end_line": 9362,
+      "start_line": 9324,
+      "end_line": 9363,
       "milestone": "V0.3",
       "priority": "P0",
       "status": "PLANNED",
@@ -7537,8 +7539,8 @@
     "WP-REC-003": {
       "title": "Blocker and modal classifier",
       "anchor": "wp-rec-003",
-      "start_line": 9363,
-      "end_line": 9404,
+      "start_line": 9364,
+      "end_line": 9405,
       "milestone": "V0.3",
       "priority": "P1",
       "status": "PLANNED",
@@ -7574,8 +7576,8 @@
     "WP-REC-004": {
       "title": "Deterministic recovery ladder controller",
       "anchor": "wp-rec-004",
-      "start_line": 9405,
-      "end_line": 9447,
+      "start_line": 9406,
+      "end_line": 9448,
       "milestone": "V0.3",
       "priority": "P0",
       "status": "PLANNED",
@@ -7610,8 +7612,8 @@
     "WP-REC-005": {
       "title": "Safe back/reload and terminal-failure policy",
       "anchor": "wp-rec-005",
-      "start_line": 9448,
-      "end_line": 9488,
+      "start_line": 9449,
+      "end_line": 9489,
       "milestone": "V0.3",
       "priority": "P0",
       "status": "PLANNED",
@@ -7645,8 +7647,8 @@
     "WP-REC-006": {
       "title": "Recovery benchmark, calibration and trace review",
       "anchor": "wp-rec-006",
-      "start_line": 9489,
-      "end_line": 9529,
+      "start_line": 9490,
+      "end_line": 9530,
       "milestone": "V0.3",
       "priority": "P1",
       "status": "PLANNED",
@@ -7680,8 +7682,8 @@
     "WP-RLS-030": {
       "title": "V0.3 Whip + Recovery release gate",
       "anchor": "wp-rls-030",
-      "start_line": 9530,
-      "end_line": 9570,
+      "start_line": 9531,
+      "end_line": 9571,
       "milestone": "V0.3",
       "priority": "P0",
       "status": "PLANNED",
@@ -7716,8 +7718,8 @@
     "WP-HO-001": {
       "title": "Exclusive browser lease state machine",
       "anchor": "wp-ho-001",
-      "start_line": 9573,
-      "end_line": 9622,
+      "start_line": 9574,
+      "end_line": 9623,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -7767,8 +7769,8 @@
     "WP-HO-002": {
       "title": "Same-tab detached Spotlight window",
       "anchor": "wp-ho-002",
-      "start_line": 9623,
-      "end_line": 9666,
+      "start_line": 9624,
+      "end_line": 9667,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -7808,8 +7810,8 @@
     "WP-HO-003": {
       "title": "Focus-existing-tab fallback",
       "anchor": "wp-ho-003",
-      "start_line": 9667,
-      "end_line": 9708,
+      "start_line": 9668,
+      "end_line": 9709,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -7845,8 +7847,8 @@
     "WP-HO-004": {
       "title": "Pending handoff tool/event continuation and UI",
       "anchor": "wp-ho-004",
-      "start_line": 9709,
-      "end_line": 9751,
+      "start_line": 9710,
+      "end_line": 9752,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -7886,8 +7888,8 @@
     "WP-HO-005": {
       "title": "Narrow non-secret completion detector",
       "anchor": "wp-ho-005",
-      "start_line": 9752,
-      "end_line": 9794,
+      "start_line": 9753,
+      "end_line": 9795,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -7927,8 +7929,8 @@
     "WP-HO-006": {
       "title": "Automatic resume and one-click verified fallback",
       "anchor": "wp-ho-006",
-      "start_line": 9795,
-      "end_line": 9838,
+      "start_line": 9796,
+      "end_line": 9839,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -7967,8 +7969,8 @@
     "WP-HO-007": {
       "title": "Post-handoff target/action invalidation and re-resolve",
       "anchor": "wp-ho-007",
-      "start_line": 9839,
-      "end_line": 9881,
+      "start_line": 9840,
+      "end_line": 9882,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -8009,8 +8011,8 @@
     "WP-HO-008": {
       "title": "Origin, SSO, tab restoration and edge cases",
       "anchor": "wp-ho-008",
-      "start_line": 9882,
-      "end_line": 9927,
+      "start_line": 9883,
+      "end_line": 9928,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -8054,8 +8056,8 @@
     "WP-HO-009": {
       "title": "Full HandoffBench and friction study",
       "anchor": "wp-ho-009",
-      "start_line": 9928,
-      "end_line": 9969,
+      "start_line": 9929,
+      "end_line": 9970,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -8095,8 +8097,8 @@
     "WP-RLS-040": {
       "title": "V0.4 Secure Micro-Handoff gate",
       "anchor": "wp-rls-040",
-      "start_line": 9970,
-      "end_line": 10011,
+      "start_line": 9971,
+      "end_line": 10012,
       "milestone": "V0.4",
       "priority": "P0",
       "status": "PLANNED",
@@ -8131,8 +8133,8 @@
     "WP-SEC-001": {
       "title": "Secret type system and redaction pipeline",
       "anchor": "wp-sec-001",
-      "start_line": 10014,
-      "end_line": 10054,
+      "start_line": 10015,
+      "end_line": 10055,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8168,8 +8170,8 @@
     "WP-SEC-002": {
       "title": "All-route action/observation lock enforcement",
       "anchor": "wp-sec-002",
-      "start_line": 10055,
-      "end_line": 10096,
+      "start_line": 10056,
+      "end_line": 10097,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8205,8 +8207,8 @@
     "WP-SEC-003": {
       "title": "Origin and redirect binding hardening",
       "anchor": "wp-sec-003",
-      "start_line": 10097,
-      "end_line": 10138,
+      "start_line": 10098,
+      "end_line": 10139,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8241,8 +8243,8 @@
     "WP-SEC-004": {
       "title": "Prompt-injection and malicious-page defense corpus",
       "anchor": "wp-sec-004",
-      "start_line": 10139,
-      "end_line": 10179,
+      "start_line": 10140,
+      "end_line": 10180,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8277,8 +8279,8 @@
     "WP-SEC-005": {
       "title": "Temp, transcript, crash and diagnostics scanning",
       "anchor": "wp-sec-005",
-      "start_line": 10180,
-      "end_line": 10221,
+      "start_line": 10181,
+      "end_line": 10222,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8315,8 +8317,8 @@
     "WP-SEC-006": {
       "title": "Extension permissions, trust and managed deployment review",
       "anchor": "wp-sec-006",
-      "start_line": 10222,
-      "end_line": 10262,
+      "start_line": 10223,
+      "end_line": 10263,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8354,8 +8356,8 @@
     "WP-SEC-007": {
       "title": "Race, fuzz and fault-injection hardening",
       "anchor": "wp-sec-007",
-      "start_line": 10263,
-      "end_line": 10304,
+      "start_line": 10264,
+      "end_line": 10305,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8392,8 +8394,8 @@
     "WP-SEC-008": {
       "title": "Threat model, SECURITY.md and disclosure process",
       "anchor": "wp-sec-008",
-      "start_line": 10305,
-      "end_line": 10344,
+      "start_line": 10306,
+      "end_line": 10345,
       "milestone": "V0.5",
       "priority": "P1",
       "status": "PLANNED",
@@ -8433,8 +8435,8 @@
     "WP-RLS-050": {
       "title": "V0.5 public-beta security gate",
       "anchor": "wp-rls-050",
-      "start_line": 10345,
-      "end_line": 10386,
+      "start_line": 10346,
+      "end_line": 10387,
       "milestone": "V0.5",
       "priority": "P0",
       "status": "PLANNED",
@@ -8469,8 +8471,8 @@
     "WP-CACHE-001": {
       "title": "Session-local target and observation cache",
       "anchor": "wp-cache-001",
-      "start_line": 10389,
-      "end_line": 10429,
+      "start_line": 10390,
+      "end_line": 10430,
       "milestone": "V0.6",
       "priority": "P1",
       "status": "PLANNED",
@@ -8503,8 +8505,8 @@
     "WP-CACHE-002": {
       "title": "Workflow recipe schema and recorder",
       "anchor": "wp-cache-002",
-      "start_line": 10430,
-      "end_line": 10470,
+      "start_line": 10431,
+      "end_line": 10471,
       "milestone": "V0.6",
       "priority": "P1",
       "status": "PLANNED",
@@ -8537,8 +8539,8 @@
     "WP-CACHE-003": {
       "title": "Recipe validation, invalidation and self-healing boundary",
       "anchor": "wp-cache-003",
-      "start_line": 10471,
-      "end_line": 10512,
+      "start_line": 10472,
+      "end_line": 10513,
       "milestone": "V0.6",
       "priority": "P0",
       "status": "PLANNED",
@@ -8575,8 +8577,8 @@
     "WP-CACHE-004": {
       "title": "Opt-in persistent cache privacy and controls",
       "anchor": "wp-cache-004",
-      "start_line": 10513,
-      "end_line": 10554,
+      "start_line": 10514,
+      "end_line": 10555,
       "milestone": "V0.6",
       "priority": "P1",
       "status": "PLANNED",
@@ -8612,8 +8614,8 @@
     "WP-CACHE-005": {
       "title": "Workflow-cache benchmark and go/no-go",
       "anchor": "wp-cache-005",
-      "start_line": 10555,
-      "end_line": 10596,
+      "start_line": 10556,
+      "end_line": 10597,
       "milestone": "V0.6",
       "priority": "P0",
       "status": "PLANNED",
@@ -8648,8 +8650,8 @@
     "WP-CRED-001": {
       "title": "macOS Keychain Credential Channel vertical slice",
       "anchor": "wp-cred-001",
-      "start_line": 10597,
-      "end_line": 10662,
+      "start_line": 10598,
+      "end_line": 10663,
       "milestone": "V0.6",
       "priority": "P0",
       "status": "PLANNED",
@@ -8741,8 +8743,8 @@
     "WP-RLS-060": {
       "title": "V0.6 Workflow Cache and macOS Credential Channel gate",
       "anchor": "wp-rls-060",
-      "start_line": 10663,
-      "end_line": 10716,
+      "start_line": 10664,
+      "end_line": 10717,
       "milestone": "V0.6",
       "priority": "P0",
       "status": "PLANNED",
@@ -8794,8 +8796,8 @@
     "WP-WEB-001": {
       "title": "Site-tool/WebMCP discovery by surface and page",
       "anchor": "wp-web-001",
-      "start_line": 10719,
-      "end_line": 10758,
+      "start_line": 10720,
+      "end_line": 10759,
       "milestone": "V0.7",
       "priority": "P1",
       "status": "PLANNED",
@@ -8830,8 +8832,8 @@
     "WP-WEB-002": {
       "title": "Structured-vs-browser route arbitration",
       "anchor": "wp-web-002",
-      "start_line": 10759,
-      "end_line": 10799,
+      "start_line": 10760,
+      "end_line": 10800,
       "milestone": "V0.7",
       "priority": "P0",
       "status": "PLANNED",
@@ -8868,8 +8870,8 @@
     "WP-WEB-003": {
       "title": "Site-tool approval, scope and high-impact policy",
       "anchor": "wp-web-003",
-      "start_line": 10800,
-      "end_line": 10840,
+      "start_line": 10801,
+      "end_line": 10841,
       "milestone": "V0.7",
       "priority": "P0",
       "status": "PLANNED",
@@ -8905,8 +8907,8 @@
     "WP-WEB-004": {
       "title": "Cross-route state, cache and recovery consistency",
       "anchor": "wp-web-004",
-      "start_line": 10841,
-      "end_line": 10881,
+      "start_line": 10842,
+      "end_line": 10882,
       "milestone": "V0.7",
       "priority": "P1",
       "status": "PLANNED",
@@ -8943,8 +8945,8 @@
     "WP-WEB-005": {
       "title": "WebMCP production parity benchmark",
       "anchor": "wp-web-005",
-      "start_line": 10882,
-      "end_line": 10921,
+      "start_line": 10883,
+      "end_line": 10922,
       "milestone": "V0.7",
       "priority": "P0",
       "status": "PLANNED",
@@ -8978,8 +8980,8 @@
     "WP-RLS-070": {
       "title": "V0.7 WebMCP production-routing gate",
       "anchor": "wp-rls-070",
-      "start_line": 10922,
-      "end_line": 10961,
+      "start_line": 10923,
+      "end_line": 10962,
       "milestone": "V0.7",
       "priority": "P0",
       "status": "PLANNED",
@@ -9013,8 +9015,8 @@
     "WP-COMP-001": {
       "title": "Supported Host/browser/OS compatibility matrix",
       "anchor": "wp-comp-001",
-      "start_line": 10964,
-      "end_line": 11002,
+      "start_line": 10965,
+      "end_line": 11003,
       "milestone": "V0.8",
       "priority": "P0",
       "status": "PLANNED",
@@ -9050,8 +9052,8 @@
     "WP-COMP-002": {
       "title": "Profile staleness, reprobe and drift response",
       "anchor": "wp-comp-002",
-      "start_line": 11003,
-      "end_line": 11044,
+      "start_line": 11004,
+      "end_line": 11045,
       "milestone": "V0.8",
       "priority": "P0",
       "status": "PLANNED",
@@ -9089,8 +9091,8 @@
     "WP-COMP-003": {
       "title": "Managed-policy and enterprise deployment path",
       "anchor": "wp-comp-003",
-      "start_line": 11045,
-      "end_line": 11085,
+      "start_line": 11046,
+      "end_line": 11086,
       "milestone": "V0.8",
       "priority": "P1",
       "status": "PLANNED",
@@ -9126,8 +9128,8 @@
     "WP-COMP-004": {
       "title": "Install, update, uninstall and rollback",
       "anchor": "wp-comp-004",
-      "start_line": 11086,
-      "end_line": 11127,
+      "start_line": 11087,
+      "end_line": 11128,
       "milestone": "V0.8",
       "priority": "P0",
       "status": "PLANNED",
@@ -9164,8 +9166,8 @@
     "WP-COMP-005": {
       "title": "Privacy-safe diagnostics bundle",
       "anchor": "wp-comp-005",
-      "start_line": 11128,
-      "end_line": 11168,
+      "start_line": 11129,
+      "end_line": 11169,
       "milestone": "V0.8",
       "priority": "P1",
       "status": "PLANNED",
@@ -9201,8 +9203,8 @@
     "WP-COMP-006": {
       "title": "Secondary surface/browser feasibility",
       "anchor": "wp-comp-006",
-      "start_line": 11169,
-      "end_line": 11208,
+      "start_line": 11170,
+      "end_line": 11209,
       "milestone": "V0.8",
       "priority": "P2",
       "status": "PLANNED",
@@ -9236,8 +9238,8 @@
     "WP-RLS-080": {
       "title": "V0.8 compatibility and lifecycle gate",
       "anchor": "wp-rls-080",
-      "start_line": 11209,
-      "end_line": 11249,
+      "start_line": 11210,
+      "end_line": 11250,
       "milestone": "V0.8",
       "priority": "P0",
       "status": "PLANNED",
@@ -9275,8 +9277,8 @@
     "WP-RC-001": {
       "title": "Full release-candidate benchmark campaign",
       "anchor": "wp-rc-001",
-      "start_line": 11252,
-      "end_line": 11291,
+      "start_line": 11253,
+      "end_line": 11292,
       "milestone": "V0.9",
       "priority": "P0",
       "status": "PLANNED",
@@ -9308,8 +9310,8 @@
     "WP-RC-002": {
       "title": "Performance and footprint hardening",
       "anchor": "wp-rc-002",
-      "start_line": 11292,
-      "end_line": 11333,
+      "start_line": 11293,
+      "end_line": 11334,
       "milestone": "V0.9",
       "priority": "P1",
       "status": "PLANNED",
@@ -9346,8 +9348,8 @@
     "WP-RC-003": {
       "title": "Packaging, signing and distribution preparation",
       "anchor": "wp-rc-003",
-      "start_line": 11334,
-      "end_line": 11375,
+      "start_line": 11335,
+      "end_line": 11376,
       "milestone": "V0.9",
       "priority": "P0",
       "status": "PLANNED",
@@ -9384,8 +9386,8 @@
     "WP-RC-004": {
       "title": "Onboarding, Doctor and user-facing docs validation",
       "anchor": "wp-rc-004",
-      "start_line": 11376,
-      "end_line": 11416,
+      "start_line": 11377,
+      "end_line": 11417,
       "milestone": "V0.9",
       "priority": "P1",
       "status": "PLANNED",
@@ -9420,8 +9422,8 @@
     "WP-RC-005": {
       "title": "State/config migration and rollback rehearsal",
       "anchor": "wp-rc-005",
-      "start_line": 11417,
-      "end_line": 11457,
+      "start_line": 11418,
+      "end_line": 11458,
       "milestone": "V0.9",
       "priority": "P0",
       "status": "PLANNED",
@@ -9457,8 +9459,8 @@
     "WP-RC-006": {
       "title": "Independent security and architecture review",
       "anchor": "wp-rc-006",
-      "start_line": 11458,
-      "end_line": 11498,
+      "start_line": 11459,
+      "end_line": 11499,
       "milestone": "V0.9",
       "priority": "P0",
       "status": "PLANNED",
@@ -9492,8 +9494,8 @@
     "WP-RC-007": {
       "title": "Soak, crash recovery and stability campaign",
       "anchor": "wp-rc-007",
-      "start_line": 11499,
-      "end_line": 11540,
+      "start_line": 11500,
+      "end_line": 11541,
       "milestone": "V0.9",
       "priority": "P0",
       "status": "PLANNED",
@@ -9526,8 +9528,8 @@
     "WP-RLS-090": {
       "title": "V0.9 release-candidate gate",
       "anchor": "wp-rls-090",
-      "start_line": 11541,
-      "end_line": 11583,
+      "start_line": 11542,
+      "end_line": 11584,
       "milestone": "V0.9",
       "priority": "P0",
       "status": "PLANNED",
@@ -9567,8 +9569,8 @@
     "WP-V1-001": {
       "title": "Stable support-matrix freeze",
       "anchor": "wp-v1-001",
-      "start_line": 11586,
-      "end_line": 11623,
+      "start_line": 11587,
+      "end_line": 11624,
       "milestone": "V1.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -9601,8 +9603,8 @@
     "WP-V1-002": {
       "title": "Kill Criteria disposition and architecture conformance",
       "anchor": "wp-v1-002",
-      "start_line": 11624,
-      "end_line": 11664,
+      "start_line": 11625,
+      "end_line": 11665,
       "milestone": "V1.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -9637,8 +9639,8 @@
     "WP-V1-003": {
       "title": "Evidence reproduction and release claim lock",
       "anchor": "wp-v1-003",
-      "start_line": 11665,
-      "end_line": 11703,
+      "start_line": 11666,
+      "end_line": 11704,
       "milestone": "V1.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -9675,8 +9677,8 @@
     "WP-V1-004": {
       "title": "Final documentation, limitations and release notes",
       "anchor": "wp-v1-004",
-      "start_line": 11704,
-      "end_line": 11744,
+      "start_line": 11705,
+      "end_line": 11745,
       "milestone": "V1.0",
       "priority": "P1",
       "status": "PLANNED",
@@ -9714,8 +9716,8 @@
     "WP-V1-005": {
       "title": "Stable publish and rollback readiness",
       "anchor": "wp-v1-005",
-      "start_line": 11745,
-      "end_line": 11786,
+      "start_line": 11746,
+      "end_line": 11787,
       "milestone": "V1.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -9753,8 +9755,8 @@
     "WP-V1-006": {
       "title": "Post-release drift and incident monitoring",
       "anchor": "wp-v1-006",
-      "start_line": 11787,
-      "end_line": 11827,
+      "start_line": 11788,
+      "end_line": 11828,
       "milestone": "V1.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -9790,8 +9792,8 @@
     "WP-RLS-100": {
       "title": "V1.0 final acceptance",
       "anchor": "wp-rls-100",
-      "start_line": 11828,
-      "end_line": 11871,
+      "start_line": 11829,
+      "end_line": 11872,
       "milestone": "V1.0",
       "priority": "P0",
       "status": "PLANNED",
@@ -9863,7 +9865,7 @@
       ],
       "acceptance": [
         "No tool surface and no browser process exists before a host explicitly configures the MCP server.",
-        "The route drives only its own Chromium and its own profile directory; it never attaches to the person's browser.",
+        "Isolated launches its own Chromium and profile. Attach requires authorized loopback CDP and keeps existing tabs outside the tool surface and all page operations.",
         "Native packages and the Native route never import the CDP route.",
         "An early browser death is reported as a death in milliseconds, not as a 15 s wait.",
         "Idle reclaim never fires while the route is in use, and `state` reports `pid`, `profile`, `idleMs`, `closesInMs`.",
@@ -9875,22 +9877,23 @@
         "TEST-BCTL-001",
         "TEST-BCTL-002",
         "TEST-BCTL-003",
-        "TEST-BCTL-004"
+        "TEST-BCTL-004",
+        "TEST-BCTL-008"
       ],
       "blockers": [
         "`KILL-K34` if the route is reachable without explicit opt-in or is reported as Hook-visible/native-equivalent.",
         "No ACCEPTED status before real-host evidence exists."
       ],
-      "start_line": 11872,
-      "end_line": 11918
+      "start_line": 11873,
+      "end_line": 11919
     },
     "WP-LAB-000": {
       "anchor": "wp-lab-000",
       "title": "合同与现状冻结",
       "status": "READY",
       "depends_on": [],
-      "start_line": 12593,
-      "end_line": 12605
+      "start_line": 12598,
+      "end_line": 12610
     },
     "WP-LAB-001": {
       "anchor": "wp-lab-001",
@@ -9899,8 +9902,8 @@
       "depends_on": [
         "WP-LAB-000"
       ],
-      "start_line": 12606,
-      "end_line": 12624
+      "start_line": 12611,
+      "end_line": 12629
     },
     "WP-LAB-002": {
       "anchor": "wp-lab-002",
@@ -9909,8 +9912,8 @@
       "depends_on": [
         "WP-LAB-001"
       ],
-      "start_line": 12625,
-      "end_line": 12643
+      "start_line": 12630,
+      "end_line": 12648
     },
     "WP-LAB-003": {
       "anchor": "wp-lab-003",
@@ -9919,8 +9922,8 @@
       "depends_on": [
         "WP-LAB-002"
       ],
-      "start_line": 12644,
-      "end_line": 12660
+      "start_line": 12649,
+      "end_line": 12665
     },
     "WP-LAB-004": {
       "anchor": "wp-lab-004",
@@ -9929,8 +9932,8 @@
       "depends_on": [
         "WP-LAB-003"
       ],
-      "start_line": 12661,
-      "end_line": 12681
+      "start_line": 12666,
+      "end_line": 12686
     },
     "WP-LAB-005": {
       "anchor": "wp-lab-005",
@@ -9939,8 +9942,8 @@
       "depends_on": [
         "WP-LAB-004"
       ],
-      "start_line": 12682,
-      "end_line": 12702
+      "start_line": 12687,
+      "end_line": 12707
     },
     "WP-LAB-006": {
       "anchor": "wp-lab-006",
@@ -9949,8 +9952,8 @@
       "depends_on": [
         "WP-LAB-005"
       ],
-      "start_line": 12703,
-      "end_line": 12717
+      "start_line": 12708,
+      "end_line": 12722
     },
     "WP-LAB-007": {
       "anchor": "wp-lab-007",
@@ -9964,8 +9967,8 @@
         "WP-LAB-005",
         "WP-LAB-006"
       ],
-      "start_line": 12718,
-      "end_line": 12730
+      "start_line": 12723,
+      "end_line": 12735
     },
     "WP-BCTL-002": {
       "title": "Context-efficient Browser reads (`browser_read`)",
@@ -10016,8 +10019,8 @@
         "`KILL-K34` if the reading layer is reported as Hook-visible, Guard-mediated or Native-equivalent.",
         "No ACCEPTED status before the live reading measurement is recorded as evidence."
       ],
-      "start_line": 11919,
-      "end_line": 11971
+      "start_line": 11920,
+      "end_line": 11972
     },
     "WP-BCTL-003": {
       "anchor": "wp-bctl-003",
@@ -10055,8 +10058,8 @@
         "WP-BCTL-001",
         "WP-BCTL-002"
       ],
-      "start_line": 11972,
-      "end_line": 12026,
+      "start_line": 11973,
+      "end_line": 12027,
       "tests": [
         "TEST-BCTL-007"
       ],
@@ -10226,43 +10229,43 @@
         6014,
         6026,
         6029,
-        6208,
-        6246,
-        6465,
-        6617,
-        6767,
-        6804,
-        6820,
-        6839,
-        7151,
-        8334,
-        8539,
-        8546,
-        8665,
-        8818,
-        8836,
-        8883,
-        9096,
-        9102,
-        9185,
-        9228,
-        9264,
-        9271,
-        9350,
-        9440,
-        9562,
-        9961,
-        10003,
-        10505,
-        10588,
-        10654,
-        10699,
-        10914,
-        10953,
-        11200,
-        11242,
-        11325,
-        12110
+        6209,
+        6247,
+        6466,
+        6618,
+        6768,
+        6805,
+        6821,
+        6840,
+        7152,
+        8335,
+        8540,
+        8547,
+        8666,
+        8819,
+        8837,
+        8884,
+        9097,
+        9103,
+        9186,
+        9229,
+        9265,
+        9272,
+        9351,
+        9441,
+        9563,
+        9962,
+        10004,
+        10506,
+        10589,
+        10655,
+        10700,
+        10915,
+        10954,
+        11201,
+        11243,
+        11326,
+        12111
       ],
       "sections": [
         "SEC-28",
@@ -10305,7 +10308,7 @@
     "HR-01": {
       "locations": [
         2362,
-        8058
+        8059
       ],
       "sections": [
         "SEC-10",
@@ -10318,7 +10321,7 @@
     "HR-02": {
       "locations": [
         2363,
-        8059
+        8060
       ],
       "sections": [
         "SEC-10",
@@ -10332,8 +10335,8 @@
       "locations": [
         623,
         2364,
-        7427,
-        8101
+        7428,
+        8102
       ],
       "sections": [
         "SEC-03",
@@ -10349,7 +10352,7 @@
       "locations": [
         623,
         2365,
-        8143
+        8144
       ],
       "sections": [
         "SEC-03",
@@ -10363,7 +10366,7 @@
     "HR-05": {
       "locations": [
         2366,
-        8144
+        8145
       ],
       "sections": [
         "SEC-10",
@@ -10376,8 +10379,8 @@
     "HR-06": {
       "locations": [
         2367,
-        8187,
-        9184
+        8188,
+        9185
       ],
       "sections": [
         "SEC-10",
@@ -10391,7 +10394,7 @@
     "HR-07": {
       "locations": [
         2368,
-        8188
+        8189
       ],
       "sections": [
         "SEC-10",
@@ -10404,7 +10407,7 @@
     "HR-08": {
       "locations": [
         2369,
-        8189
+        8190
       ],
       "sections": [
         "SEC-10",
@@ -10417,7 +10420,7 @@
     "HR-09": {
       "locations": [
         2370,
-        8190
+        8191
       ],
       "sections": [
         "SEC-10",
@@ -10430,9 +10433,9 @@
     "HR-10": {
       "locations": [
         2371,
-        8191,
-        8233,
-        9184
+        8192,
+        8234,
+        9185
       ],
       "sections": [
         "SEC-10",
@@ -10447,7 +10450,7 @@
     "HR-11": {
       "locations": [
         2372,
-        8102
+        8103
       ],
       "sections": [
         "SEC-10",
@@ -10460,9 +10463,9 @@
     "HR-12": {
       "locations": [
         2373,
-        8013,
-        8502,
-        10212
+        8014,
+        8503,
+        10213
       ],
       "sections": [
         "SEC-10",
@@ -10477,9 +10480,9 @@
     "HR-13": {
       "locations": [
         2374,
-        8014,
-        8234,
-        8794
+        8015,
+        8235,
+        8795
       ],
       "sections": [
         "SEC-10",
@@ -10494,9 +10497,9 @@
     "HR-14": {
       "locations": [
         2375,
-        8015,
-        8235,
-        11078
+        8016,
+        8236,
+        11079
       ],
       "sections": [
         "SEC-10",
@@ -10511,7 +10514,7 @@
     "HR-15": {
       "locations": [
         2376,
-        8934
+        8935
       ],
       "sections": [
         "SEC-10",
@@ -10524,7 +10527,7 @@
     "HR-16": {
       "locations": [
         2377,
-        8060
+        8061
       ],
       "sections": [
         "SEC-10",
@@ -10537,7 +10540,7 @@
     "HR-17": {
       "locations": [
         2378,
-        8061
+        8062
       ],
       "sections": [
         "SEC-10",
@@ -10550,9 +10553,9 @@
     "HR-18": {
       "locations": [
         2379,
-        8286,
-        9611,
-        11037
+        8287,
+        9612,
+        11038
       ],
       "sections": [
         "SEC-10",
@@ -10567,7 +10570,7 @@
     "HR-19": {
       "locations": [
         2380,
-        9655
+        9656
       ],
       "sections": [
         "SEC-10",
@@ -10580,9 +10583,9 @@
     "HR-20": {
       "locations": [
         2381,
-        8935,
-        9656,
-        9699
+        8936,
+        9657,
+        9700
       ],
       "sections": [
         "SEC-10",
@@ -10597,8 +10600,8 @@
     "HR-21": {
       "locations": [
         2382,
-        9612,
-        10089
+        9613,
+        10090
       ],
       "sections": [
         "SEC-10",
@@ -10612,7 +10615,7 @@
     "HR-22": {
       "locations": [
         2383,
-        9784
+        9785
       ],
       "sections": [
         "SEC-10",
@@ -10625,7 +10628,7 @@
     "HR-23": {
       "locations": [
         2384,
-        9741
+        9742
       ],
       "sections": [
         "SEC-10",
@@ -10638,7 +10641,7 @@
     "HR-24": {
       "locations": [
         2385,
-        9915
+        9916
       ],
       "sections": [
         "SEC-10",
@@ -10651,8 +10654,8 @@
     "HR-25": {
       "locations": [
         2386,
-        9657,
-        9700
+        9658,
+        9701
       ],
       "sections": [
         "SEC-10",
@@ -10666,7 +10669,7 @@
     "HR-26": {
       "locations": [
         2387,
-        9916
+        9917
       ],
       "sections": [
         "SEC-10",
@@ -10679,7 +10682,7 @@
     "HR-27": {
       "locations": [
         2388,
-        9917
+        9918
       ],
       "sections": [
         "SEC-10",
@@ -10692,8 +10695,8 @@
     "HR-28": {
       "locations": [
         2389,
-        8503,
-        10213
+        8504,
+        10214
       ],
       "sections": [
         "SEC-10",
@@ -10707,7 +10710,7 @@
     "HR-29": {
       "locations": [
         2390,
-        8236
+        8237
       ],
       "sections": [
         "SEC-10",
@@ -10720,7 +10723,7 @@
     "HR-30": {
       "locations": [
         2391,
-        8192
+        8193
       ],
       "sections": [
         "SEC-10",
@@ -10742,8 +10745,8 @@
     "HR-32": {
       "locations": [
         2393,
-        8145,
-        8374
+        8146,
+        8375
       ],
       "sections": [
         "SEC-10",
@@ -10757,7 +10760,7 @@
     "HR-33": {
       "locations": [
         2394,
-        8458
+        8459
       ],
       "sections": [
         "SEC-10",
@@ -10770,7 +10773,7 @@
     "HR-34": {
       "locations": [
         2395,
-        8416
+        8417
       ],
       "sections": [
         "SEC-10",
@@ -10783,8 +10786,8 @@
     "HR-35": {
       "locations": [
         2396,
-        8193,
-        8417
+        8194,
+        8418
       ],
       "sections": [
         "SEC-10",
@@ -10798,7 +10801,7 @@
     "HR-36": {
       "locations": [
         2397,
-        8459
+        8460
       ],
       "sections": [
         "SEC-10",
@@ -10811,7 +10814,7 @@
     "HR-37": {
       "locations": [
         2398,
-        9871
+        9872
       ],
       "sections": [
         "SEC-10",
@@ -10832,7 +10835,7 @@
     },
     "TEST-AIM-001": {
       "locations": [
-        9100
+        9101
       ],
       "sections": [
         "SEC-49"
@@ -10843,7 +10846,7 @@
     },
     "TEST-AIM-002": {
       "locations": [
-        9101
+        9102
       ],
       "sections": [
         "SEC-49"
@@ -10854,7 +10857,7 @@
     },
     "TEST-CACHE-001": {
       "locations": [
-        10421
+        10422
       ],
       "sections": [
         "SEC-49"
@@ -10865,7 +10868,7 @@
     },
     "TEST-CACHE-002": {
       "locations": [
-        10422
+        10423
       ],
       "sections": [
         "SEC-49"
@@ -10876,7 +10879,7 @@
     },
     "TEST-CACHE-003": {
       "locations": [
-        10462
+        10463
       ],
       "sections": [
         "SEC-49"
@@ -10887,7 +10890,7 @@
     },
     "TEST-CACHE-004": {
       "locations": [
-        10463
+        10464
       ],
       "sections": [
         "SEC-49"
@@ -10898,7 +10901,7 @@
     },
     "TEST-CACHE-005": {
       "locations": [
-        10503
+        10504
       ],
       "sections": [
         "SEC-49"
@@ -10909,7 +10912,7 @@
     },
     "TEST-CACHE-006": {
       "locations": [
-        10504
+        10505
       ],
       "sections": [
         "SEC-49"
@@ -10920,7 +10923,7 @@
     },
     "TEST-CACHE-007": {
       "locations": [
-        10546
+        10547
       ],
       "sections": [
         "SEC-49"
@@ -10931,7 +10934,7 @@
     },
     "TEST-COMP-001": {
       "locations": [
-        10994
+        10995
       ],
       "sections": [
         "SEC-49"
@@ -10942,7 +10945,7 @@
     },
     "TEST-COMP-002": {
       "locations": [
-        10995
+        10996
       ],
       "sections": [
         "SEC-49"
@@ -10953,7 +10956,7 @@
     },
     "TEST-COMP-003": {
       "locations": [
-        11035
+        11036
       ],
       "sections": [
         "SEC-49"
@@ -10964,7 +10967,7 @@
     },
     "TEST-COMP-004": {
       "locations": [
-        11036
+        11037
       ],
       "sections": [
         "SEC-49"
@@ -10975,7 +10978,7 @@
     },
     "TEST-COMP-005": {
       "locations": [
-        11077
+        11078
       ],
       "sections": [
         "SEC-49"
@@ -10986,7 +10989,7 @@
     },
     "TEST-COMP-006": {
       "locations": [
-        11119
+        11120
       ],
       "sections": [
         "SEC-49"
@@ -10997,7 +11000,7 @@
     },
     "TEST-COMP-007": {
       "locations": [
-        11120
+        11121
       ],
       "sections": [
         "SEC-49"
@@ -11008,7 +11011,7 @@
     },
     "TEST-COMP-008": {
       "locations": [
-        11160
+        11161
       ],
       "sections": [
         "SEC-49"
@@ -11019,7 +11022,7 @@
     },
     "TEST-COMP-009": {
       "locations": [
-        11161
+        11162
       ],
       "sections": [
         "SEC-49"
@@ -11030,7 +11033,7 @@
     },
     "TEST-DOC-001": {
       "locations": [
-        7684
+        7685
       ],
       "sections": [
         "SEC-49"
@@ -11041,7 +11044,7 @@
     },
     "TEST-DOC-002": {
       "locations": [
-        7685
+        7686
       ],
       "sections": [
         "SEC-49"
@@ -11052,7 +11055,7 @@
     },
     "TEST-DOC-003": {
       "locations": [
-        7686
+        7687
       ],
       "sections": [
         "SEC-49"
@@ -11063,7 +11066,7 @@
     },
     "TEST-DOC-004": {
       "locations": [
-        7724
+        7725
       ],
       "sections": [
         "SEC-49"
@@ -11074,7 +11077,7 @@
     },
     "TEST-DOC-005": {
       "locations": [
-        7762
+        7763
       ],
       "sections": [
         "SEC-49"
@@ -11085,7 +11088,7 @@
     },
     "TEST-DOC-006": {
       "locations": [
-        7763
+        7764
       ],
       "sections": [
         "SEC-49"
@@ -11096,7 +11099,7 @@
     },
     "TEST-DOC-007": {
       "locations": [
-        7802
+        7803
       ],
       "sections": [
         "SEC-49"
@@ -11107,7 +11110,7 @@
     },
     "TEST-DOC-008": {
       "locations": [
-        7803
+        7804
       ],
       "sections": [
         "SEC-49"
@@ -11118,7 +11121,7 @@
     },
     "TEST-FND-001": {
       "locations": [
-        7844
+        7845
       ],
       "sections": [
         "SEC-49"
@@ -11129,7 +11132,7 @@
     },
     "TEST-FND-002": {
       "locations": [
-        7845
+        7846
       ],
       "sections": [
         "SEC-49"
@@ -11140,7 +11143,7 @@
     },
     "TEST-FND-003": {
       "locations": [
-        7886
+        7887
       ],
       "sections": [
         "SEC-49"
@@ -11151,7 +11154,7 @@
     },
     "TEST-FND-004": {
       "locations": [
-        7887
+        7888
       ],
       "sections": [
         "SEC-49"
@@ -11162,7 +11165,7 @@
     },
     "TEST-FND-005": {
       "locations": [
-        7929
+        7930
       ],
       "sections": [
         "SEC-49"
@@ -11173,7 +11176,7 @@
     },
     "TEST-FND-006": {
       "locations": [
-        7930
+        7931
       ],
       "sections": [
         "SEC-49"
@@ -11184,7 +11187,7 @@
     },
     "TEST-FND-007": {
       "locations": [
-        7931
+        7932
       ],
       "sections": [
         "SEC-49"
@@ -11195,7 +11198,7 @@
     },
     "TEST-GRD-001": {
       "locations": [
-        8588
+        8589
       ],
       "sections": [
         "SEC-49"
@@ -11206,7 +11209,7 @@
     },
     "TEST-GRD-002": {
       "locations": [
-        8589
+        8590
       ],
       "sections": [
         "SEC-49"
@@ -11217,7 +11220,7 @@
     },
     "TEST-GRD-003": {
       "locations": [
-        8629
+        8630
       ],
       "sections": [
         "SEC-49"
@@ -11228,7 +11231,7 @@
     },
     "TEST-GRD-004": {
       "locations": [
-        8630
+        8631
       ],
       "sections": [
         "SEC-49"
@@ -11239,7 +11242,7 @@
     },
     "TEST-GRD-005": {
       "locations": [
-        8711
+        8712
       ],
       "sections": [
         "SEC-49"
@@ -11250,7 +11253,7 @@
     },
     "TEST-GRD-006": {
       "locations": [
-        8712
+        8713
       ],
       "sections": [
         "SEC-49"
@@ -11261,7 +11264,7 @@
     },
     "TEST-GRD-007": {
       "locations": [
-        8753
+        8754
       ],
       "sections": [
         "SEC-49"
@@ -11272,7 +11275,7 @@
     },
     "TEST-GRD-008": {
       "locations": [
-        8754
+        8755
       ],
       "sections": [
         "SEC-49"
@@ -11283,7 +11286,7 @@
     },
     "TEST-GRD-009": {
       "locations": [
-        8795
+        8796
       ],
       "sections": [
         "SEC-49"
@@ -11294,7 +11297,7 @@
     },
     "TEST-GRD-010": {
       "locations": [
-        8796
+        8797
       ],
       "sections": [
         "SEC-49"
@@ -11305,8 +11308,8 @@
     },
     "TEST-HO-001": {
       "locations": [
-        6291,
-        9658
+        6292,
+        9659
       ],
       "sections": [
         "SEC-35",
@@ -11318,8 +11321,8 @@
     },
     "TEST-HO-002": {
       "locations": [
-        6292,
-        9742
+        6293,
+        9743
       ],
       "sections": [
         "SEC-35",
@@ -11330,19 +11333,6 @@
       ]
     },
     "TEST-HO-003": {
-      "locations": [
-        6293,
-        9613
-      ],
-      "sections": [
-        "SEC-35",
-        "SEC-49"
-      ],
-      "work_packages": [
-        "WP-HO-001"
-      ]
-    },
-    "TEST-HO-004": {
       "locations": [
         6294,
         9614
@@ -11355,11 +11345,24 @@
         "WP-HO-001"
       ]
     },
-    "TEST-HO-005": {
+    "TEST-HO-004": {
       "locations": [
         6295,
-        9659,
-        9701
+        9615
+      ],
+      "sections": [
+        "SEC-35",
+        "SEC-49"
+      ],
+      "work_packages": [
+        "WP-HO-001"
+      ]
+    },
+    "TEST-HO-005": {
+      "locations": [
+        6296,
+        9660,
+        9702
       ],
       "sections": [
         "SEC-35",
@@ -11372,9 +11375,9 @@
     },
     "TEST-HO-006": {
       "locations": [
-        6296,
-        9743,
-        9827
+        6297,
+        9744,
+        9828
       ],
       "sections": [
         "SEC-35",
@@ -11388,8 +11391,8 @@
     "TEST-HO-007": {
       "locations": [
         82,
-        6297,
-        9785
+        6298,
+        9786
       ],
       "sections": [
         "SEC-00",
@@ -11402,8 +11405,8 @@
     },
     "TEST-HO-008": {
       "locations": [
-        6298,
-        9918
+        6299,
+        9919
       ],
       "sections": [
         "SEC-35",
@@ -11416,9 +11419,9 @@
     "TEST-HO-009": {
       "locations": [
         112,
-        6299,
-        9744,
-        9828
+        6300,
+        9745,
+        9829
       ],
       "sections": [
         "SEC-00",
@@ -11432,8 +11435,8 @@
     },
     "TEST-HO-010": {
       "locations": [
-        6300,
-        9829
+        6301,
+        9830
       ],
       "sections": [
         "SEC-35",
@@ -11445,8 +11448,8 @@
     },
     "TEST-HO-011": {
       "locations": [
-        6301,
-        9919
+        6302,
+        9920
       ],
       "sections": [
         "SEC-35",
@@ -11457,19 +11460,6 @@
       ]
     },
     "TEST-HO-012": {
-      "locations": [
-        6302,
-        9872
-      ],
-      "sections": [
-        "SEC-35",
-        "SEC-49"
-      ],
-      "work_packages": [
-        "WP-HO-007"
-      ]
-    },
-    "TEST-HO-013": {
       "locations": [
         6303,
         9873
@@ -11482,10 +11472,23 @@
         "WP-HO-007"
       ]
     },
-    "TEST-HO-014": {
+    "TEST-HO-013": {
       "locations": [
         6304,
-        9920
+        9874
+      ],
+      "sections": [
+        "SEC-35",
+        "SEC-49"
+      ],
+      "work_packages": [
+        "WP-HO-007"
+      ]
+    },
+    "TEST-HO-014": {
+      "locations": [
+        6305,
+        9921
       ],
       "sections": [
         "SEC-35",
@@ -11497,7 +11500,7 @@
     },
     "TEST-HO-015": {
       "locations": [
-        6305
+        6306
       ],
       "sections": [
         "SEC-35"
@@ -11506,9 +11509,9 @@
     },
     "TEST-HO-016": {
       "locations": [
-        6306,
-        10639,
-        12421
+        6307,
+        10640,
+        12426
       ],
       "sections": [
         "SEC-35",
@@ -11520,7 +11523,7 @@
     },
     "TEST-HO-017": {
       "locations": [
-        6307
+        6308
       ],
       "sections": [
         "SEC-35",
@@ -11532,7 +11535,7 @@
     },
     "TEST-HO-018": {
       "locations": [
-        6308
+        6309
       ],
       "sections": [
         "SEC-35",
@@ -11544,7 +11547,7 @@
     },
     "TEST-HO-019": {
       "locations": [
-        6309
+        6310
       ],
       "sections": [
         "SEC-35",
@@ -11556,7 +11559,7 @@
     },
     "TEST-HO-020": {
       "locations": [
-        6310
+        6311
       ],
       "sections": [
         "SEC-35",
@@ -11568,7 +11571,7 @@
     },
     "TEST-HO-021": {
       "locations": [
-        6311
+        6312
       ],
       "sections": [
         "SEC-35",
@@ -11580,7 +11583,7 @@
     },
     "TEST-HO-022": {
       "locations": [
-        6312
+        6313
       ],
       "sections": [
         "SEC-35",
@@ -11592,11 +11595,11 @@
     },
     "TEST-HO-023": {
       "locations": [
-        6313,
-        9615,
-        9786,
-        9830,
-        12323
+        6314,
+        9616,
+        9787,
+        9831,
+        12328
       ],
       "sections": [
         "SEC-35",
@@ -11610,7 +11613,7 @@
     },
     "TEST-HOST-001": {
       "locations": [
-        7970
+        7971
       ],
       "sections": [
         "SEC-49"
@@ -11621,7 +11624,7 @@
     },
     "TEST-HOST-002": {
       "locations": [
-        7971
+        7972
       ],
       "sections": [
         "SEC-49"
@@ -11632,7 +11635,7 @@
     },
     "TEST-HOST-003": {
       "locations": [
-        8018
+        8019
       ],
       "sections": [
         "SEC-49"
@@ -11643,7 +11646,7 @@
     },
     "TEST-HOST-004": {
       "locations": [
-        8103
+        8104
       ],
       "sections": [
         "SEC-49"
@@ -11654,7 +11657,7 @@
     },
     "TEST-HOST-005": {
       "locations": [
-        8294
+        8295
       ],
       "sections": [
         "SEC-49"
@@ -11665,7 +11668,7 @@
     },
     "TEST-HOST-006": {
       "locations": [
-        8295
+        8296
       ],
       "sections": [
         "SEC-49"
@@ -11677,7 +11680,7 @@
     "TEST-NIF-001": {
       "locations": [
         6053,
-        8328
+        8329
       ],
       "sections": [
         "SEC-32",
@@ -11824,8 +11827,8 @@
     "TEST-NIF-014": {
       "locations": [
         6066,
-        8713,
-        9144
+        8714,
+        9145
       ],
       "sections": [
         "SEC-32",
@@ -11863,9 +11866,9 @@
     "TEST-NIF-017": {
       "locations": [
         6069,
-        6305,
-        9867,
-        9874
+        6306,
+        9868,
+        9875
       ],
       "sections": [
         "SEC-32",
@@ -11881,7 +11884,7 @@
     "TEST-NIF-018": {
       "locations": [
         6070,
-        8460
+        8461
       ],
       "sections": [
         "SEC-32",
@@ -11907,8 +11910,8 @@
     "TEST-NIF-020": {
       "locations": [
         6072,
-        8328,
-        8418
+        8329,
+        8419
       ],
       "sections": [
         "SEC-32",
@@ -11924,8 +11927,8 @@
     "TEST-NIF-021": {
       "locations": [
         6073,
-        8146,
-        8375
+        8147,
+        8376
       ],
       "sections": [
         "SEC-32",
@@ -11941,7 +11944,7 @@
     "TEST-NIF-022": {
       "locations": [
         6074,
-        8461
+        8462
       ],
       "sections": [
         "SEC-32",
@@ -11956,8 +11959,8 @@
     "TEST-NIF-023": {
       "locations": [
         6075,
-        8376,
-        8671
+        8377,
+        8672
       ],
       "sections": [
         "SEC-32",
@@ -11972,7 +11975,7 @@
     },
     "TEST-OBS-001": {
       "locations": [
-        8936
+        8937
       ],
       "sections": [
         "SEC-49"
@@ -11983,7 +11986,7 @@
     },
     "TEST-OBS-002": {
       "locations": [
-        8976
+        8977
       ],
       "sections": [
         "SEC-49"
@@ -11994,7 +11997,7 @@
     },
     "TEST-OBS-003": {
       "locations": [
-        8977
+        8978
       ],
       "sections": [
         "SEC-49"
@@ -12005,7 +12008,7 @@
     },
     "TEST-OBS-004": {
       "locations": [
-        9017
+        9018
       ],
       "sections": [
         "SEC-49"
@@ -12016,7 +12019,7 @@
     },
     "TEST-OBS-005": {
       "locations": [
-        9058
+        9059
       ],
       "sections": [
         "SEC-49"
@@ -12027,7 +12030,7 @@
     },
     "TEST-OBS-006": {
       "locations": [
-        9059
+        9060
       ],
       "sections": [
         "SEC-49"
@@ -12038,7 +12041,7 @@
     },
     "TEST-OBS-007": {
       "locations": [
-        9142
+        9143
       ],
       "sections": [
         "SEC-49"
@@ -12049,7 +12052,7 @@
     },
     "TEST-OBS-008": {
       "locations": [
-        9143
+        9144
       ],
       "sections": [
         "SEC-49"
@@ -12060,7 +12063,7 @@
     },
     "TEST-OBS-009": {
       "locations": [
-        9186
+        9187
       ],
       "sections": [
         "SEC-49"
@@ -12071,7 +12074,7 @@
     },
     "TEST-OBS-010": {
       "locations": [
-        9226
+        9227
       ],
       "sections": [
         "SEC-49"
@@ -12082,7 +12085,7 @@
     },
     "TEST-OBS-011": {
       "locations": [
-        9227
+        9228
       ],
       "sections": [
         "SEC-49"
@@ -12093,7 +12096,7 @@
     },
     "TEST-RC-001": {
       "locations": [
-        11324
+        11325
       ],
       "sections": [
         "SEC-49"
@@ -12104,7 +12107,7 @@
     },
     "TEST-RC-002": {
       "locations": [
-        11367
+        11368
       ],
       "sections": [
         "SEC-49"
@@ -12115,7 +12118,7 @@
     },
     "TEST-RC-003": {
       "locations": [
-        11368
+        11369
       ],
       "sections": [
         "SEC-49"
@@ -12126,7 +12129,7 @@
     },
     "TEST-RC-004": {
       "locations": [
-        11408
+        11409
       ],
       "sections": [
         "SEC-49"
@@ -12137,7 +12140,7 @@
     },
     "TEST-RC-005": {
       "locations": [
-        11449
+        11450
       ],
       "sections": [
         "SEC-49"
@@ -12148,7 +12151,7 @@
     },
     "TEST-RC-006": {
       "locations": [
-        11450
+        11451
       ],
       "sections": [
         "SEC-49"
@@ -12159,7 +12162,7 @@
     },
     "TEST-RC-007": {
       "locations": [
-        11531
+        11532
       ],
       "sections": [
         "SEC-49"
@@ -12170,7 +12173,7 @@
     },
     "TEST-RC-008": {
       "locations": [
-        11532
+        11533
       ],
       "sections": [
         "SEC-49"
@@ -12181,7 +12184,7 @@
     },
     "TEST-REC-001": {
       "locations": [
-        9314
+        9315
       ],
       "sections": [
         "SEC-49"
@@ -12192,7 +12195,7 @@
     },
     "TEST-REC-002": {
       "locations": [
-        9395
+        9396
       ],
       "sections": [
         "SEC-49"
@@ -12203,7 +12206,7 @@
     },
     "TEST-REC-003": {
       "locations": [
-        9438
+        9439
       ],
       "sections": [
         "SEC-49"
@@ -12214,7 +12217,7 @@
     },
     "TEST-REC-004": {
       "locations": [
-        9479
+        9480
       ],
       "sections": [
         "SEC-49"
@@ -12225,7 +12228,7 @@
     },
     "TEST-REC-005": {
       "locations": [
-        9480
+        9481
       ],
       "sections": [
         "SEC-49"
@@ -12236,7 +12239,7 @@
     },
     "TEST-SEC-000": {
       "locations": [
-        7888
+        7889
       ],
       "sections": [
         "SEC-49"
@@ -12247,7 +12250,7 @@
     },
     "TEST-SEC-001": {
       "locations": [
-        8501
+        8502
       ],
       "sections": [
         "SEC-49"
@@ -12258,7 +12261,7 @@
     },
     "TEST-SEC-101": {
       "locations": [
-        10047
+        10048
       ],
       "sections": [
         "SEC-49"
@@ -12269,7 +12272,7 @@
     },
     "TEST-SEC-102": {
       "locations": [
-        10088
+        10089
       ],
       "sections": [
         "SEC-49"
@@ -12280,7 +12283,7 @@
     },
     "TEST-SEC-103": {
       "locations": [
-        10129
+        10130
       ],
       "sections": [
         "SEC-49"
@@ -12291,7 +12294,7 @@
     },
     "TEST-SEC-104": {
       "locations": [
-        10130
+        10131
       ],
       "sections": [
         "SEC-49"
@@ -12302,7 +12305,7 @@
     },
     "TEST-SEC-105": {
       "locations": [
-        10171
+        10172
       ],
       "sections": [
         "SEC-49"
@@ -12313,7 +12316,7 @@
     },
     "TEST-SEC-106": {
       "locations": [
-        10254
+        10255
       ],
       "sections": [
         "SEC-49"
@@ -12324,7 +12327,7 @@
     },
     "TEST-SEC-107": {
       "locations": [
-        10255
+        10256
       ],
       "sections": [
         "SEC-49"
@@ -12335,7 +12338,7 @@
     },
     "TEST-SEC-108": {
       "locations": [
-        10295
+        10296
       ],
       "sections": [
         "SEC-49"
@@ -12346,7 +12349,7 @@
     },
     "TEST-SEC-109": {
       "locations": [
-        10296
+        10297
       ],
       "sections": [
         "SEC-49"
@@ -12357,7 +12360,7 @@
     },
     "TEST-SEC-110": {
       "locations": [
-        10337
+        10338
       ],
       "sections": [
         "SEC-49"
@@ -12368,9 +12371,9 @@
     },
     "TEST-SEC-111": {
       "locations": [
-        6397,
-        10639,
-        12421
+        6398,
+        10640,
+        12426
       ],
       "sections": [
         "SEC-36",
@@ -12382,7 +12385,7 @@
     },
     "TEST-SEC-112": {
       "locations": [
-        6398
+        6399
       ],
       "sections": [
         "SEC-36",
@@ -12395,7 +12398,7 @@
     "TEST-SEC-113": {
       "locations": [
         2244,
-        6399
+        6400
       ],
       "sections": [
         "SEC-36",
@@ -12408,7 +12411,7 @@
     "TEST-SEC-114": {
       "locations": [
         2244,
-        6400
+        6401
       ],
       "sections": [
         "SEC-36",
@@ -12420,7 +12423,7 @@
     },
     "TEST-SEC-115": {
       "locations": [
-        6401
+        6402
       ],
       "sections": [
         "SEC-36",
@@ -12432,7 +12435,7 @@
     },
     "TEST-SEC-116": {
       "locations": [
-        6402
+        6403
       ],
       "sections": [
         "SEC-36",
@@ -12444,7 +12447,7 @@
     },
     "TEST-SEC-117": {
       "locations": [
-        6403
+        6404
       ],
       "sections": [
         "SEC-36",
@@ -12456,7 +12459,7 @@
     },
     "TEST-SEC-118": {
       "locations": [
-        6404
+        6405
       ],
       "sections": [
         "SEC-36",
@@ -12468,7 +12471,7 @@
     },
     "TEST-SEC-119": {
       "locations": [
-        6405
+        6406
       ],
       "sections": [
         "SEC-36",
@@ -12480,10 +12483,10 @@
     },
     "TEST-SEC-120": {
       "locations": [
-        6406,
-        10645,
-        10702,
-        12316
+        6407,
+        10646,
+        10703,
+        12321
       ],
       "sections": [
         "SEC-36",
@@ -12496,10 +12499,10 @@
     },
     "TEST-SEC-121": {
       "locations": [
-        6407,
-        10646,
-        10703,
-        12310
+        6408,
+        10647,
+        10704,
+        12315
       ],
       "sections": [
         "SEC-36",
@@ -12512,10 +12515,10 @@
     },
     "TEST-SEC-122": {
       "locations": [
-        6408,
-        10647,
-        10704,
-        12304
+        6409,
+        10648,
+        10705,
+        12309
       ],
       "sections": [
         "SEC-36",
@@ -12528,10 +12531,10 @@
     },
     "TEST-SEC-123": {
       "locations": [
-        6409,
-        10648,
-        10705,
-        12298
+        6410,
+        10649,
+        10706,
+        12303
       ],
       "sections": [
         "SEC-36",
@@ -12544,10 +12547,10 @@
     },
     "TEST-SEC-124": {
       "locations": [
-        6410,
-        10649,
-        10706,
-        12292
+        6411,
+        10650,
+        10707,
+        12297
       ],
       "sections": [
         "SEC-36",
@@ -12560,10 +12563,10 @@
     },
     "TEST-SEC-125": {
       "locations": [
-        6411,
-        10650,
-        10707,
-        12286
+        6412,
+        10651,
+        10708,
+        12291
       ],
       "sections": [
         "SEC-36",
@@ -12576,10 +12579,10 @@
     },
     "TEST-SEC-126": {
       "locations": [
-        6412,
-        10651,
-        10708,
-        12280
+        6413,
+        10652,
+        10709,
+        12285
       ],
       "sections": [
         "SEC-36",
@@ -12592,10 +12595,10 @@
     },
     "TEST-SEC-127": {
       "locations": [
-        6413,
-        10652,
-        10709,
-        12274
+        6414,
+        10653,
+        10710,
+        12279
       ],
       "sections": [
         "SEC-36",
@@ -12608,7 +12611,7 @@
     },
     "TEST-V1-001": {
       "locations": [
-        11616
+        11617
       ],
       "sections": [
         "SEC-49"
@@ -12619,7 +12622,7 @@
     },
     "TEST-V1-002": {
       "locations": [
-        11656
+        11657
       ],
       "sections": [
         "SEC-49"
@@ -12630,7 +12633,7 @@
     },
     "TEST-V1-003": {
       "locations": [
-        11695
+        11696
       ],
       "sections": [
         "SEC-49"
@@ -12641,7 +12644,7 @@
     },
     "TEST-V1-004": {
       "locations": [
-        11696
+        11697
       ],
       "sections": [
         "SEC-49"
@@ -12652,7 +12655,7 @@
     },
     "TEST-V1-005": {
       "locations": [
-        11737
+        11738
       ],
       "sections": [
         "SEC-49"
@@ -12663,7 +12666,7 @@
     },
     "TEST-V1-006": {
       "locations": [
-        11778
+        11779
       ],
       "sections": [
         "SEC-49"
@@ -12674,7 +12677,7 @@
     },
     "TEST-V1-007": {
       "locations": [
-        11819
+        11820
       ],
       "sections": [
         "SEC-49"
@@ -12685,7 +12688,7 @@
     },
     "TEST-V1-008": {
       "locations": [
-        11820
+        11821
       ],
       "sections": [
         "SEC-49"
@@ -12696,7 +12699,7 @@
     },
     "TEST-WEB-001": {
       "locations": [
-        10750
+        10751
       ],
       "sections": [
         "SEC-49"
@@ -12707,7 +12710,7 @@
     },
     "TEST-WEB-002": {
       "locations": [
-        10751
+        10752
       ],
       "sections": [
         "SEC-49"
@@ -12718,7 +12721,7 @@
     },
     "TEST-WEB-003": {
       "locations": [
-        10791
+        10792
       ],
       "sections": [
         "SEC-49"
@@ -12729,7 +12732,7 @@
     },
     "TEST-WEB-004": {
       "locations": [
-        10792
+        10793
       ],
       "sections": [
         "SEC-49"
@@ -12740,7 +12743,7 @@
     },
     "TEST-WEB-005": {
       "locations": [
-        10832
+        10833
       ],
       "sections": [
         "SEC-49"
@@ -12751,7 +12754,7 @@
     },
     "TEST-WEB-006": {
       "locations": [
-        10833
+        10834
       ],
       "sections": [
         "SEC-49"
@@ -12762,7 +12765,7 @@
     },
     "TEST-WEB-007": {
       "locations": [
-        10873
+        10874
       ],
       "sections": [
         "SEC-49"
@@ -12773,7 +12776,7 @@
     },
     "TEST-WEB-008": {
       "locations": [
-        10874
+        10875
       ],
       "sections": [
         "SEC-49"
@@ -12785,10 +12788,10 @@
     "HR-39": {
       "locations": [
         2400,
-        8016,
-        8287,
-        8884,
-        12432
+        8017,
+        8288,
+        8885,
+        12437
       ],
       "sections": [
         "SEC-10",
@@ -12803,8 +12806,8 @@
     "HR-40": {
       "locations": [
         2401,
-        8288,
-        8885
+        8289,
+        8886
       ],
       "sections": [
         "SEC-10",
@@ -12818,8 +12821,8 @@
     "HR-41": {
       "locations": [
         2402,
-        8289,
-        8886
+        8290,
+        8887
       ],
       "sections": [
         "SEC-10",
@@ -12833,8 +12836,8 @@
     "HR-42": {
       "locations": [
         2403,
-        8290,
-        8887
+        8291,
+        8888
       ],
       "sections": [
         "SEC-10",
@@ -12848,8 +12851,8 @@
     "HR-43": {
       "locations": [
         2404,
-        8291,
-        8888
+        8292,
+        8889
       ],
       "sections": [
         "SEC-10",
@@ -12863,9 +12866,9 @@
     "HR-44": {
       "locations": [
         2405,
-        8017,
-        8292,
-        8889
+        8018,
+        8293,
+        8890
       ],
       "sections": [
         "SEC-10",
@@ -12880,8 +12883,8 @@
     "HR-45": {
       "locations": [
         2406,
-        8293,
-        8890
+        8294,
+        8891
       ],
       "sections": [
         "SEC-10",
@@ -12894,7 +12897,7 @@
     },
     "TEST-CI-NIF-001": {
       "locations": [
-        8837
+        8838
       ],
       "sections": [
         "SEC-49"
@@ -12907,152 +12910,152 @@
       "title": "扫描产品依赖图和安装产物",
       "expected": "无Lab、benchmark、Demo运行依赖及实验CLI",
       "locations": [
-        12267,
-        12879
+        12272,
+        12884
       ]
     },
     "TEST-LAB-002": {
       "title": "只保留产品安装根运行",
       "expected": "不寻找Lab，不创建Lab数据目录，能力状态诚实",
       "locations": [
-        12880
+        12885
       ]
     },
     "TEST-LAB-003": {
       "title": "设置遗留实验环境变量运行产品",
       "expected": "不能启动实验采集或Demo",
       "locations": [
-        12881
+        12886
       ]
     },
     "TEST-LAB-004": {
       "title": "完全没有Oxrail时启动Lab",
       "expected": "可采集受控宿主事件；真实主机项单独记录",
       "locations": [
-        12882
+        12887
       ]
     },
     "TEST-LAB-005": {
       "title": "检查baseline的新会话/配置",
       "expected": "没有产品Skill/Hook/任务上下文残留；无法证明则BLOCKED",
       "locations": [
-        12883
+        12888
       ]
     },
     "TEST-LAB-006": {
       "title": "监控OFF启动新会话",
       "expected": "无Lab监控Hook/collector；不冒充有详细轨迹",
       "locations": [
-        12884
+        12889
       ]
     },
     "TEST-LAB-007": {
       "title": "对Lab适配器投递各类合法/非法事件",
       "expected": "不返回allow/deny/模型上下文、不改写原调用",
       "locations": [
-        12885
+        12890
       ]
     },
     "TEST-LAB-008": {
       "title": "collector退出、断链、慢盘、满盘",
       "expected": "不影响浏览器权限或动作；报告数据不完整",
       "locations": [
-        12886
+        12891
       ]
     },
     "TEST-LAB-009": {
       "title": "重复/乱序/缺失Pre/Post、并发子代理",
       "expected": "幂等、正确关联、不伪造执行与完成",
       "locations": [
-        12887
+        12892
       ]
     },
     "TEST-LAB-010": {
       "title": "复合工具只暴露事务事件",
       "expected": "不输出逐点击或逐键精确统计",
       "locations": [
-        12888
+        12893
       ]
     },
     "TEST-LAB-011": {
       "title": "宿主不提供Token/用量混合多个run",
       "expected": "值为null并有原因，不输出假精确总量",
       "locations": [
-        12889
+        12894
       ]
     },
     "TEST-LAB-012": {
       "title": "秘密诱饵藏入输入/URL/header/异常字段",
       "expected": "trace、IPC持久化、日志、临时/崩溃文件零泄漏",
       "locations": [
-        12890
+        12895
       ]
     },
     "TEST-LAB-013": {
       "title": "登录fixture期间采集",
       "expected": "只有许可阶段元数据，无截图/输入值/键盘/剪贴板",
       "locations": [
-        12891
+        12896
       ]
     },
     "TEST-LAB-014": {
       "title": "持有Handoff租约时关闭/删除Lab",
       "expected": "产品安全锁不解除、不绕过验证恢复Agent",
       "locations": [
-        12892
+        12897
       ]
     },
     "TEST-LAB-015": {
       "title": "A/B任一环境字段/初态/监控hash不一致",
       "expected": "比较拒绝或标不可比，不自动忽略",
       "locations": [
-        12893
+        12898
       ]
     },
     "TEST-LAB-016": {
       "title": "Guard请求实际为ADVISORY/BYPASSED",
       "expected": "TREATMENT_NOT_ACTIVE，不计为Guard成绩",
       "locations": [
-        12894
+        12899
       ]
     },
     "TEST-LAB-017": {
       "title": "真实宿主四象限smoke",
       "expected": "有实际证据的分别通过；未跑不能PASS",
       "locations": [
-        12895
+        12900
       ]
     },
     "TEST-LAB-018": {
       "title": "实际插件安装及源目录移除",
       "expected": "安装根无实验残留且路径/hash正确",
       "locations": [
-        12896
+        12901
       ]
     },
     "TEST-LAB-019": {
       "title": "尝试由任务Agent读实验计划/报告",
       "expected": "正式隔离路径应拒绝；否则标隔离未证明",
       "locations": [
-        12897
+        12902
       ]
     },
     "TEST-LAB-020": {
       "title": "Lab purge与旧Demo迁移",
       "expected": "不越界删除产品状态、Keychain或历史release evidence",
       "locations": [
-        12267,
-        12898
+        12272,
+        12903
       ]
     },
     "TEST-BCTL-001": {
       "locations": [
         6076,
-        11882,
-        11893,
-        11908,
-        12262,
-        12987
+        11883,
+        11894,
+        11909,
+        12267,
+        12992
       ],
       "sections": [
         "SEC-52"
@@ -13066,7 +13069,7 @@
     "TEST-BCTL-002": {
       "locations": [
         6077,
-        11882
+        11883
       ],
       "sections": [
         "SEC-52"
@@ -13075,12 +13078,12 @@
         "WP-BCTL-001"
       ],
       "title": "自有浏览器进程与 profile 隔离",
-      "expected": "路由只驱动自己启动的 Chromium 与自己创建的 profile，不接管使用者浏览器；Native package 不 import CDP 路由"
+      "expected": "isolated 只驱动自己启动的 Chromium 与自己创建的 profile；Native package 不 import CDP 路由"
     },
     "TEST-BCTL-003": {
       "locations": [
-        6078,
-        11882
+        6079,
+        11883
       ],
       "sections": [
         "SEC-52"
@@ -13093,11 +13096,11 @@
     },
     "TEST-BCTL-004": {
       "locations": [
-        6079,
-        11882,
-        11893,
-        11908,
-        12262
+        6080,
+        11883,
+        11894,
+        11909,
+        12267
       ],
       "sections": [
         "SEC-52"
@@ -13118,13 +13121,13 @@
         "WP-BCTL-002"
       ],
       "locations": [
-        6080,
-        11929,
-        11940,
-        11959,
-        12215,
-        12255,
-        12256
+        6081,
+        11930,
+        11941,
+        11960,
+        12220,
+        12260,
+        12261
       ]
     },
     "TEST-BCTL-006": {
@@ -13137,12 +13140,12 @@
         "WP-BCTL-002"
       ],
       "locations": [
-        6081,
-        11929,
-        11940,
-        11959,
-        12255,
-        12256
+        6082,
+        11930,
+        11941,
+        11960,
+        12260,
+        12261
       ]
     },
     "TEST-BCTL-007": {
@@ -13155,24 +13158,26 @@
         "WP-BCTL-003"
       ],
       "locations": [
-        6082,
-        11982,
-        12015,
-        12245,
-        12987
+        6083,
+        11983,
+        12016,
+        12250
+      ]
+    },
+    "TEST-BCTL-008": {
+      "title": "attach 标签归属与失败清理",
+      "expected": "仅返回或操作有归属的标签；拒绝越界索引；关闭会话只回收自有标签，建连失败尽力清理，无隐式 fallback",
+      "locations": [
+        6078,
+        11883,
+        11909,
+        12208,
+        12992
       ]
     }
   },
   "evidence": {
     "EVID-CMP-001": {
-      "locations": [
-        7409
-      ],
-      "sections": [
-        "SEC-48"
-      ]
-    },
-    "EVID-CMP-002": {
       "locations": [
         7410
       ],
@@ -13180,7 +13185,7 @@
         "SEC-48"
       ]
     },
-    "EVID-CMP-003": {
+    "EVID-CMP-002": {
       "locations": [
         7411
       ],
@@ -13188,7 +13193,7 @@
         "SEC-48"
       ]
     },
-    "EVID-CMP-004": {
+    "EVID-CMP-003": {
       "locations": [
         7412
       ],
@@ -13196,7 +13201,7 @@
         "SEC-48"
       ]
     },
-    "EVID-CMP-005": {
+    "EVID-CMP-004": {
       "locations": [
         7413
       ],
@@ -13204,9 +13209,17 @@
         "SEC-48"
       ]
     },
+    "EVID-CMP-005": {
+      "locations": [
+        7414
+      ],
+      "sections": [
+        "SEC-48"
+      ]
+    },
     "EVID-HOST-001": {
       "locations": [
-        7420
+        7421
       ],
       "sections": [
         "SEC-48"
@@ -13222,7 +13235,7 @@
     },
     "EVID-OAI-001": {
       "locations": [
-        7391
+        7392
       ],
       "sections": [
         "SEC-48"
@@ -13230,7 +13243,7 @@
     },
     "EVID-OAI-002": {
       "locations": [
-        7392
+        7393
       ],
       "sections": [
         "SEC-48"
@@ -13238,7 +13251,7 @@
     },
     "EVID-OAI-003": {
       "locations": [
-        7393
+        7394
       ],
       "sections": [
         "SEC-48"
@@ -13246,7 +13259,7 @@
     },
     "EVID-OAI-004": {
       "locations": [
-        7394
+        7395
       ],
       "sections": [
         "SEC-48"
@@ -13254,7 +13267,7 @@
     },
     "EVID-OAI-005": {
       "locations": [
-        7395
+        7396
       ],
       "sections": [
         "SEC-48"
@@ -13262,7 +13275,7 @@
     },
     "EVID-OAI-006": {
       "locations": [
-        7396
+        7397
       ],
       "sections": [
         "SEC-48"
@@ -13270,7 +13283,7 @@
     },
     "EVID-OAI-007": {
       "locations": [
-        7397
+        7398
       ],
       "sections": [
         "SEC-48"
@@ -13278,7 +13291,7 @@
     },
     "EVID-OAI-008": {
       "locations": [
-        7398
+        7399
       ],
       "sections": [
         "SEC-48"
@@ -13286,7 +13299,7 @@
     },
     "EVID-OAI-009": {
       "locations": [
-        7399
+        7400
       ],
       "sections": [
         "SEC-48"
@@ -13294,7 +13307,7 @@
     },
     "EVID-OAI-010": {
       "locations": [
-        7400
+        7401
       ],
       "sections": [
         "SEC-48"
@@ -13302,7 +13315,7 @@
     },
     "EVID-WEB-001": {
       "locations": [
-        7414
+        7415
       ],
       "sections": [
         "SEC-48"
@@ -13310,7 +13323,7 @@
     },
     "EVID-WEB-002": {
       "locations": [
-        7415
+        7416
       ],
       "sections": [
         "SEC-48"
@@ -13318,7 +13331,7 @@
     },
     "EVID-OAI-011": {
       "locations": [
-        7401
+        7402
       ],
       "sections": [
         "SEC-43",
@@ -13333,8 +13346,8 @@
         5145,
         5709,
         5801,
-        6805,
-        9212
+        6806,
+        9213
       ],
       "sections": [
         "SEC-00",
@@ -13348,30 +13361,30 @@
       "title": "产品与内部 Lab 独立交付",
       "path": "docs/adr/ADR-LAB-001.md",
       "locations": [
-        12600
+        12605
       ]
     },
     "ADR-BROWSERCTL-001": {
       "title": "Opt-in Browser Control 路由（MCP / CDP）",
       "path": "docs/adr/ADR-BROWSERCTL-001.md",
       "locations": [
-        11882,
-        11892,
-        12262,
-        12953,
-        12987
+        11883,
+        11893,
+        12267,
+        12958,
+        12992
       ]
     },
     "ADR-BROWSERCTL-002": {
       "title": "上下文高效的读取层（browser_read）",
       "path": "docs/adr/ADR-BROWSERCTL-002.md",
       "locations": [
-        11929,
-        11939,
-        11982,
-        11997,
-        12255,
-        12987
+        11930,
+        11940,
+        11983,
+        11998,
+        12260,
+        12992
       ]
     }
   },

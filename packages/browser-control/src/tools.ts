@@ -66,7 +66,7 @@ const TOOLS: readonly ToolSpec[] = [
     name: "browser_open",
     title: "Open the browser",
     description:
-      "Start this route's own Chrome, or reuse the one already running, and return its state. Call it before any other browser tool and after browser_close. This browser is not the person's browser: it has its own profile, windows and sign-ins. The first open of a profile pays a cold start.",
+      "Open the browser and return its state. Call it before any other browser tool and after browser_close. By default (OXRAIL_BROWSER_MODE=attach) it attaches to the person's own running Chrome, so existing sign-ins are reused, and works in a new tab it opens itself. With OXRAIL_BROWSER_MODE=isolated it starts its own Chrome with a separate profile instead.",
     properties: {
       url: {
         kind: "string",
@@ -1420,6 +1420,7 @@ function formatState(state: RouteState): string {
   }
   return [
     `running: ${state.running}`,
+    ...(state.mode === "attach" ? ["mode: attach (your own Chrome)"] : []),
     `pid: ${state.pid === null ? "null" : state.pid}`,
     `profile: ${state.profile}`,
     `url: ${state.url === null ? "null" : state.url}`,

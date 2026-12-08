@@ -2,11 +2,39 @@
   <img src="icon/oxrail.png" alt="Oxrail logo" width="160">
 </p>
 
-# Oxrail
+# Oxrail — forty browser tools for your own Chrome, by regrevia
 
 > **Strong agent. Short leash.**
 >
 > **牛可以干活，但不能让它乱跑。**
+
+**English** · [中文](#中文)
+
+Oxrail drives the Chrome you are already signed in to, from the agent. It opens one tab,
+reads the page under a character budget, hands every control back with a number, and
+clicks by that number. No second browser, no copied profile, no cookie export.
+
+```bash
+npx oxrail-mcp                              # MCP server on stdio
+dsh plugin --profile web add oxrail-dsh     # the same thing as one DeepSeek Harness plugin
+```
+
+Forty tools over MCP stdio. The tab lives in a visible group named `Oxrail`; a request
+aimed at any other tab is refused rather than redirected, so your own windows are not
+touched. [Why the budget is the point](integrations/dsh/oxrail-dsh/docs/DETAIL.md).
+
+## 中文
+
+Oxrail 驱动你已经登录的 Chrome。它开一个标签页，在字符预算内读取页面，把每个控件带
+编号返回，再按编号点击。没有第二个浏览器、没有复制 profile、没有导出 cookie。
+
+```bash
+npx oxrail-mcp                              # MCP 服务，走 stdio
+dsh plugin --profile web add oxrail-dsh     # 同一个东西，DSH 插件形态
+```
+
+四十个工具。标签页开在一个可见的 `Oxrail` 分组里；指向别处的标签页请求会被拒，不会被
+改道，所以你自己开的窗口不会被碰到。
 
 Oxrail is an experimental, native-preserving control layer for agent browser work. It does not replace Chrome or Computer Use, and it never owns the pointer or keyboard. Its job is to add only the browser guard behavior proven for the current host profile.
 
@@ -24,6 +52,22 @@ The authoritative product contract is [spec/OXRAIL_SPEC.md](spec/OXRAIL_SPEC.md)
 | Codex IDE extension              | Plugins are not supported by the current public docs     | Not applicable                                                       | Not applicable                                   | Unsupported install surface                                   |
 
 Native Interaction Fidelity and real-host benchmark evidence are still in progress. Secure Handoff is not active merely because the plugin is installed.
+
+## Before installing: reuse what is already on the machine
+
+Oxrail ships one full build; there are no tiers. Several agents (Codex, Claude
+Code, others) should share one copy instead of each installing their own. Before
+installing anything, run the read-only check:
+
+```bash
+node skills/oxrail/scripts/detect-install.mjs
+```
+
+It lists every Oxrail it finds (`~/.oxrail/repo`, Codex and Claude Code plugin
+caches), says whether each contains Browser Control, and recommends `REUSE`,
+`UPDATE` or `INSTALL`. The agent must show that result and ask the person
+whether to reuse, update, or install fresh, and only then act. It never edits a
+host config or Hook trust on its own.
 
 ## Install from GitHub
 
@@ -165,8 +209,9 @@ The current `0.1.0-alpha.8` public runtime adapter is passive-only, so even a ve
 
 The preview also ships a dependency-free stdio MCP server,
 `dist/browser-control/mcp.mjs`, that a host may start only when its owner
-configures it explicitly. It drives one Chrome process in its own profile, visible
-unless told to hide the window, serves both MCP eras, and stays outside the Hook/Guard lifecycle — it
+configures it explicitly. It attaches to the person's running Chrome by default
+in a route-owned tab; `OXRAIL_BROWSER_MODE=isolated` starts a separate Chrome
+profile. It serves both MCP eras and stays outside the Hook/Guard lifecycle — it
 is not a Native Computer Use substitute and no lifecycle claim moves when it is
 running. Setup for Codex CLI and Claude Code, the tool list, and the reclaim
 policy are in [Browser Control](docs/product/browser-control.md) and
@@ -228,6 +273,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [alpha.5
 - [Codex hooks, trust review, events, and tool coverage](https://learn.chatgpt.com/docs/hooks)
 - [Codex plugin and marketplace commands](https://learn.chatgpt.com/docs/developer-commands)
 - [Computer Use](https://learn.chatgpt.com/docs/computer-use)
+
+## Ecosystem
+
+| Project | What it does |
+| --- | --- |
+| [regrevia.com](https://regrevia.com) | The studio behind these projects. |
+| [Oxrail](https://github.com/regrevia/Oxrail) | Forty browser tools for your own Chrome. This repo. |
+| [Revia](https://github.com/regrevia/Revia) | Agent-native executable language: agents build programs, humans govern verifiable semantic graphs. |
+| [Envoy](https://github.com/regrevia/Envoy) | Distill every link: video, article, local file, aligned on one timeline. |
+| [ui-guard](https://github.com/regrevia/ui-guard) | Quiet Systems: minimal design principles and anti-AI-slop guidance for interfaces. |
+| [lite-memory](https://github.com/regrevia/lite-memory) | Shared project memory for agents, read only on a hit. |
 
 ## License
 

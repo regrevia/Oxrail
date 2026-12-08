@@ -17,6 +17,22 @@ Safety, Handoff, and Credential capabilities report `INACTIVE`.
 Project documentation and the authoritative specification are maintained at
 https://github.com/regrevia/Oxrail.
 
+## Before installing: reuse what is already on the machine
+
+Oxrail ships one full build; there are no tiers. Several agents (Codex, Claude
+Code, others) should share one copy instead of each installing their own. Before
+installing anything, run the read-only check:
+
+```bash
+node skills/oxrail/scripts/detect-install.mjs
+```
+
+It lists every Oxrail it finds (`~/.oxrail/repo`, Codex and Claude Code plugin
+caches), says whether each contains Browser Control, and recommends `REUSE`,
+`UPDATE` or `INSTALL`. The agent must show that result and ask the person
+whether to reuse, update, or install fresh, and only then act. It never edits a
+host config or Hook trust on its own.
+
 ## Alpha.6 trial check
 
 This product-only tree is bound to the immutable ref
@@ -50,7 +66,8 @@ remain `BLOCKED`.
 ## Browser Control (opt-in)
 
 This preview also ships `dist/browser-control/mcp.mjs`, a stdio MCP server that
-drives one Chrome process, visible by default, through its own profile under
+attaches to an authorized local Chrome by default and works in route-owned tabs.
+`OXRAIL_BROWSER_MODE=isolated` starts Chrome with a separate profile under
 `~/.oxrail/browser-control/`. It starts nothing until a host launches it, and it
 does not replace Native Computer Use: the route is not Hook-visible, not
 Guard-mediated, and its observations do not advance the passive Chrome-route
