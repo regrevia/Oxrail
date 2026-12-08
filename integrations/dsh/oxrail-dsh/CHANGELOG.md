@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- README 的工具数从「Eleven」改成实际的四十个，工具表按真实清单补齐
+- `docs/DETAIL.md` 曾被截成一行图片，重写为当前行为；补 `docs/DETAIL.zh.md`
+- 设置段改名成运行时真正读的两个变量：`OXRAIL_BROWSER_TRANSPORT`、`OXRAIL_BROWSER_IDLE_MS`
+
 ## 0.2.0
 
 - The package now carries its own runtime: `runtime/mcp.mjs` and `chrome-extension/`
