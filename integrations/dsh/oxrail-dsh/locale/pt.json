@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "Controle de navegador Oxrail",
-    "description": "Abre um Chrome sem janela, lê uma página dentro de um orçamento de caracteres para que um DOM enorme não inunde o contexto, e clica pelo número que a leitura imprimiu.",
-    "detail": "docs/DETAIL.md"
+    "title": "Oxrail-dsh",
+    "description": "Controle de navegador Oxrail para o DeepSeek Harness: pede uma aba ao seu próprio Chrome, lê a página dentro de um orçamento de caracteres para que um DOM enorme não inunde o contexto, e clica pelo número que a leitura imprimiu."
   }
 }

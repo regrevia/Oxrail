@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Oxrail ブラウザ操作",
-    "description": "ヘッドレス Chrome を開き、文字数予算の範囲でページを読み取るため、巨大な DOM でもコンテキストがあふれません。読み取りが出した番号でクリックします。",
-    "detail": "docs/DETAIL.md"
+    "title": "Oxrail-dsh",
+    "description": "DeepSeek Harness 向け Oxrail ブラウザ制御：あなた自身の Chrome にタブをひとつ借り、文字数の上限内でページを読み（巨大な DOM でコンテキストが溢れない）、読み取りが出力した番号でクリックします。",
+    "detail": "docs/DETAIL.ja.md"
   }
 }
