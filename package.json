@@ -1,6 +1,6 @@
 {
-  "name": "oxrail",
-  "version": "0.1.0-alpha.9",
+  "name": "@regrevia/oxrail",
+  "version": "0.1.0-alpha.10",
   "type": "module",
   "packageManager": "pnpm@10.18.3",
   "engines": {
@@ -53,7 +53,7 @@
       "source-map-js": "1.2.2"
     }
   },
-  "description": "Drive the Chrome you are already signed in to, from the agent. Forty browser tools over MCP stdio: read a page under a character budget, get every control back with a number, click by that number.",
+  "description": "Forty browser tools for the Chrome you are already signed in to, over MCP stdio: open one tab, read the page under a character budget, click by the number the read printed. Ships the dsh plugin as oxrail-dsh.",
   "keywords": [
     "browser-automation",
     "browser-control",
@@ -67,20 +67,25 @@
     "web-scraping",
     "dsh-plugin",
     "deepseek-harness",
-    "oxrail"
+    "oxrail",
+    "regrevia",
+    "browser-agent",
+    "ai-agent",
+    "typescript",
+    "node"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/regrevia/Oxrail.git"
   },
-  "homepage": "https://github.com/regrevia/Oxrail#readme",
+  "homepage": "https://regrevia.com/oxrail",
   "bugs": {
     "url": "https://github.com/regrevia/Oxrail/issues"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": {
     "name": "regrevia",
-    "email": "2429936596@qq.com",
+    "email": "yc@regrevia.com",
     "url": "https://github.com/regrevia"
   },
   "files": [
@@ -95,6 +100,10 @@
     "integrations/dsh/oxrail-dsh/docs"
   ],
   "bin": {
+    "oxrail": "bin/oxrail-mcp.mjs",
     "oxrail-mcp": "bin/oxrail-mcp.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
