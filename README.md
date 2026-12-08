@@ -15,7 +15,7 @@ reads the page under a character budget, hands every control back with a number,
 clicks by that number. No second browser, no copied profile, no cookie export.
 
 ```bash
-npx oxrail-mcp                              # MCP server on stdio
+npx @regrevia/oxrail                       # MCP server on stdio
 dsh plugin --profile web add oxrail-dsh     # the same thing as one DeepSeek Harness plugin
 ```
 
@@ -29,7 +29,7 @@ Oxrail 驱动你已经登录的 Chrome。它开一个标签页，在字符预算
 编号返回，再按编号点击。没有第二个浏览器、没有复制 profile、没有导出 cookie。
 
 ```bash
-npx oxrail-mcp                              # MCP 服务，走 stdio
+npx @regrevia/oxrail                       # MCP 服务，走 stdio
 dsh plugin --profile web add oxrail-dsh     # 同一个东西，DSH 插件形态
 ```
 
