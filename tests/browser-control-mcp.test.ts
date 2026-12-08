@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { PassThrough } from "node:stream";
 
 import { describe, expect, it } from "vitest";
@@ -50,7 +51,9 @@ import type {
   WaitOptions,
 } from "../packages/browser-control/src/types.js";
 
-const TEST_VERSION = "0.1.0-alpha.8";
+const TEST_VERSION = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+).version;
 
 const TOOL_NAMES = [
   "browser_open",

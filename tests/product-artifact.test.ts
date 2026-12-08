@@ -13,6 +13,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const repositoryRoot = process.cwd();
+const packageVersion = JSON.parse(
+  await readFile(path.join(repositoryRoot, "package.json"), "utf8"),
+).version;
 
 describe("WP-LAB-001 product artifact", () => {
   it("stages only the declared product allowlist", async () => {
@@ -88,8 +91,8 @@ describe("WP-LAB-001 product artifact", () => {
     );
     expect(verified.status, verified.stderr).toBe(0);
     expect(JSON.parse(verified.stdout)).toMatchObject({
-      version: "0.1.0-alpha.8",
-      immutableRef: "product-v0.1.0-alpha.8",
+      version: packageVersion,
+      immutableRef: `product-v${packageVersion}`,
       artifactIntegrity: "PASS",
     });
 
@@ -126,7 +129,7 @@ describe("WP-LAB-001 product artifact", () => {
     );
     expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(result.stdout)).toMatchObject({
-      version: "0.1.0-alpha.8",
+      version: packageVersion,
       artifactIntegrity: "PASS",
       stage: "INSTALLED",
       readiness: "HOST_SETUP_REQUIRED",

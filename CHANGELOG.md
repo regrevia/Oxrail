@@ -18,8 +18,7 @@ If Chrome is not running or remote debugging is not enabled, the error says how 
 
 Since `0.1.0-alpha.8` the Browser Control route grew from a read-only surface into
 the full tool set it ships today, and two of its reports turned out to describe a
-setting rather than the window in front of them. Nothing here is a version bump:
-`0.1.0-alpha.8` stays the published name until a release gate accepts a new one.
+setting rather than the window in front of them.
 
 - **A field the page named by its label is named that, and a number with no name is counted out loud.**
   A form control carries no text of its own when the page wraps it in a `<label>`
@@ -116,6 +115,19 @@ write still accepts them)` instead of leaving the number unexplained. The line
   pointed at `/Volumes/US202/moved/Desktop-work/Oxrail`, a volume macOS reports as
   corrupt and unable to repair; its `dist/hooks/post-tool.mjs` no longer parses, so a
   profile linked there started an MCP server from a broken artifact.
+
+## [0.1.0-alpha.11] - 2026-12-08
+
+The release identity now moves as one piece. `package.json` had been bumped to
+`0.1.0-alpha.11` while the plugin manifest, the hook build stamps, the
+marketplace ref, and the workspace packages still said `0.1.0-alpha.8`, so the
+packaged artifact reported a version that did not match its own release
+manifest. Every version-bearing file moves together here, and the artifact test
+reads the expected version from `package.json` instead of repeating a literal.
+
+- Plugin manifest, `hooks/hooks.json` build stamps, `.agents/plugins/marketplace.json` ref, the six workspace packages, and the Browser Control route version are all `0.1.0-alpha.11`.
+- The release workflow runs `format:check`, `lint`, `typecheck`, `test`, `validate:spec`, and `secret:scan` on a `v*` tag, then publishes: versions containing `-` go to the `next` tag, stable versions to `latest`.
+- `integrations/dsh/oxrail-dsh/runtime/` is excluded from Prettier — it is a committed esbuild bundle with no in-repo generator.
 
 ## [0.1.0-alpha.8] - 2026-11-13
 

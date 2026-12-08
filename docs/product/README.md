@@ -36,7 +36,7 @@ host config or Hook trust on its own.
 ## Alpha.6 trial check
 
 This product-only tree is bound to the immutable ref
-`product-v0.1.0-alpha.8`. From the installed plugin root, run:
+`product-v0.1.0-alpha.11`. From the installed plugin root, run:
 
 ```bash
 node skills/oxrail/scripts/trial-check.mjs

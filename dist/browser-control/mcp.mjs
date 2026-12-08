@@ -6237,7 +6237,7 @@ function note(stderr, message, error) {
 }
 
 // packages/browser-control/src/main.ts
-var VERSION = "0.1.0-alpha.8";
+var VERSION = "0.1.0-alpha.11";
 var USAGE = "usage: oxrail-browser-control [--version|--help]  (stdio MCP server for the Browser Control route)";
 var INSTRUCTIONS = "This server drives Chrome through the Browser Control route. By default it attaches to the person's own running Chrome (OXRAIL_BROWSER_MODE=attach) and works in a tab it opens; OXRAIL_BROWSER_MODE=isolated starts a separate Chrome with its own profile. Call browser_open before any other browser tool, and browser_close when the work is done.";
 async function main(argv = process.argv.slice(2)) {

@@ -8150,7 +8150,7 @@ function note(stderr, message, error) {
 }
 
 // packages/browser-control/src/main.ts
-var VERSION = "0.1.0-alpha.8";
+var VERSION = "0.1.0-alpha.11";
 var USAGE = "usage: oxrail-browser-control [--version|--help]  (stdio MCP server for the Browser Control route)";
 var INSTRUCTIONS = "This server asks the person's own Chrome for a tab through the Oxrail extension, reads the page under a character budget, and clicks by the number the read printed. It only drives tabs it opened itself. Call browser_open before any other browser tool, and browser_close when the work is done.";
 async function main(argv = process.argv.slice(2)) {

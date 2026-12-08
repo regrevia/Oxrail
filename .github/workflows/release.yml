@@ -37,7 +37,7 @@ jobs:
       - run: pnpm build
 
       - name: Gate
-        run: pnpm check
+        run: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm validate:spec && pnpm secret:scan
 
       - name: Tag must match package.json
         run: |
