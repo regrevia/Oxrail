@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- 描述的包元数据补上实际工具数：`package.json` 的 description 从「Eleven」改成「Forty」，与 README 和工具表一致
+
 ## 0.2.1
 
 - README 的工具数从「Eleven」改成实际的四十个，工具表按真实清单补齐
