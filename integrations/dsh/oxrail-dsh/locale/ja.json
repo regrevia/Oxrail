@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Oxrail-dsh",
-    "description": "DeepSeek Harness 向け Oxrail ブラウザ制御：あなた自身の Chrome にタブをひとつ借り、文字数の上限内でページを読み（巨大な DOM でコンテキストが溢れない）、読み取りが出力した番号でクリックします。",
+    "description": "Oxrail-dsh はあなた自身の Chrome を DeepSeek Harness に渡します。四十のツールがタブをひとつ借り、文字数の上限内でページを読み、読み取りが出力したコントロール番号をそのままクリックします。",
     "detail": "docs/DETAIL.ja.md"
   }
 }

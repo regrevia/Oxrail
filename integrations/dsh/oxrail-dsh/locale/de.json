@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Oxrail-dsh",
-    "description": "Oxrail Browsersteuerung für DeepSeek Harness: fragt dein eigenes Chrome nach einem Tab, liest die Seite innerhalb eines Zeichenbudgets, damit ein riesiges DOM den Kontext nicht flutet, und klickt über die Nummer, die der Lesevorgang ausgegeben hat."
+    "description": "Oxrail-dsh gibt dein eigenes Chrome an DeepSeek Harness: vierzig Werkzeuge leihen sich einen Tab, lesen die Seite innerhalb eines Zeichenbudgets und klicken die Nummer des Steuerelements, das der Lesevorgang ausgegeben hat."
   }
 }

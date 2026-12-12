@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Oxrail-dsh",
-    "description": "Controle de navegador Oxrail para o DeepSeek Harness: pede uma aba ao seu próprio Chrome, lê a página dentro de um orçamento de caracteres para que um DOM enorme não inunde o contexto, e clica pelo número que a leitura imprimiu."
+    "description": "Oxrail-dsh entrega o seu próprio Chrome ao DeepSeek Harness: quarenta ferramentas pedem uma aba, leem a página dentro de um orçamento de caracteres e clicam pelo número do controle que a leitura imprimiu."
   }
 }
