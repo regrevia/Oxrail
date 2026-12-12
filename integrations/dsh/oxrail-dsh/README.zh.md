@@ -5,6 +5,7 @@
 ```bash
 dsh plugin --profile desktop add oxrail-dsh   # 桌面版
 dsh plugin --profile web add oxrail-dsh       # dsh web
+npx oxrail-mcp                                # 同一个服务器，不装插件
 ```
 
 不开第二个浏览器，不复制 profile，不用导 cookie：它向 Chrome 要一个标签页，放在名为 `Oxrail` 的可见标签组里，按字符预算读页面，按读出来的编号点击。四十个工具，装完即用。
