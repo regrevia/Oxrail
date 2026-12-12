@@ -95,6 +95,25 @@ the Host's working directory. To point it at a checkout somewhere else entirely,
 It is not a Computer Use provider, it is not a fallback for one, and it does not see
 Hooks. It drives its own tabs; it never replays a native pointer or keyboard action.
 
+## The rest of it
+
+Oxrail-dsh sits in a set of four that are meant to be used together:
+
+| package | what it does |
+| --- | --- |
+| [`envoy-dsh`](https://www.npmjs.com/package/envoy-dsh) | Reads what a plain fetch cannot: video and audio transcripts, PDFs, Office documents, image posts, pages behind a login. |
+| [`oxrail-dsh`](https://www.npmjs.com/package/oxrail-dsh) | Drives the Chrome you are already signed in to, forty tools over MCP. |
+| [`dsh-unlag`](https://www.npmjs.com/package/dsh-unlag) | Hot-reloads plugin code without restarting the session. |
+| [`dsh-inner-browser-use`](https://www.npmjs.com/package/dsh-inner-browser-use) | One tab inside the app instead of a separate browser window. |
+
+One command installs all four:
+
+```bash
+dsh plugin --profile desktop add dsh-regrevia
+```
+
+Every plugin published here, each with its install line: <https://regrevia.com/plugins/>
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
