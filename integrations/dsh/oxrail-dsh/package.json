@@ -1,6 +1,6 @@
 {
   "name": "oxrail-dsh",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "description": "Let the agent use the Chrome you are already signed in to: it opens a tab, reads the page under a character budget, and clicks by the number the read printed. Forty browser tools over MCP stdio, self-contained, no second browser.",
   "type": "module",
   "exports": {

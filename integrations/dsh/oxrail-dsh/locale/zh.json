@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Oxrail-dsh",
-    "description": "Oxrail-dsh 把你自己的 Chrome 交给 DeepSeek Harness：向它借一个标签页，按字符预算读页面——再大的 DOM 也塞不满上下文，读出的每个控件带编号，点编号即可。",
+    "description": "Oxrail-dsh 把你自己的 Chrome 交给 DeepSeek Harness：四十个工具向它借一个标签页，按字符预算读页面，读出的控件带编号，点编号即可。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

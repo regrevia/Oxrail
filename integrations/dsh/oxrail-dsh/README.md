@@ -5,6 +5,7 @@ Drive the Chrome you are already signed in to, from the agent.
 ```bash
 dsh plugin --profile desktop add oxrail-dsh   # desktop app
 dsh plugin --profile web add oxrail-dsh       # dsh web
+npx oxrail-mcp                                # same server, no plugin
 ```
 
 No second browser, no copied profile, no cookie export: it asks Google Chrome for
