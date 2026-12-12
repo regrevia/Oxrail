@@ -281,6 +281,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [alpha.5
 | [ui-guard](https://github.com/regrevia/ui-guard)       | Quiet Systems: minimal design principles and anti-AI-slop guidance for interfaces.                 |
 | [lite-memory](https://github.com/regrevia/lite-memory) | Shared project memory for agents, read only on a hit.                                              |
 
+## Other plugins from the same set
+
+Envoy-dsh, Oxrail-dsh, dsh-unlag and dsh-inner-browser-use are meant to be used together; `dsh-regrevia` installs all four:
+
+```bash
+dsh plugin --profile desktop add dsh-regrevia
+```
+
+Every plugin published here, each with its install line: <https://regrevia.com/plugins/>
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
