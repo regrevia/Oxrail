@@ -294,3 +294,7 @@ Every plugin published here, each with its install line: <https://regrevia.com/p
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
