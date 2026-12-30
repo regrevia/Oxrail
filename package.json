@@ -44,12 +44,13 @@
     "esbuild": "0.25.9",
     "prettier": "3.6.2",
     "typescript": "5.9.2",
+    "vite": "7.3.8",
     "vitest": "4.1.12",
     "zod": "4.6.6"
   },
   "pnpm": {
     "overrides": {
-      "vite": "7.3.7",
+      "vite": "7.3.8",
       "source-map-js": "1.2.2"
     }
   },
@@ -80,7 +81,7 @@
   "license": "MIT",
   "author": {
     "name": "regrevia",
-    "email": "2429936596@qq.com",
+    "email": "yc@regrevia.com",
     "url": "https://github.com/regrevia"
   },
   "files": [

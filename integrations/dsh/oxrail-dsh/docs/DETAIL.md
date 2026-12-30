@@ -22,10 +22,10 @@ range still works.
 
 ## Tools
 
-| Tool              | Does                                                                     |
-| ----------------- | ------------------------------------------------------------------------ |
+| Tool              | Does                                                                      |
+| ----------------- | ------------------------------------------------------------------------- |
 | `browser_open`    | Asks Chrome for a tab on a URL. `transport: owned` starts a separate one. |
-| `browser_view`    | Reads the page; `mode` narrows to `links` or `forms`.                    |
+| `browser_view`    | Reads the page; `mode` narrows to `links` or `forms`.                     |
 | `browser_read`    | Reads only what is needed: `article`, `map`, `query`, or `changed`.       |
 | `browser_find`    | Finds a control or a phrase without reading the whole page.               |
 | `browser_extract` | Pulls the rows one CSS selector describes.                                |

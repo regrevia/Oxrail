@@ -276,14 +276,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [alpha.5
 
 ## Ecosystem
 
-| Project | What it does |
-| --- | --- |
-| [regrevia.com](https://regrevia.com) | The studio behind these projects. |
-| [Oxrail](https://github.com/regrevia/Oxrail) | Forty browser tools for your own Chrome. This repo. |
-| [Revia](https://github.com/regrevia/Revia) | Agent-native executable language: agents build programs, humans govern verifiable semantic graphs. |
-| [Envoy](https://github.com/regrevia/Envoy) | Distill every link: video, article, local file, aligned on one timeline. |
-| [ui-guard](https://github.com/regrevia/ui-guard) | Quiet Systems: minimal design principles and anti-AI-slop guidance for interfaces. |
-| [lite-memory](https://github.com/regrevia/lite-memory) | Shared project memory for agents, read only on a hit. |
+| Project                                                | What it does                                                                                       |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| [regrevia.com](https://regrevia.com)                   | The studio behind these projects.                                                                  |
+| [Oxrail](https://github.com/regrevia/Oxrail)           | Forty browser tools for your own Chrome. This repo.                                                |
+| [Revia](https://github.com/regrevia/Revia)             | Agent-native executable language: agents build programs, humans govern verifiable semantic graphs. |
+| [Envoy](https://github.com/regrevia/Envoy)             | Distill every link: video, article, local file, aligned on one timeline.                           |
+| [ui-guard](https://github.com/regrevia/ui-guard)       | Quiet Systems: minimal design principles and anti-AI-slop guidance for interfaces.                 |
+| [lite-memory](https://github.com/regrevia/lite-memory) | Shared project memory for agents, read only on a hit.                                              |
 
 ## License
 

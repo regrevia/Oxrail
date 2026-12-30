@@ -18,24 +18,24 @@ MCP stdio 上四十个工具。它不启动浏览器：它向你原本就登录�
 
 ## 工具
 
-| 工具              | 作用                                                                     |
-| ----------------- | ------------------------------------------------------------------------ |
-| `browser_open`    | 向 Chrome 要一个标签页打开 URL。`transport: owned` 另起一个独立浏览器。   |
-| `browser_view`    | 读当前页；`mode` 可收窄成 `links` 或 `forms`。                            |
-| `browser_read`    | 只读需要的：`article`、`map`、`query` 或 `changed`。                      |
-| `browser_find`    | 找一个控件或一段话，不用先读整页。                                        |
-| `browser_extract` | 按一条 CSS 选择器把行取回来。                                             |
-| `browser_look`    | 把画布或图表读成色块网格，不花图片 token。                                |
-| `browser_click`   | 按 `ref` 或按文字点一个控件。                                             |
-| `browser_type`    | 往输入框里打字，可直接提交。                                              |
-| `browser_key`     | 按一个键。                                                                |
-| `browser_scroll`  | 滚动，懒加载的列表靠它出来。                                              |
-| `browser_wait`    | 等文字出现、等文字消失、等地址变化，或等页面静止。                        |
-| `browser_nav`     | 打开、后退、前进、刷新。                                                  |
-| `browser_shot`    | 存一张截图并给出路径。                                                    |
-| `browser_state`   | 报告是否有标签页开着，以及多久后放开。                                    |
-| `browser_login`   | 报告当前 profile 下存着的登录态。                                         |
-| `browser_close`   | 放开标签页；你的 Chrome 照常开着。                                        |
+| 工具              | 作用                                                                    |
+| ----------------- | ----------------------------------------------------------------------- |
+| `browser_open`    | 向 Chrome 要一个标签页打开 URL。`transport: owned` 另起一个独立浏览器。 |
+| `browser_view`    | 读当前页；`mode` 可收窄成 `links` 或 `forms`。                          |
+| `browser_read`    | 只读需要的：`article`、`map`、`query` 或 `changed`。                    |
+| `browser_find`    | 找一个控件或一段话，不用先读整页。                                      |
+| `browser_extract` | 按一条 CSS 选择器把行取回来。                                           |
+| `browser_look`    | 把画布或图表读成色块网格，不花图片 token。                              |
+| `browser_click`   | 按 `ref` 或按文字点一个控件。                                           |
+| `browser_type`    | 往输入框里打字，可直接提交。                                            |
+| `browser_key`     | 按一个键。                                                              |
+| `browser_scroll`  | 滚动，懒加载的列表靠它出来。                                            |
+| `browser_wait`    | 等文字出现、等文字消失、等地址变化，或等页面静止。                      |
+| `browser_nav`     | 打开、后退、前进、刷新。                                                |
+| `browser_shot`    | 存一张截图并给出路径。                                                  |
+| `browser_state`   | 报告是否有标签页开着，以及多久后放开。                                  |
+| `browser_login`   | 报告当前 profile 下存着的登录态。                                       |
+| `browser_close`   | 放开标签页；你的 Chrome 照常开着。                                      |
 
 `browser_do`、`browser_hover`、`browser_check`、`browser_select`、`browser_drag`、
 `browser_upload`、`browser_grab`、`browser_eval`、`browser_tabs`、`browser_cookie`、
