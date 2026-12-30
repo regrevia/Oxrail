@@ -24,34 +24,34 @@ tool says so and names the fix instead of opening a second, empty browser.
 
 Forty tools over MCP, mounted as the `oxrail` server. The ones you will reach for:
 
-| Tool             | What it does                                                  |
-| ---------------- | ------------------------------------------------------------- |
-| `browser_open`   | Asks Chrome for a tab on a URL and returns its reading        |
-| `browser_view`   | Reads the current tab as text with numbered controls          |
-| `browser_read`   | Reads an article, a structural map or an answer to a question |
-| `browser_find`   | Finds a control or a phrase without reading the whole page    |
-| `browser_extract`| Pulls the rows one CSS selector describes                     |
-| `browser_click`  | Clicks a control by its number                                |
-| `browser_type`   | Types into a field, optionally submitting                     |
-| `browser_hover`  | Opens a menu that only opens on hover                         |
-| `browser_select` | Chooses an option in a dropdown                               |
-| `browser_drag`   | Drags one thing onto another                                  |
-| `browser_upload` | Hands files to a file input; no chooser opens                 |
-| `browser_check`  | Sets a checkbox or switch to a wanted state                   |
-| `browser_do`     | Runs a whole sequence in one call                             |
-| `browser_wait`   | Waits for text, a URL, or the page to settle                  |
-| `browser_scroll` | Scrolls by pixels, which makes a lazy list exist              |
-| `browser_look`   | Reads a canvas or chart as a colour grid, not pixels          |
-| `browser_grab`   | Saves the picture on the page                                 |
-| `browser_shot`   | Saves a screenshot and returns its path                       |
-| `browser_pdf`    | Prints the page to a PDF                                      |
-| `browser_console`| What the page logged                                          |
-| `browser_network`| The requests the page made, with their status                 |
-| `browser_eval`   | Runs an expression for a fact no reading exposes              |
-| `browser_cookie` | Reads, sets or clears cookies                                 |
-| `browser_tabs`   | Lists, switches or closes tabs                                |
-| `browser_state`  | Reports the route, the tab and the idle clock                 |
-| `browser_close`  | Lets go of the tab; your Chrome keeps running                 |
+| Tool              | What it does                                                  |
+| ----------------- | ------------------------------------------------------------- |
+| `browser_open`    | Asks Chrome for a tab on a URL and returns its reading        |
+| `browser_view`    | Reads the current tab as text with numbered controls          |
+| `browser_read`    | Reads an article, a structural map or an answer to a question |
+| `browser_find`    | Finds a control or a phrase without reading the whole page    |
+| `browser_extract` | Pulls the rows one CSS selector describes                     |
+| `browser_click`   | Clicks a control by its number                                |
+| `browser_type`    | Types into a field, optionally submitting                     |
+| `browser_hover`   | Opens a menu that only opens on hover                         |
+| `browser_select`  | Chooses an option in a dropdown                               |
+| `browser_drag`    | Drags one thing onto another                                  |
+| `browser_upload`  | Hands files to a file input; no chooser opens                 |
+| `browser_check`   | Sets a checkbox or switch to a wanted state                   |
+| `browser_do`      | Runs a whole sequence in one call                             |
+| `browser_wait`    | Waits for text, a URL, or the page to settle                  |
+| `browser_scroll`  | Scrolls by pixels, which makes a lazy list exist              |
+| `browser_look`    | Reads a canvas or chart as a colour grid, not pixels          |
+| `browser_grab`    | Saves the picture on the page                                 |
+| `browser_shot`    | Saves a screenshot and returns its path                       |
+| `browser_pdf`     | Prints the page to a PDF                                      |
+| `browser_console` | What the page logged                                          |
+| `browser_network` | The requests the page made, with their status                 |
+| `browser_eval`    | Runs an expression for a fact no reading exposes              |
+| `browser_cookie`  | Reads, sets or clears cookies                                 |
+| `browser_tabs`    | Lists, switches or closes tabs                                |
+| `browser_state`   | Reports the route, the tab and the idle clock                 |
+| `browser_close`   | Lets go of the tab; your Chrome keeps running                 |
 
 ## The budget is the point
 
