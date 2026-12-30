@@ -99,12 +99,12 @@ Hooks. It drives its own tabs; it never replays a native pointer or keyboard act
 
 Oxrail-dsh sits in a set of four that are meant to be used together:
 
-| package | what it does |
-| --- | --- |
-| [`envoy-dsh`](https://www.npmjs.com/package/envoy-dsh) | Reads what a plain fetch cannot: video and audio transcripts, PDFs, Office documents, image posts, pages behind a login. |
-| [`oxrail-dsh`](https://www.npmjs.com/package/oxrail-dsh) | Drives the Chrome you are already signed in to, forty tools over MCP. |
-| [`dsh-unlag`](https://www.npmjs.com/package/dsh-unlag) | Hot-reloads plugin code without restarting the session. |
-| [`dsh-inner-browser-use`](https://www.npmjs.com/package/dsh-inner-browser-use) | One tab inside the app instead of a separate browser window. |
+| package                                                                        | what it does                                                                                                             |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| [`envoy-dsh`](https://www.npmjs.com/package/envoy-dsh)                         | Reads what a plain fetch cannot: video and audio transcripts, PDFs, Office documents, image posts, pages behind a login. |
+| [`oxrail-dsh`](https://www.npmjs.com/package/oxrail-dsh)                       | Drives the Chrome you are already signed in to, forty tools over MCP.                                                    |
+| [`dsh-unlag`](https://www.npmjs.com/package/dsh-unlag)                         | Hot-reloads plugin code without restarting the session.                                                                  |
+| [`dsh-inner-browser-use`](https://www.npmjs.com/package/dsh-inner-browser-use) | One tab inside the app instead of a separate browser window.                                                             |
 
 One command installs all four:
 
